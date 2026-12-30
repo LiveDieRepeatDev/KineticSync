@@ -14,7 +14,7 @@
         in {
           default = pkgs.python3Packages.buildPythonApplication {
             pname = "kineticsync";
-            version = "1.0.3";
+            version = "1.0.4";
             pyproject = true;
             src = self;
             build-system = [ pkgs.python3Packages.setuptools ];
@@ -31,8 +31,8 @@
               install -Dm644 packaging/kineticsync.desktop \
                 $out/share/applications/kineticsync.desktop
               for size in 16 22 24 32 48 64 128 256 512; do
-                install -Dm644 packaging/icons/hicolor/${size}x${size}/apps/kineticsync.png \
-                  $out/share/icons/hicolor/${size}x${size}/apps/kineticsync.png
+                install -Dm644 packaging/icons/hicolor/''${size}x''${size}/apps/kineticsync.png \
+                  $out/share/icons/hicolor/''${size}x''${size}/apps/kineticsync.png
               done
             '';
             doCheck = false;

@@ -1,5 +1,5 @@
 Name:           kineticsync
-Version:        1.0.3
+Version:        1.0.4
 Release:        1%{?dist}
 Summary:        Sync KineticWE and Noctalia settings across machines with GitHub
 License:        MIT
@@ -46,6 +46,9 @@ done
 %{_datadir}/icons/hicolor/*/apps/kineticsync.png
 
 %changelog
+* Wed Dec 30 2026 LiveDieRepeatDev <calebwarta@icloud.com> - 1.0.4-1
+- Fix the Nix package icon install
+
 * Wed Dec 30 2026 LiveDieRepeatDev <calebwarta@icloud.com> - 1.0.3-1
 - Follow the Noctalia palette, add backup choices, and install the program icon
 

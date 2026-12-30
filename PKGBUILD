@@ -1,6 +1,6 @@
 # Maintainer: LiveDieRepeatDev
 pkgname=kineticsync
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
 pkgdesc="Sync KineticWE and Noctalia settings across machines with GitHub"
 arch=('any')
