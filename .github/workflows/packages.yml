@@ -77,7 +77,11 @@ jobs:
           nix build .#default
           ./result/bin/kineticsync --version
           mkdir -p dist/nix
-          nix copy --to "file://$GITHUB_WORKSPACE/dist/nix/cache?compression=none" ./result
+          nix copy --to "file://$GITHUB_WORKSPACE/dist/nix/cache?compression=xz" ./result
+          if find dist/nix/cache -type f -size +99M | grep -q .; then
+            echo "Nix cache contains a file larger than GitHub's 100 MB limit" >&2
+            exit 1
+          fi
           readlink -f ./result > dist/nix/store-path.txt
       - uses: actions/upload-artifact@v4
         with:

@@ -16,7 +16,10 @@ pkgs.python3Packages.buildPythonApplication {
     pkgs.libadwaita
   ];
   makeWrapperArgs = [
-    "--prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.git pkgs.gh ]}"
+    "--prefix"
+    "PATH"
+    ":"
+    (pkgs.lib.makeBinPath [ pkgs.git pkgs.gh ])
   ];
   postInstall = ''
     install -Dm644 packaging/kineticsync.desktop \
