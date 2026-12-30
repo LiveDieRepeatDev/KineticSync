@@ -83,11 +83,16 @@ jobs:
           nix build .#default
           ./result/bin/kineticsync --version
           mkdir -p dist/nix
-          nix copy --to "file://$GITHUB_WORKSPACE/dist/nix/cache?compression=xz" ./result
+          # Copy only the KineticSync output. The PySide6 runtime closure
+          # includes Qt WebEngine, whose compressed NAR is larger than
+          # GitHub's 100 MB file limit. Nix still substitutes PySide6 and
+          # the other runtime libraries from the official Nix cache.
+          nix copy --no-recursive --to "file://$GITHUB_WORKSPACE/dist/nix/cache?compression=xz" ./result
           if find dist/nix/cache -type f -size +99M | grep -q .; then
             echo "Nix cache contains a file larger than GitHub's 100 MB limit" >&2
             exit 1
           fi
+          test -f dist/nix/cache/nix-cache-info
           readlink -f ./result > dist/nix/store-path.txt
       - uses: actions/upload-artifact@v4
         with:
