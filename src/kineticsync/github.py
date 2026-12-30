@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-import json
+import os
+import pty
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -11,6 +13,8 @@ from kineticsync.paths import Paths
 from kineticsync.toml_io import load_toml, write_toml
 
 DEFAULT_REPO_NAME = "kineticsync-settings"
+REPO_PART = re.compile(r"^[A-Za-z0-9._-]+$")
+DEVICE_CODE = re.compile(r"\b([A-Z0-9]{4}-[A-Z0-9]{4})\b")
 
 
 class GitHubError(RuntimeError):
@@ -49,19 +53,56 @@ def save_config(paths: Paths, repo: str) -> None:
     write_toml(paths.config_file, {"repo": repo})
 
 
+def normalize_repo(value: str, login: str) -> str:
+    text = value.strip()
+    if text.endswith(".git"):
+        text = text[:-4]
+    prefix = "https://github.com/"
+    if text.startswith(prefix):
+        text = text[len(prefix) :]
+    text = text.strip("/")
+    if not text:
+        raise GitHubError("Enter a repository name.")
+    if "/" in text:
+        owner, name = text.split("/", 1)
+    else:
+        if not login:
+            raise GitHubError("Sign in with GitHub before choosing a repository name.")
+        owner, name = login, text
+    if "/" in name or not REPO_PART.match(owner) or not REPO_PART.match(name):
+        raise GitHubError("Use a repository name such as kineticsync-settings.")
+    return f"{owner}/{name}"
+
+
+def suggested_repo_name(paths: Paths) -> str:
+    configured = load_config(paths)["repo"]
+    if configured:
+        return configured.split("/", 1)[-1]
+    return DEFAULT_REPO_NAME
+
+
+def select_repo(paths: Paths, value: str) -> str:
+    login = current_login()
+    repo = normalize_repo(value, login)
+    previous = load_config(paths)["repo"]
+    save_config(paths, repo)
+    if previous != repo:
+        _drop_local_clone(paths)
+        if paths.state_file.exists():
+            paths.state_file.unlink()
+    return repo
+
+
 def default_repo(paths: Paths) -> str:
     configured = load_config(paths)["repo"]
     if configured:
         return configured
-    login = current_login()
-    if not login:
-        raise GitHubError("Sign in with GitHub before choosing a settings repository.")
-    return f"{login}/{DEFAULT_REPO_NAME}"
+    raise GitHubError("Choose a settings repository name before syncing.")
 
 
 def ensure_settings_repo(paths: Paths) -> str:
     if not auth_status()["signed_in"]:
-        raise GitHubError("GitHub is not signed in. Run gh auth login, then try again.")
+        raise GitHubError("GitHub is not signed in. Sign in from KineticSync, then try again.")
     repo = default_repo(paths)
     save_config(paths, repo)
     if not _repo_exists(repo):
@@ -129,13 +170,115 @@ def remote_head(paths: Paths) -> str:
 def start_login() -> None:
     if not shutil.which("gh"):
         raise GitHubError("gh is not installed")
-    subprocess.Popen(["gh", "auth", "login"], start_new_session=True)
+    subprocess.Popen(
+        [
+            "gh",
+            "auth",
+            "login",
+            "--hostname",
+            "github.com",
+            "--git-protocol",
+            "https",
+            "--web",
+            "--clipboard=false",
+        ],
+        start_new_session=True,
+    )
+
+
+class LoginSession:
+    """Drive `gh auth login` and expose the one-time browser code."""
+
+    def __init__(self) -> None:
+        self.output = ""
+        self.code = ""
+        self._entered = False
+        self._master = -1
+        self._proc: subprocess.Popen[bytes] | None = None
+
+    def start(self) -> None:
+        if not shutil.which("gh"):
+            raise GitHubError("gh is not installed")
+        master, slave = pty.openpty()
+        self._master = master
+        self._proc = subprocess.Popen(
+            [
+                "gh",
+                "auth",
+                "login",
+                "--hostname",
+                "github.com",
+                "--git-protocol",
+                "https",
+                "--web",
+                "--clipboard=false",
+            ],
+            stdin=slave,
+            stdout=slave,
+            stderr=slave,
+            close_fds=True,
+        )
+        os.close(slave)
+        os.set_blocking(master, False)
+
+    def poll(self) -> str:
+        if self._master < 0:
+            return self.output
+        try:
+            chunk = os.read(self._master, 4096)
+        except BlockingIOError:
+            chunk = b""
+        except OSError:
+            chunk = b""
+        if chunk:
+            self.output += chunk.decode("utf-8", errors="replace")
+            match = DEVICE_CODE.search(self.output)
+            if match:
+                self.code = match.group(1)
+            lowered = self.output.lower()
+            if not self._entered and (
+                "press enter" in lowered
+                or "one-time code" in lowered
+                or "authenticate git" in lowered
+            ):
+                self.send("\n")
+                self._entered = True
+            if "re-authenticate" in lowered and "y/n" in lowered:
+                self.send("y\n")
+        return self.output
+
+    def send(self, text: str) -> None:
+        if self._master >= 0:
+            os.write(self._master, text.encode("utf-8"))
+
+    def finished(self) -> bool:
+        return self._proc is not None and self._proc.poll() is not None
+
+    def returncode(self) -> int | None:
+        if self._proc is None:
+            return None
+        return self._proc.poll()
+
+    def close(self) -> None:
+        if self._proc is not None and self._proc.poll() is None:
+            self._proc.terminate()
+        if self._master >= 0:
+            os.close(self._master)
+            self._master = -1
+
+
+def _drop_local_clone(paths: Paths) -> None:
+    if paths.repo_dir.exists():
+        shutil.rmtree(paths.repo_dir)
 
 
 def _ensure_clone(paths: Paths, repo: str) -> None:
     repo_dir = paths.repo_dir
     if (repo_dir / ".git").is_dir():
-        return
+        remote = _run(["git", "-C", str(repo_dir), "remote", "get-url", "origin"], check=False)
+        if repo in (remote.stdout or ""):
+            return
+        _drop_local_clone(paths)
     repo_dir.parent.mkdir(parents=True, exist_ok=True)
     if repo_dir.exists():
         shutil.rmtree(repo_dir)

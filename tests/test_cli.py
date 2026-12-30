@@ -21,6 +21,13 @@ class CliTests(unittest.TestCase):
         args = parser.parse_args(["gui"])
         self.assertEqual(args.command, "gui")
 
+    def test_login_and_repo_commands_are_available(self) -> None:
+        parser = build_parser()
+        self.assertEqual(parser.parse_args(["login"]).command, "login")
+        args = parser.parse_args(["repo", "my-settings"])
+        self.assertEqual(args.command, "repo")
+        self.assertEqual(args.name, "my-settings")
+
 
 if __name__ == "__main__":
     unittest.main()

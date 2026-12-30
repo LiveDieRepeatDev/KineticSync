@@ -9,7 +9,7 @@ import sys
 
 from kineticsync import __version__
 from kineticsync import systemd as systemd_units
-from kineticsync.github import auth_status
+from kineticsync.github import LoginSession, auth_status, load_config, select_repo
 from kineticsync.paths import Paths
 from kineticsync.sync import SyncConflict, backup, restore, status_text, sync
 
@@ -48,6 +48,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("enable", help="install and start automatic sync")
     sub.add_parser("disable", help="stop and remove automatic sync")
     sub.add_parser("status", help="show sync status")
+    sub.add_parser("login", help="sign in to GitHub")
+    repo_parser = sub.add_parser("repo", help="show or set the settings repository name")
+    repo_parser.add_argument("name", nargs="?", help="repository name, or owner/name")
     sub.add_parser("gui", help="open the graphical interface")
     return parser
 
@@ -102,8 +105,18 @@ def main(argv: list[str] | None = None) -> int:
         if command == "status":
             auth = auth_status()
             print("github: " + (auth["login"] if auth["signed_in"] else "signed out"))
+            print("repository: " + (load_config(Paths.default())["repo"] or "not chosen"))
             print(status_text(Paths.default()))
             print(systemd_units.status())
+            return 0
+        if command == "login":
+            return _login_cli()
+        if command == "repo":
+            paths = Paths.default()
+            if args.name:
+                print(select_repo(paths, args.name))
+            else:
+                print(load_config(paths)["repo"] or "not chosen")
             return 0
     except Exception as exc:  # noqa: BLE001
         print(f"error: {exc}", file=sys.stderr)
@@ -111,6 +124,32 @@ def main(argv: list[str] | None = None) -> int:
 
     parser.print_help()
     return 1
+
+
+def _login_cli() -> int:
+    session = LoginSession()
+    session.start()
+    print("Follow the GitHub sign-in prompts.")
+    try:
+        while not session.finished():
+            session.poll()
+            if session.code:
+                print(f"One-time code: {session.code}")
+                session.code = ""
+            time_sleep()
+    finally:
+        session.close()
+    if auth_status()["signed_in"]:
+        print("Signed in to GitHub.")
+        return 0
+    print(session.output.strip() or "GitHub sign-in did not finish.", file=sys.stderr)
+    return 1
+
+
+def time_sleep() -> None:
+    import time
+
+    time.sleep(0.2)
 
 
 def _notify(title: str, body: str) -> None:

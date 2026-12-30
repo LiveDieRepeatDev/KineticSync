@@ -1,0 +1,124 @@
+name: packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Arch package
+        run: |
+          set -euo pipefail
+          pacman -Syu --noconfirm base-devel git python python-build python-installer python-setuptools python-wheel
+          useradd -m builder
+          version="${GITHUB_REF_NAME#v}"
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          fi
+          rm -rf "/tmp/KineticSync-${version}"
+          mkdir -p "/tmp/KineticSync-${version}" /tmp/src
+          tar -cf - --exclude .git . | tar -xf - -C "/tmp/KineticSync-${version}"
+          tar -czf "/tmp/src/kineticsync-${version}.tar.gz" -C /tmp "KineticSync-${version}"
+          cp PKGBUILD /tmp/src/
+          sed -i "s|source=.*|source=(\"kineticsync-${version}.tar.gz\")|" /tmp/src/PKGBUILD
+          chown -R builder:builder /tmp/src
+          su builder -c 'cd /tmp/src && makepkg -d --noconfirm'
+          mkdir -p "$GITHUB_WORKSPACE/dist/arch"
+          cp /tmp/src/*.pkg.tar.zst "$GITHUB_WORKSPACE/dist/arch/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch-package
+          path: dist/arch/*
+
+  fedora:
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Fedora RPM
+        run: |
+          set -euo pipefail
+          dnf install -y git rpm-build python3-devel python3-pip python3-setuptools python3-wheel tar gzip
+          version="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          mkdir -p "$HOME/rpmbuild"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          rm -rf "/tmp/KineticSync-${version}"
+          mkdir -p "/tmp/KineticSync-${version}"
+          tar -cf - --exclude .git . | tar -xf - -C "/tmp/KineticSync-${version}"
+          tar -czf "$HOME/rpmbuild/SOURCES/kineticsync-${version}.tar.gz" -C /tmp "KineticSync-${version}"
+          cp packaging/kineticsync.spec "$HOME/rpmbuild/SPECS/"
+          rpmbuild -bb "$HOME/rpmbuild/SPECS/kineticsync.spec"
+          mkdir -p "$GITHUB_WORKSPACE/dist/fedora"
+          cp "$HOME"/rpmbuild/RPMS/noarch/*.rpm "$GITHUB_WORKSPACE/dist/fedora/"
+          rpm -qpl "$GITHUB_WORKSPACE"/dist/fedora/*.rpm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fedora-package
+          path: dist/fedora/*
+
+  nix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: experimental-features = nix-command flakes
+      - name: Build Nix package
+        run: |
+          set -euo pipefail
+          nix build .#default
+          ./result/bin/kineticsync --version
+          mkdir -p dist/nix
+          nix copy --to "file://$GITHUB_WORKSPACE/dist/nix/cache?compression=none" ./result
+          readlink -f ./result > dist/nix/store-path.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nix-package
+          path: dist/nix
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [arch, fedora, nix]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Assemble repositories
+        run: |
+          set -euo pipefail
+          mkdir -p pages/x86_64 pages/fedora pages/nix
+          cp artifacts/arch-package/*.pkg.tar.zst pages/x86_64/
+          cp artifacts/fedora-package/*.rpm pages/fedora/
+          cp -a artifacts/nix-package/cache/. pages/nix/
+          cp artifacts/nix-package/store-path.txt pages/nix/
+          touch pages/.nojekyll
+          sudo apt-get update
+          sudo apt-get install -y createrepo-c
+          createrepo_c pages/fedora
+          docker run --rm -v "$PWD/pages/x86_64:/repo" archlinux:latest bash -lc '
+            pacman -Sy --noconfirm pacman
+            cd /repo
+            repo-add kineticsync.db.tar.gz *.pkg.tar.zst
+            ln -sfn kineticsync.db.tar.gz kineticsync.db
+            ln -sfn kineticsync.files.tar.gz kineticsync.files
+          '
+      - name: Push gh-pages
+        run: |
+          set -euo pipefail
+          cd pages
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish KineticSync packages"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin gh-pages

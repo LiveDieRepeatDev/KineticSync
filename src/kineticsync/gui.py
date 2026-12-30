@@ -11,7 +11,13 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib, Gtk
 
 from kineticsync import systemd as systemd_units
-from kineticsync.github import auth_status, load_config, start_login
+from kineticsync.github import (
+    LoginSession,
+    auth_status,
+    load_config,
+    select_repo,
+    suggested_repo_name,
+)
 from kineticsync.paths import Paths
 from kineticsync.sync import SyncConflict, backup, load_state, restore, sync
 
@@ -22,6 +28,8 @@ class SyncWindow(Adw.ApplicationWindow):
         self.set_default_size(560, 640)
         self._busy = False
         self._updating_switch = False
+        self._login: LoginSession | None = None
+        self._login_source = 0
         self.paths = Paths.default()
 
         toolbar = Adw.ToolbarView()
@@ -44,16 +52,28 @@ class SyncWindow(Adw.ApplicationWindow):
         )
         content.append(intro)
 
-        status_group = Adw.PreferencesGroup(title="Status")
-        self.github_row = Adw.ActionRow(title="GitHub")
-        self.repo_row = Adw.ActionRow(title="Settings repository")
-        self.sync_row = Adw.ActionRow(title="Last sync")
-        self.automatic_row = Adw.ActionRow(title="Automatic sync")
+        account_group = Adw.PreferencesGroup(title="GitHub")
+        self.github_row = Adw.ActionRow(title="Account")
         self.signin_button = Gtk.Button(label="Sign in")
         self.signin_button.set_valign(Gtk.Align.CENTER)
         self.signin_button.connect("clicked", self.on_signin)
         self.github_row.add_suffix(self.signin_button)
-        for row in (self.github_row, self.repo_row, self.sync_row, self.automatic_row):
+        account_group.add(self.github_row)
+
+        self.repo_entry = Adw.EntryRow(title="Settings repository name")
+        self.repo_entry.set_text(suggested_repo_name(self.paths))
+        self.save_repo_button = Gtk.Button(label="Save")
+        self.save_repo_button.set_valign(Gtk.Align.CENTER)
+        self.save_repo_button.connect("clicked", self.on_save_repo)
+        self.repo_entry.add_suffix(self.save_repo_button)
+        account_group.add(self.repo_entry)
+        content.append(account_group)
+
+        status_group = Adw.PreferencesGroup(title="Status")
+        self.repo_row = Adw.ActionRow(title="Settings repository")
+        self.sync_row = Adw.ActionRow(title="Last sync")
+        self.automatic_row = Adw.ActionRow(title="Automatic sync")
+        for row in (self.repo_row, self.sync_row, self.automatic_row):
             status_group.add(row)
         content.append(status_group)
 
@@ -113,17 +133,21 @@ class SyncWindow(Adw.ApplicationWindow):
             self.restore_button,
             self.sync_button,
             self.signin_button,
+            self.save_repo_button,
         ):
             button.set_sensitive(not busy)
         self.auto_switch.set_sensitive(not busy)
+        self.repo_entry.set_sensitive(not busy)
 
     def refresh_status(self) -> None:
         auth = auth_status()
         signed_in = bool(auth["signed_in"])
         self.github_row.set_subtitle(str(auth["login"]) if signed_in else "Signed out")
-        self.signin_button.set_visible(not signed_in)
-        repo = load_config(self.paths)["repo"] or "Created on first backup"
+        self.signin_button.set_label("Sign in again" if signed_in else "Sign in")
+        repo = load_config(self.paths)["repo"] or "Choose a repository name"
         self.repo_row.set_subtitle(repo)
+        if not self.repo_entry.get_text().strip():
+            self.repo_entry.set_text(suggested_repo_name(self.paths))
         state = load_state(self.paths)
         self.sync_row.set_subtitle(_format_sync_time(str(state.get("last_sync_at") or "")))
         automatic = bool(systemd_units.status_snapshot()["automatic_enabled"])
@@ -133,11 +157,58 @@ class SyncWindow(Adw.ApplicationWindow):
         self._updating_switch = False
 
     def on_signin(self, _button: Gtk.Button) -> None:
+        if self._login is not None:
+            return
         try:
-            start_login()
-            self.append_log("Finish GitHub sign-in in the terminal window, then reopen KineticSync.")
+            session = LoginSession()
+            session.start()
         except Exception as exc:  # noqa: BLE001
             self.append_log(f"Error: {exc}")
+            return
+        self._login = session
+        self.append_log("Starting GitHub sign-in...")
+        self._login_source = GLib.timeout_add(250, self.poll_login)
+
+    def poll_login(self) -> bool:
+        session = self._login
+        if session is None:
+            return False
+        session.poll()
+        if session.code and not getattr(self, "_login_dialog_shown", False):
+            self._login_dialog_shown = True
+            self.show_login_dialog(session.code)
+        if session.finished():
+            session.close()
+            self._login = None
+            self._login_dialog_shown = False
+            self.refresh_status()
+            if auth_status()["signed_in"]:
+                self.append_log("Signed in to GitHub.")
+            else:
+                detail = session.output.strip() or "GitHub sign-in did not finish."
+                self.append_log(detail)
+            return False
+        return True
+
+    def show_login_dialog(self, code: str) -> None:
+        dialog = Adw.AlertDialog(
+            heading="Sign in to GitHub",
+            body=(
+                f"Enter this code in the browser window:\n\n{code}\n\n"
+                "KineticSync will continue after GitHub accepts the sign-in."
+            ),
+        )
+        dialog.add_response("close", "Close")
+        dialog.present(self)
+        self.append_log(f"GitHub sign-in code: {code}")
+
+    def on_save_repo(self, _button: Gtk.Button) -> None:
+        name = self.repo_entry.get_text()
+        self.run_action("Saving repository name...", lambda: self._save_repo(name))
+
+    def _save_repo(self, name: str) -> str:
+        repo = select_repo(self.paths, name)
+        return f"Settings repository set to {repo}."
 
     def on_backup(self, _button: Gtk.Button) -> None:
         self.run_action("Backing up this machine...", lambda: backup(self.paths).message)

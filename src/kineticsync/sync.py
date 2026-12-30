@@ -57,7 +57,7 @@ def status_text(paths: Paths | None = None) -> str:
     paths = paths or Paths.default()
     state = load_state(paths)
     lines = [
-        f"settings repo: {paths.repo_dir}",
+        f"local clone: {paths.repo_dir}",
         f"last sync: {state.get('last_sync_at') or 'never'}",
         f"last commit: {state.get('last_sync_commit') or 'none'}",
     ]

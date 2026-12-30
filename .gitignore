@@ -4,3 +4,7 @@ __pycache__/
 .venv/
 dist/
 build/
+*.pkg.tar.*
+*.rpm
+result
+result-*
