@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from kineticsync.apps import discover_default_apps, kdeglobals_files, mimeapps_files
+from kineticsync.options import load_options
 from kineticsync.paths import Paths
 
 UNIT_DIR = Path.home() / ".config" / "systemd" / "user"
@@ -56,20 +58,44 @@ def watch_paths(paths: Paths | None = None) -> list[Path]:
         paths.kinetic / "kineticwe.kwe",
         paths.noctalia_settings,
     ]
+    options = load_options(paths)
+    if not options.kineticwe:
+        watched = [path for path in watched if path == paths.noctalia_settings]
+    if not options.noctalia and not options.plugins and not options.avatar:
+        watched = [path for path in watched if path != paths.noctalia_settings]
     settings = paths.noctalia_settings
-    if settings.is_file():
+    if (options.plugins or options.noctalia or options.avatar) and settings.is_file():
         from kineticsync.toml_io import load_toml
 
         data = load_toml(settings)
         plugins = data.get("plugins")
         sources = plugins.get("source") if isinstance(plugins, dict) else None
-        if isinstance(sources, list):
+        if options.plugins and isinstance(sources, list):
             for source in sources:
                 if isinstance(source, dict) and source.get("kind") == "path":
                     location = str(source.get("location") or "")
                     if location:
                         watched.append(paths.expand(location))
-    return watched
+    if options.default_choices:
+        watched.extend(kdeglobals_files(paths))
+        watched.extend(mimeapps_files(paths))
+    if options.apps:
+        discovered = {app.id: app for app in discover_default_apps(paths)}
+        for app_id in options.apps:
+            app = discovered.get(app_id)
+            if app is None:
+                continue
+            watched.extend(app.config_paths)
+        watched.extend(kdeglobals_files(paths))
+        watched.extend(mimeapps_files(paths))
+    unique: list[Path] = []
+    seen: set[Path] = set()
+    for path in watched:
+        if path in seen:
+            continue
+        seen.add(path)
+        unique.append(path)
+    return unique
 
 
 def write_units(executable: str | None = None) -> list[Path]:
@@ -137,6 +163,12 @@ def write_units(executable: str | None = None) -> list[Path]:
         ),
     )
     return [service, path_unit, timer]
+
+
+def reload_units() -> None:
+    write_units()
+    _systemctl("daemon-reload")
+    _systemctl("restart", PATH_NAME)
 
 
 def enable() -> None:

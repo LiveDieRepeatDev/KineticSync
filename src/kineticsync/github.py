@@ -3,18 +3,42 @@
 from __future__ import annotations
 
 import os
-import pty
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
+from kineticsync.options import load_raw_config, save_raw_config
 from kineticsync.paths import Paths
-from kineticsync.toml_io import load_toml, write_toml
 
 DEFAULT_REPO_NAME = "kineticsync-settings"
 REPO_PART = re.compile(r"^[A-Za-z0-9._-]+$")
-DEVICE_CODE = re.compile(r"\b([A-Z0-9]{4}-[A-Z0-9]{4})\b")
+TERMINAL_CANDIDATES = (
+    "kitty",
+    "ghostty",
+    "alacritty",
+    "kgx",
+    "gnome-terminal",
+    "konsole",
+    "xfce4-terminal",
+    "foot",
+    "wezterm",
+    "xterm",
+)
+LOGIN_SCRIPT = """\
+gh auth login
+status=$?
+printf '\\n'
+if [ "$status" -eq 0 ]; then
+  printf 'GitHub sign-in finished.\\n'
+else
+  printf 'GitHub sign-in did not finish.\\n'
+fi
+printf 'Press Enter to close this window.'
+IFS= read -r _
+exit "$status"
+"""
 
 
 class GitHubError(RuntimeError):
@@ -43,14 +67,15 @@ def current_login() -> str:
 
 
 def load_config(paths: Paths) -> dict[str, str]:
-    data = load_toml(paths.config_file)
+    data = load_raw_config(paths)
     repo = str(data.get("repo") or "")
     return {"repo": repo}
 
 
 def save_config(paths: Paths, repo: str) -> None:
-    paths.config_dir.mkdir(parents=True, exist_ok=True)
-    write_toml(paths.config_file, {"repo": repo})
+    data = load_raw_config(paths)
+    data["repo"] = repo
+    save_raw_config(paths, data)
 
 
 def normalize_repo(value: str, login: str) -> str:
@@ -167,104 +192,76 @@ def remote_head(paths: Paths) -> str:
     return _remote_head(paths.repo_dir)
 
 
-def start_login() -> None:
+def find_terminal() -> str:
+    names: list[str] = []
+    configured = os.environ.get("TERMINAL", "").strip()
+    if configured:
+        names.append(configured)
+    try:
+        from kineticsync.apps import default_terminal_command
+
+        user_terminal = default_terminal_command(Paths.default())
+        if user_terminal:
+            names.append(user_terminal)
+    except Exception:  # noqa: BLE001
+        pass
+    names.extend(TERMINAL_CANDIDATES)
+    seen: set[str] = set()
+    for name in names:
+        if name in seen:
+            continue
+        seen.add(name)
+        found = shutil.which(name)
+        if found:
+            return found
+    raise GitHubError("No terminal found. Run gh auth login in a terminal.")
+
+
+def login_terminal_command(terminal: str | None = None) -> list[str]:
+    terminal = terminal or find_terminal()
+    name = Path(terminal).name
+    runner = ["sh", "-c", LOGIN_SCRIPT]
+    title = "KineticSync GitHub sign-in"
+    if name == "kitty":
+        return [terminal, "--title", title, *runner]
+    if name == "ghostty":
+        return [terminal, f"--title={title}", "-e", *runner]
+    if name == "alacritty":
+        return [terminal, "--title", title, "-e", *runner]
+    if name == "kgx":
+        return [terminal, "--title", title, "-e", *runner]
+    if name == "gnome-terminal":
+        return [terminal, f"--title={title}", "--", *runner]
+    if name == "konsole":
+        return [terminal, "--title", title, "-e", *runner]
+    if name == "xfce4-terminal":
+        return [terminal, "--title", title, "-e", "sh -c " + sh_quote(LOGIN_SCRIPT)]
+    if name == "foot":
+        return [terminal, f"--title={title}", *runner]
+    if name == "wezterm":
+        return [terminal, "start", "--", *runner]
+    if name == "xterm":
+        return [terminal, "-title", title, "-e", *runner]
+    return [terminal, "-e", *runner]
+
+
+def sh_quote(value: str) -> str:
+    return "'" + value.replace("'", "'\"'\"'") + "'"
+
+
+def launch_login_terminal() -> subprocess.Popen[bytes]:
     if not shutil.which("gh"):
         raise GitHubError("gh is not installed")
-    subprocess.Popen(
-        [
-            "gh",
-            "auth",
-            "login",
-            "--hostname",
-            "github.com",
-            "--git-protocol",
-            "https",
-            "--web",
-            "--clipboard=false",
-        ],
-        start_new_session=True,
-    )
+    return subprocess.Popen(login_terminal_command(), start_new_session=True)
 
 
-class LoginSession:
-    """Drive `gh auth login` and expose the one-time browser code."""
-
-    def __init__(self) -> None:
-        self.output = ""
-        self.code = ""
-        self._entered = False
-        self._master = -1
-        self._proc: subprocess.Popen[bytes] | None = None
-
-    def start(self) -> None:
-        if not shutil.which("gh"):
-            raise GitHubError("gh is not installed")
-        master, slave = pty.openpty()
-        self._master = master
-        self._proc = subprocess.Popen(
-            [
-                "gh",
-                "auth",
-                "login",
-                "--hostname",
-                "github.com",
-                "--git-protocol",
-                "https",
-                "--web",
-                "--clipboard=false",
-            ],
-            stdin=slave,
-            stdout=slave,
-            stderr=slave,
-            close_fds=True,
-        )
-        os.close(slave)
-        os.set_blocking(master, False)
-
-    def poll(self) -> str:
-        if self._master < 0:
-            return self.output
-        try:
-            chunk = os.read(self._master, 4096)
-        except BlockingIOError:
-            chunk = b""
-        except OSError:
-            chunk = b""
-        if chunk:
-            self.output += chunk.decode("utf-8", errors="replace")
-            match = DEVICE_CODE.search(self.output)
-            if match:
-                self.code = match.group(1)
-            lowered = self.output.lower()
-            if not self._entered and (
-                "press enter" in lowered
-                or "one-time code" in lowered
-                or "authenticate git" in lowered
-            ):
-                self.send("\n")
-                self._entered = True
-            if "re-authenticate" in lowered and "y/n" in lowered:
-                self.send("y\n")
-        return self.output
-
-    def send(self, text: str) -> None:
-        if self._master >= 0:
-            os.write(self._master, text.encode("utf-8"))
-
-    def finished(self) -> bool:
-        return self._proc is not None and self._proc.poll() is not None
-
-    def returncode(self) -> int | None:
-        if self._proc is None:
-            return None
-        return self._proc.poll()
-
-    def close(self) -> None:
-        if self._proc is not None and self._proc.poll() is None:
-            self._proc.terminate()
-        if self._master >= 0:
-            os.close(self._master)
-            self._master = -1
+def run_login() -> int:
+    if not shutil.which("gh"):
+        raise GitHubError("gh is not installed")
+    if sys.stdin.isatty() and sys.stdout.isatty():
+        return subprocess.call(["gh", "auth", "login"])
+    process = launch_login_terminal()
+    return process.wait()
 
 
 def _drop_local_clone(paths: Paths) -> None:

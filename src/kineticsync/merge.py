@@ -9,52 +9,66 @@ from pathlib import Path
 from typing import Any
 
 from kineticsync.ini import dump_ini, parse_ini
+from kineticsync.options import BackupOptions, load_options
 from kineticsync.paths import Paths
 from kineticsync.snapshot import (
+    DEFAULT_CHOICE_KEYS,
     PORTABLE_KINETICWE_KEYS,
     WHOLE_KINETIC_FILES,
 )
 from kineticsync.toml_io import load_toml, write_toml
 
 
-def apply_snapshot(paths: Paths, source: Path) -> list[str]:
+def apply_snapshot(
+    paths: Paths,
+    source: Path,
+    options: BackupOptions | None = None,
+) -> list[str]:
+    options = options or load_options(paths)
     changed: list[str] = []
     paths.kinetic.mkdir(parents=True, exist_ok=True)
-
-    kinetic_src = source / "kineticwe"
-    for name in WHOLE_KINETIC_FILES:
-        incoming = kinetic_src / name
-        if incoming.is_file():
-            _write_if_changed(paths.kinetic / name, incoming.read_text(encoding="utf-8"), changed)
-
-    shortcuts = kinetic_src / "kglobalshortcutsrc"
-    if shortcuts.is_file():
-        merged = merge_shortcuts(
-            _read_text(paths.kinetic / "kglobalshortcutsrc"),
-            shortcuts.read_text(encoding="utf-8"),
-        )
-        _write_if_changed(paths.kinetic / "kglobalshortcutsrc", merged, changed)
-
-    kineticwe = kinetic_src / "kineticwe.kwe"
-    if kineticwe.is_file():
-        merged = merge_kineticwe(
-            _read_text(paths.kinetic / "kineticwe.kwe"),
-            kineticwe.read_text(encoding="utf-8"),
-        )
-        _write_if_changed(paths.kinetic / "kineticwe.kwe", merged, changed)
-
     manifest = _load_manifest(source)
-    restore_plugins(paths, source, manifest)
-    restore_avatar(paths, source, manifest)
+
+    if options.kineticwe:
+        kinetic_src = source / "kineticwe"
+        for name in WHOLE_KINETIC_FILES:
+            incoming = kinetic_src / name
+            if incoming.is_file():
+                _write_if_changed(paths.kinetic / name, incoming.read_text(encoding="utf-8"), changed)
+
+        shortcuts = kinetic_src / "kglobalshortcutsrc"
+        if shortcuts.is_file():
+            merged = merge_shortcuts(
+                _read_text(paths.kinetic / "kglobalshortcutsrc"),
+                shortcuts.read_text(encoding="utf-8"),
+            )
+            _write_if_changed(paths.kinetic / "kglobalshortcutsrc", merged, changed)
+
+        kineticwe = kinetic_src / "kineticwe.kwe"
+        if kineticwe.is_file():
+            merged = merge_kineticwe(
+                _read_text(paths.kinetic / "kineticwe.kwe"),
+                kineticwe.read_text(encoding="utf-8"),
+            )
+            _write_if_changed(paths.kinetic / "kineticwe.kwe", merged, changed)
+
+    if options.plugins:
+        restore_plugins(paths, source, manifest)
+    if options.avatar:
+        restore_avatar(paths, source, manifest)
 
     settings_src = source / "noctalia" / "settings.toml"
-    if settings_src.is_file():
+    if options.noctalia and settings_src.is_file():
         local = load_toml(paths.noctalia_settings)
         remote = load_toml(settings_src)
         merged_settings = merge_noctalia_settings(local, remote, paths)
         if merged_settings != local:
             write_toml(paths.noctalia_settings, merged_settings)
             changed.append(str(paths.noctalia_settings))
+
+    if options.default_choices:
+        restore_default_choices(paths, source, changed)
+    restore_selected_apps(paths, source, manifest, options, changed)
     return changed
 
 
@@ -136,6 +150,62 @@ def restore_plugins(paths: Paths, source: Path, manifest: dict[str, Any]) -> Non
         dest = paths.expand(location)
         dest.mkdir(parents=True, exist_ok=True)
         _replace_plugin_files(stored, dest)
+
+
+def restore_default_choices(paths: Paths, source: Path, changed: list[str]) -> None:
+    defaults = source / "defaults"
+    mime_dir = defaults / "mimeapps"
+    if mime_dir.is_dir():
+        for incoming in mime_dir.iterdir():
+            if not incoming.is_file():
+                continue
+            dest = paths.config_home / incoming.name
+            _write_if_changed(dest, incoming.read_text(encoding="utf-8"), changed)
+
+    kde_src = defaults / "kde-defaults"
+    if not kde_src.is_file():
+        return
+    incoming = parse_ini(kde_src.read_text(encoding="utf-8"))
+    incoming_general = incoming.section("General")
+    if incoming_general is None:
+        return
+    local_text = _read_text(paths.kdeglobals)
+    local = parse_ini(local_text) if local_text.strip() else parse_ini("")
+    target = local.ensure("General")
+    for key in DEFAULT_CHOICE_KEYS:
+        value = incoming_general.get(key)
+        if value is not None:
+            target.set(key, value)
+    _write_if_changed(paths.kdeglobals, dump_ini(local), changed)
+
+
+def restore_selected_apps(
+    paths: Paths,
+    source: Path,
+    manifest: dict[str, Any],
+    options: BackupOptions,
+    changed: list[str],
+) -> None:
+    for app in manifest.get("apps") or []:
+        if not isinstance(app, dict):
+            continue
+        app_id = str(app.get("id") or "")
+        if not app_id or not options.app_enabled(app_id):
+            continue
+        store = source / str(app.get("store") or f"apps/{app_id}")
+        tree = store / "tree"
+        if not tree.is_dir():
+            continue
+        for incoming in tree.rglob("*"):
+            if not incoming.is_file():
+                continue
+            relative = incoming.relative_to(tree)
+            dest = paths.home / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if dest.is_file() and dest.read_bytes() == incoming.read_bytes():
+                continue
+            shutil.copy2(incoming, dest)
+            changed.append(str(dest))
 
 
 def restore_avatar(paths: Paths, source: Path, manifest: dict[str, Any]) -> None:

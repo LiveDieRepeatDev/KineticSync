@@ -8,7 +8,7 @@ Display layout, input device ids, and monitor-specific Noctalia entries stay on 
 
 - Python 3.11 or newer
 - `git` and the GitHub CLI (`gh`)
-- `python-gobject`, GTK 4, and libadwaita for the graphical interface
+- PySide6 for the graphical interface, which follows the active Noctalia palette
 
 ## Install
 
@@ -110,7 +110,9 @@ kineticsync disable
 kineticsync status
 ```
 
-Running `kineticsync` with no arguments opens the graphical interface. From there you can sign in to GitHub, choose the private settings repository name, back up this machine, restore from GitHub, sync, and turn automatic syncing on or off.
+Running `kineticsync` with no arguments opens the graphical interface. The window follows the active Noctalia palette, the same colors Kinetic Settings uses. From there you can sign in to GitHub, choose the private settings repository name, choose what to back up, back up this machine, restore from GitHub, sync, and turn automatic syncing on or off. Sign in opens a terminal with the `gh auth login` screen.
+
+The backup list is read from the current user's config files. KineticSync looks at `~/.config/kdeglobals`, `~/.config/kineticwe/kdeglobals`, and `~/.config/mimeapps.list` for the default terminal, browser, file manager, and other apps set in KineticWE or Noctalia. Each discovered app can be turned on to back up that app's config files.
 
 ```sh
 kineticsync login
@@ -128,6 +130,9 @@ If this machine and GitHub both changed, KineticSync stops and asks which side t
 - Noctalia bar layout, widgets, plugin settings, plugin sources, and shell options
 - Local path plugin folders listed in Noctalia settings
 - The avatar image, when that file exists
+- Default app choices and selected default-app config files, when those options are turned on
+
+The graphical interface lets you choose which of those groups to include. Default apps are discovered from the current user's files, so the list follows whatever terminal, browser, file manager, and other defaults that user has set.
 
 ## What stays local
 

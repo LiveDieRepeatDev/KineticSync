@@ -17,9 +17,9 @@ exec python3 -m kineticsync "\$@"
 EOF
 chmod 755 "$BIN_DIR/kineticsync"
 
-if ! python3 -c "import gi" >/dev/null 2>&1; then
-  echo "KineticSync needs PyGObject, GTK 4, and libadwaita for the graphical interface." >&2
-  echo "On Arch/CachyOS: sudo pacman -S python-gobject gtk4 libadwaita" >&2
+if ! python3 -c "import PySide6" >/dev/null 2>&1; then
+  echo "KineticSync needs PySide6 for the graphical interface." >&2
+  echo "On Arch/CachyOS: sudo pacman -S pyside6" >&2
   exit 1
 fi
 
@@ -29,14 +29,24 @@ if ! command -v gh >/dev/null 2>&1 || ! command -v git >/dev/null 2>&1; then
   exit 1
 fi
 
-APPLICATIONS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+ICON_ROOT="$DATA_HOME/icons/hicolor"
+for size in 16 22 24 32 48 64 128 256 512; do
+  install -Dm644 "$ROOT/packaging/icons/hicolor/${size}x${size}/apps/kineticsync.png" \
+    "$ICON_ROOT/${size}x${size}/apps/kineticsync.png"
+done
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -f -t "$ICON_ROOT" >/dev/null 2>&1 || true
+fi
+
+APPLICATIONS_DIR="$DATA_HOME/applications"
 mkdir -p "$APPLICATIONS_DIR"
 cat > "$APPLICATIONS_DIR/kineticsync.desktop" <<EOF
 [Desktop Entry]
 Name=KineticSync
 Comment=Sync KineticWE and Noctalia settings across machines
 Exec=$BIN_DIR/kineticsync
-Icon=folder-sync
+Icon=kineticsync
 Terminal=false
 Type=Application
 Categories=Utility;Settings;

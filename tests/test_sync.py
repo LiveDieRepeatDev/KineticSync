@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from kineticsync.merge import apply_snapshot, merge_kineticwe, merge_noctalia_settings, merge_shortcuts
+from kineticsync.options import BackupOptions, save_options
 from kineticsync.paths import Paths
 from kineticsync.snapshot import export_snapshot, snapshot_hash
 from kineticsync.sync import compare, save_state
@@ -199,6 +200,13 @@ class SyncTests(unittest.TestCase):
             self.assertEqual(compare(self.paths), "conflict")
         finally:
             sync_module.remote_head = original
+
+    def test_disabled_kineticwe_is_left_out_of_the_snapshot(self) -> None:
+        save_options(self.paths, BackupOptions(kineticwe=False))
+        dest = self.home / "snapshot"
+        export_snapshot(self.paths, dest)
+        self.assertFalse((dest / "kineticwe").exists())
+        self.assertTrue((dest / "noctalia" / "settings.toml").is_file())
 
     def test_toml_round_trip_keeps_plugin_sources(self) -> None:
         text = dump_toml(SETTINGS)

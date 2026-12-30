@@ -2,7 +2,7 @@
 Name=KineticSync
 Comment=Sync KineticWE and Noctalia settings across machines
 Exec=kineticsync
-Icon=folder-sync
+Icon=kineticsync
 Terminal=false
 Type=Application
 Categories=Utility;Settings;

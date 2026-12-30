@@ -172,6 +172,10 @@ def backup_live_files(paths: Paths) -> Path:
             shutil.copy2(source, local_dir / name)
     if paths.noctalia_settings.is_file():
         shutil.copy2(paths.noctalia_settings, local_dir / "settings.toml")
+    if paths.kdeglobals.is_file():
+        shutil.copy2(paths.kdeglobals, local_dir / "kdeglobals")
+    if paths.mimeapps.is_file():
+        shutil.copy2(paths.mimeapps, local_dir / "mimeapps.list")
     return target
 
 

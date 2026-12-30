@@ -1,231 +1,275 @@
-"""Graphical interface for KineticSync."""
+"""Kinetic Settings style interface for KineticSync."""
 
 from __future__ import annotations
 
+import subprocess
+import sys
 import threading
+from dataclasses import dataclass
+from pathlib import Path
 
-import gi
-
-gi.require_version("Gtk", "4.0")
-gi.require_version("Adw", "1")
-from gi.repository import Adw, GLib, Gtk
+from PySide6.QtCore import QObject, QRect, QRectF, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QIcon, QPainter, QPainterPath
+from PySide6.QtWidgets import QApplication, QLineEdit, QWidget
 
 from kineticsync import systemd as systemd_units
+from kineticsync.apps import discover_default_apps
 from kineticsync.github import (
-    LoginSession,
     auth_status,
+    launch_login_terminal,
     load_config,
     select_repo,
     suggested_repo_name,
 )
+from kineticsync.options import BackupOptions, load_options, save_options
 from kineticsync.paths import Paths
 from kineticsync.sync import SyncConflict, backup, load_state, restore, sync
+from kineticsync.theme import Palette, load_palette
+
+MARGIN = 18
+CARD_RADIUS = 14
+ROW_RADIUS = 10
 
 
-class SyncWindow(Adw.ApplicationWindow):
-    def __init__(self, app: Adw.Application) -> None:
-        super().__init__(application=app, title="KineticSync")
-        self.set_default_size(560, 640)
-        self._busy = False
-        self._updating_switch = False
-        self._login: LoginSession | None = None
-        self._login_source = 0
+@dataclass
+class Hit:
+    name: str
+    rect: QRect
+    enabled: bool = True
+
+
+class _Bridge(QObject):
+    finished = Signal(str)
+    conflict = Signal(str)
+
+
+class SyncWindow(QWidget):
+    def __init__(self) -> None:
+        super().__init__()
+        self.setWindowTitle("KineticSync")
+        self.setMinimumSize(560, 640)
+        self.resize(660, 820)
+        icon = _window_icon()
+        if icon is not None:
+            self.setWindowIcon(icon)
+
         self.paths = Paths.default()
+        self.palette_data = load_palette(self.paths)
+        self._busy = False
+        self._updating = False
+        self._scroll = 0
+        self._content_height = 0
+        self._hits: list[Hit] = []
+        self._hover = ""
+        self._login_process: subprocess.Popen[bytes] | None = None
+        self._conflict = ""
+        self._log_lines = ["Ready."]
+        self._status = {
+            "account": "Signed out",
+            "repo": "Choose a repository name",
+            "sync": "Never",
+            "automatic": "Disabled",
+        }
+        self._automatic = False
+        self._options = load_options(self.paths)
+        self._apps = discover_default_apps(self.paths)
+        self._signin_label = "Sign in"
 
-        toolbar = Adw.ToolbarView()
-        header = Adw.HeaderBar()
-        toolbar.add_top_bar(header)
+        self.repo_edit = QLineEdit(self)
+        self.repo_edit.setText(suggested_repo_name(self.paths))
+        self.repo_edit.setPlaceholderText("kineticsync-settings")
+        self._style_repo_edit()
 
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        content.set_margin_top(18)
-        content.set_margin_bottom(18)
-        content.set_margin_start(18)
-        content.set_margin_end(18)
+        self._bridge = _Bridge()
+        self._bridge.finished.connect(self.finish_action)
+        self._bridge.conflict.connect(self.show_conflict)
 
-        intro = Gtk.Label(
-            label=(
-                "Back up KineticWE and Noctalia settings to a private GitHub "
-                "repository, then restore them on another machine."
-            ),
-            wrap=True,
-            xalign=0,
-        )
-        content.append(intro)
+        self._login_timer = QTimer(self)
+        self._login_timer.setInterval(400)
+        self._login_timer.timeout.connect(self.poll_login)
 
-        account_group = Adw.PreferencesGroup(title="GitHub")
-        self.github_row = Adw.ActionRow(title="Account")
-        self.signin_button = Gtk.Button(label="Sign in")
-        self.signin_button.set_valign(Gtk.Align.CENTER)
-        self.signin_button.connect("clicked", self.on_signin)
-        self.github_row.add_suffix(self.signin_button)
-        account_group.add(self.github_row)
+        self._theme_timer = QTimer(self)
+        self._theme_timer.setInterval(2000)
+        self._theme_timer.timeout.connect(self.refresh_theme)
+        self._theme_timer.start()
 
-        self.repo_entry = Adw.EntryRow(title="Settings repository name")
-        self.repo_entry.set_text(suggested_repo_name(self.paths))
-        self.save_repo_button = Gtk.Button(label="Save")
-        self.save_repo_button.set_valign(Gtk.Align.CENTER)
-        self.save_repo_button.connect("clicked", self.on_save_repo)
-        self.repo_entry.add_suffix(self.save_repo_button)
-        account_group.add(self.repo_entry)
-        content.append(account_group)
-
-        status_group = Adw.PreferencesGroup(title="Status")
-        self.repo_row = Adw.ActionRow(title="Settings repository")
-        self.sync_row = Adw.ActionRow(title="Last sync")
-        self.automatic_row = Adw.ActionRow(title="Automatic sync")
-        for row in (self.repo_row, self.sync_row, self.automatic_row):
-            status_group.add(row)
-        content.append(status_group)
-
-        buttons = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        buttons.set_homogeneous(True)
-        self.backup_button = Gtk.Button(label="Backup this machine")
-        self.restore_button = Gtk.Button(label="Restore from GitHub")
-        self.sync_button = Gtk.Button(label="Sync")
-        self.sync_button.add_css_class("suggested-action")
-        self.backup_button.connect("clicked", self.on_backup)
-        self.restore_button.connect("clicked", self.on_restore)
-        self.sync_button.connect("clicked", self.on_sync)
-        buttons.append(self.backup_button)
-        buttons.append(self.restore_button)
-        buttons.append(self.sync_button)
-        content.append(buttons)
-
-        auto_group = Adw.PreferencesGroup(title="Automatic sync")
-        self.auto_switch = Adw.SwitchRow(
-            title="Sync on login, on a timer, and when settings change"
-        )
-        self.auto_switch.connect("notify::active", self.on_auto_toggled)
-        auto_group.add(self.auto_switch)
-        content.append(auto_group)
-
-        log_label = Gtk.Label(label="Activity", xalign=0)
-        log_label.add_css_class("heading")
-        content.append(log_label)
-
-        scrolled = Gtk.ScrolledWindow()
-        scrolled.set_vexpand(True)
-        scrolled.set_min_content_height(160)
-        self.log_view = Gtk.TextView()
-        self.log_view.set_editable(False)
-        self.log_view.set_cursor_visible(False)
-        self.log_view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
-        self.log_view.set_monospace(True)
-        scrolled.set_child(self.log_view)
-        content.append(scrolled)
-
-        toolbar.set_content(content)
-        self.set_content(toolbar)
+        self.setMouseTracking(True)
         self.refresh_status()
-        self.append_log("Ready.")
 
-    def append_log(self, message: str) -> None:
-        buffer = self.log_view.get_buffer()
-        end = buffer.get_end_iter()
-        buffer.insert(end, message.rstrip() + "\n")
-        mark = buffer.create_mark(None, buffer.get_end_iter(), False)
-        self.log_view.scroll_to_mark(mark, 0.0, True, 0.0, 1.0)
-
-    def set_busy(self, busy: bool) -> None:
-        self._busy = busy
-        for button in (
-            self.backup_button,
-            self.restore_button,
-            self.sync_button,
-            self.signin_button,
-            self.save_repo_button,
-        ):
-            button.set_sensitive(not busy)
-        self.auto_switch.set_sensitive(not busy)
-        self.repo_entry.set_sensitive(not busy)
+    def refresh_theme(self) -> None:
+        palette = load_palette(self.paths)
+        if palette == self.palette_data:
+            return
+        self.palette_data = palette
+        self._style_repo_edit()
+        self.update()
 
     def refresh_status(self) -> None:
         auth = auth_status()
         signed_in = bool(auth["signed_in"])
-        self.github_row.set_subtitle(str(auth["login"]) if signed_in else "Signed out")
-        self.signin_button.set_label("Sign in again" if signed_in else "Sign in")
+        self._status["account"] = str(auth["login"]) if signed_in else "Signed out"
+        self._signin_label = "Sign in again" if signed_in else "Sign in"
         repo = load_config(self.paths)["repo"] or "Choose a repository name"
-        self.repo_row.set_subtitle(repo)
-        if not self.repo_entry.get_text().strip():
-            self.repo_entry.set_text(suggested_repo_name(self.paths))
+        self._status["repo"] = repo
+        if not self.repo_edit.text().strip():
+            self.repo_edit.setText(suggested_repo_name(self.paths))
         state = load_state(self.paths)
-        self.sync_row.set_subtitle(_format_sync_time(str(state.get("last_sync_at") or "")))
-        automatic = bool(systemd_units.status_snapshot()["automatic_enabled"])
-        self.automatic_row.set_subtitle("Enabled" if automatic else "Disabled")
-        self._updating_switch = True
-        self.auto_switch.set_active(automatic)
-        self._updating_switch = False
+        self._status["sync"] = _format_sync_time(str(state.get("last_sync_at") or ""))
+        self._automatic = bool(systemd_units.status_snapshot()["automatic_enabled"])
+        self._status["automatic"] = "Enabled" if self._automatic else "Disabled"
+        self._updating = True
+        self._options = load_options(self.paths)
+        self._apps = discover_default_apps(self.paths)
+        self._updating = False
+        self.update()
 
-    def on_signin(self, _button: Gtk.Button) -> None:
-        if self._login is not None:
+    def append_log(self, message: str) -> None:
+        for line in message.rstrip().splitlines() or [""]:
+            self._log_lines.append(line)
+        self._log_lines = self._log_lines[-200:]
+        self.update()
+
+    def set_busy(self, busy: bool) -> None:
+        self._busy = busy
+        self.repo_edit.setEnabled(not busy and not self._conflict)
+        self.update()
+
+    def paintEvent(self, _event) -> None:  # noqa: N802
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        colors = self.palette_data.colors
+        painter.fillRect(self.rect(), QColor(colors["surface"]))
+        self._hits = []
+        painter.save()
+        painter.translate(0, -self._scroll)
+        self._content_height = self._paint_content(painter)
+        painter.restore()
+        self._paint_scrollbar(painter)
+        if self._conflict:
+            self._paint_conflict(painter)
+        self._place_repo_edit()
+
+    def wheelEvent(self, event) -> None:  # noqa: N802
+        if self._conflict:
+            return
+        delta = event.angleDelta().y()
+        self._set_scroll(self._scroll - delta)
+        self.update()
+
+    def resizeEvent(self, event) -> None:  # noqa: N802
+        super().resizeEvent(event)
+        self._set_scroll(self._scroll)
+        self._place_repo_edit()
+
+    def mouseMoveEvent(self, event) -> None:  # noqa: N802
+        hit = self._hit_at(event.position().toPoint())
+        name = hit.name if hit and hit.enabled else ""
+        if name != self._hover:
+            self._hover = name
+            self.setCursor(Qt.CursorShape.PointingHandCursor if name else Qt.CursorShape.ArrowCursor)
+            self.update()
+
+    def mousePressEvent(self, event) -> None:  # noqa: N802
+        if event.button() != Qt.MouseButton.LeftButton or self._busy:
+            return
+        hit = self._hit_at(event.position().toPoint())
+        if hit is None or not hit.enabled:
+            return
+        self._activate(hit.name)
+
+    def _activate(self, name: str) -> None:
+        if name == "signin":
+            self.on_signin()
+        elif name == "save-repo":
+            self.on_save_repo()
+        elif name == "backup":
+            self.run_action("Backing up this machine...", lambda: backup(self.paths).message)
+        elif name == "restore":
+            self.run_action("Restoring from GitHub...", lambda: restore(self.paths).message)
+        elif name == "sync":
+            self.run_action("Syncing with GitHub...", lambda: sync(self.paths).message)
+        elif name == "automatic":
+            self.on_auto_toggled(not self._automatic)
+        elif name.startswith("option:"):
+            self.on_backup_option_toggled(name.split(":", 1)[1])
+        elif name.startswith("app:"):
+            self.on_app_toggled(name.split(":", 1)[1])
+        elif name == "conflict-local":
+            self._conflict = ""
+            self.run_action("Keeping this machine...", lambda: sync(self.paths, keep="local").message)
+        elif name == "conflict-remote":
+            self._conflict = ""
+            self.run_action("Using GitHub settings...", lambda: sync(self.paths, keep="remote").message)
+        elif name == "conflict-cancel":
+            self._conflict = ""
+            self.append_log("Sync cancelled.")
+            self.set_busy(False)
+            self.refresh_status()
+
+    def on_signin(self) -> None:
+        if self._login_process is not None and self._login_process.poll() is None:
+            self.append_log("GitHub sign-in is already open in a terminal.")
             return
         try:
-            session = LoginSession()
-            session.start()
+            self._login_process = launch_login_terminal()
         except Exception as exc:  # noqa: BLE001
             self.append_log(f"Error: {exc}")
             return
-        self._login = session
-        self.append_log("Starting GitHub sign-in...")
-        self._login_source = GLib.timeout_add(250, self.poll_login)
+        self.append_log("Opened a terminal with the GitHub sign-in screen.")
+        self._login_timer.start()
 
-    def poll_login(self) -> bool:
-        session = self._login
-        if session is None:
-            return False
-        session.poll()
-        if session.code and not getattr(self, "_login_dialog_shown", False):
-            self._login_dialog_shown = True
-            self.show_login_dialog(session.code)
-        if session.finished():
-            session.close()
-            self._login = None
-            self._login_dialog_shown = False
-            self.refresh_status()
-            if auth_status()["signed_in"]:
-                self.append_log("Signed in to GitHub.")
-            else:
-                detail = session.output.strip() or "GitHub sign-in did not finish."
-                self.append_log(detail)
-            return False
-        return True
+    def poll_login(self) -> None:
+        process = self._login_process
+        if process is None:
+            self._login_timer.stop()
+            return
+        if process.poll() is None:
+            return
+        self._login_timer.stop()
+        self._login_process = None
+        self.refresh_status()
+        if auth_status()["signed_in"]:
+            self.append_log("Signed in to GitHub.")
+        else:
+            self.append_log("GitHub sign-in did not finish.")
 
-    def show_login_dialog(self, code: str) -> None:
-        dialog = Adw.AlertDialog(
-            heading="Sign in to GitHub",
-            body=(
-                f"Enter this code in the browser window:\n\n{code}\n\n"
-                "KineticSync will continue after GitHub accepts the sign-in."
-            ),
-        )
-        dialog.add_response("close", "Close")
-        dialog.present(self)
-        self.append_log(f"GitHub sign-in code: {code}")
-
-    def on_save_repo(self, _button: Gtk.Button) -> None:
-        name = self.repo_entry.get_text()
+    def on_save_repo(self) -> None:
+        name = self.repo_edit.text()
         self.run_action("Saving repository name...", lambda: self._save_repo(name))
 
     def _save_repo(self, name: str) -> str:
         repo = select_repo(self.paths, name)
         return f"Settings repository set to {repo}."
 
-    def on_backup(self, _button: Gtk.Button) -> None:
-        self.run_action("Backing up this machine...", lambda: backup(self.paths).message)
-
-    def on_restore(self, _button: Gtk.Button) -> None:
-        self.run_action("Restoring from GitHub...", lambda: restore(self.paths).message)
-
-    def on_sync(self, _button: Gtk.Button) -> None:
-        self.run_action("Syncing with GitHub...", lambda: sync(self.paths).message)
-
-    def on_auto_toggled(self, row: Adw.SwitchRow, _param) -> None:
-        if self._updating_switch or self._busy:
+    def on_auto_toggled(self, enabled: bool) -> None:
+        if self._updating or self._busy:
             return
-        if row.get_active():
+        if enabled:
             self.run_action("Enabling automatic sync...", self._enable_now)
         else:
             self.run_action("Disabling automatic sync...", self._disable_now)
+
+    def on_backup_option_toggled(self, key: str) -> None:
+        if self._updating or self._busy:
+            return
+        current = getattr(self._options, key)
+        setattr(self._options, key, not current)
+        save_options(self.paths, self._options)
+        self._refresh_watch_units()
+        self.append_log("Saved backup choices.")
+
+    def on_app_toggled(self, app_id: str) -> None:
+        if self._updating or self._busy:
+            return
+        selected = list(self._options.apps)
+        if app_id in selected:
+            selected.remove(app_id)
+        else:
+            selected.append(app_id)
+        self._options.apps = selected
+        save_options(self.paths, self._options)
+        self._refresh_watch_units()
+        self.append_log("Saved backup choices.")
 
     def run_action(self, start_message: str, action) -> None:
         if self._busy:
@@ -237,45 +281,29 @@ class SyncWindow(Adw.ApplicationWindow):
             try:
                 message = action()
             except SyncConflict as exc:
-                GLib.idle_add(self.show_conflict, str(exc))
+                self._bridge.conflict.emit(str(exc))
             except Exception as exc:  # noqa: BLE001
-                GLib.idle_add(self.finish_action, f"Error: {exc}")
+                self._bridge.finished.emit(f"Error: {exc}")
             else:
-                GLib.idle_add(self.finish_action, message)
+                self._bridge.finished.emit(message)
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def show_conflict(self, message: str) -> bool:
+    def show_conflict(self, message: str) -> None:
         self.append_log(message)
+        self._conflict = message
         self.set_busy(False)
-        dialog = Adw.AlertDialog(
-            heading="Settings changed in two places",
-            body="This machine and GitHub both have newer settings. Choose which side to keep.",
-        )
-        dialog.add_response("cancel", "Cancel")
-        dialog.add_response("local", "Keep this machine")
-        dialog.add_response("remote", "Use GitHub")
-        dialog.set_response_appearance("local", Adw.ResponseAppearance.SUGGESTED)
-        dialog.set_default_response("cancel")
-        dialog.set_close_response("cancel")
-        dialog.connect("response", self.on_conflict_response)
-        dialog.present(self)
-        return False
+        self.repo_edit.setEnabled(False)
+        self.update()
 
-    def on_conflict_response(self, _dialog: Adw.AlertDialog, response: str) -> None:
-        if response == "local":
-            self.run_action("Keeping this machine...", lambda: sync(self.paths, keep="local").message)
-        elif response == "remote":
-            self.run_action("Using GitHub settings...", lambda: sync(self.paths, keep="remote").message)
-        else:
-            self.append_log("Sync cancelled.")
-            self.refresh_status()
-
-    def finish_action(self, message: str) -> bool:
+    def finish_action(self, message: str) -> None:
         self.append_log(message)
         self.set_busy(False)
         self.refresh_status()
-        return False
+
+    def _refresh_watch_units(self) -> None:
+        if systemd_units.status_snapshot().get("automatic_enabled"):
+            systemd_units.reload_units()
 
     @staticmethod
     def _enable_now() -> str:
@@ -287,17 +315,378 @@ class SyncWindow(Adw.ApplicationWindow):
         systemd_units.disable()
         return "Automatic sync disabled."
 
+    def _paint_content(self, painter: QPainter) -> int:
+        colors = self.palette_data.colors
+        width = self.width() - MARGIN * 2 - 10
+        y = 16
+        y = self._draw_wrapped(
+            painter,
+            "Back up KineticWE and Noctalia settings to a private GitHub repository, then restore them on another machine.",
+            QRect(MARGIN, y, width, 80),
+            colors["on_surface_variant"],
+            11,
+        )
+        y += 14
+        y = self._section(painter, "GitHub", y, width)
+        y = self._card_github(painter, y, width)
+        y += 16
+        y = self._section(painter, "Status", y, width)
+        y = self._card_status(painter, y, width)
+        y += 16
+        y = self._action_buttons(painter, y, width)
+        y += 16
+        y = self._section(painter, "Automatic sync", y, width)
+        y = self._card_switches(
+            painter,
+            y,
+            width,
+            [
+                (
+                    "automatic",
+                    "Sync on login, on a timer, and when settings change",
+                    "Keeps this machine and GitHub in step after you sign in.",
+                    self._automatic,
+                )
+            ],
+        )
+        y += 16
+        y = self._section(painter, "What to back up", y, width)
+        y = self._draw_wrapped(
+            painter,
+            "KineticWE, Noctalia, plugins, and the avatar stay on unless you turn them off.",
+            QRect(MARGIN, y, width, 60),
+            colors["on_surface_variant"],
+            10,
+        )
+        y += 8
+        y = self._card_switches(
+            painter,
+            y,
+            width,
+            [
+                ("option:kineticwe", "KineticWE settings", "Keybinds, appearance, window rules, and portable compositor settings", self._options.kineticwe),
+                ("option:noctalia", "Noctalia settings", "Bar layout, widgets, plugin settings, and shell options", self._options.noctalia),
+                ("option:plugins", "Local plugin folders", "Path plugin sources listed in Noctalia settings", self._options.plugins),
+                ("option:avatar", "Avatar image", "The avatar file named in Noctalia settings", self._options.avatar),
+                ("option:default_choices", "Default app choices", "The terminal, browser, and other defaults stored in this user's config files", self._options.default_choices),
+            ],
+        )
+        y += 16
+        y = self._section(painter, "Default app configs", y, width)
+        y = self._draw_wrapped(
+            painter,
+            "These apps come from this user's KineticWE and Noctalia default-app files. Turn one on to back up that app's config files.",
+            QRect(MARGIN, y, width, 60),
+            colors["on_surface_variant"],
+            10,
+        )
+        y += 8
+        if self._apps:
+            rows = [
+                (f"app:{app.id}", app.name, app.subtitle, self._options.app_enabled(app.id))
+                for app in self._apps
+            ]
+        else:
+            rows = [
+                (
+                    "apps-empty",
+                    "No default apps found",
+                    "Set defaults in KineticWE or Noctalia, then reopen KineticSync.",
+                    False,
+                )
+            ]
+        y = self._card_switches(painter, y, width, rows, toggles=bool(self._apps))
+        y += 16
+        y = self._section(painter, "Activity", y, width)
+        y = self._card_log(painter, y, width)
+        return y + 18
 
-class SyncApplication(Adw.Application):
-    def __init__(self) -> None:
-        super().__init__(application_id="dev.livedierepeat.KineticSync")
-        self.connect("activate", self.on_activate)
+    def _card_github(self, painter: QPainter, y: int, width: int) -> int:
+        colors = self.palette_data.colors
+        card = QRect(MARGIN, y, width, 148)
+        self._fill_card(painter, card)
+        self._text(painter, "Account", MARGIN + 16, y + 16, colors["on_surface"], 12, True)
+        self._text(painter, self._status["account"], MARGIN + 16, y + 36, colors["on_surface_variant"], 10)
+        button = QRect(card.right() - 132, y + 18, 116, 34)
+        self._button(painter, "signin", button, self._signin_label, primary=False)
+        self._text(painter, "Settings repository name", MARGIN + 16, y + 72, colors["on_surface"], 12, True)
+        field = QRect(MARGIN + 16, y + 96, width - 132, 36)
+        self._repo_field = field
+        save = QRect(field.right() + 8, y + 96, 84, 36)
+        self._button(painter, "save-repo", save, "Save", primary=True)
+        return card.bottom() + 1
 
-    def on_activate(self, _app: Adw.Application) -> None:
-        window = self.props.active_window
-        if window is None:
-            window = SyncWindow(self)
-        window.present()
+    def _card_status(self, painter: QPainter, y: int, width: int) -> int:
+        colors = self.palette_data.colors
+        rows = (
+            ("Settings repository", self._status["repo"]),
+            ("Last sync", self._status["sync"]),
+            ("Automatic sync", self._status["automatic"]),
+        )
+        card = QRect(MARGIN, y, width, 16 + len(rows) * 52)
+        self._fill_card(painter, card)
+        row_y = y + 8
+        for title, value in rows:
+            self._text(painter, title, MARGIN + 16, row_y + 8, colors["on_surface"], 12, True)
+            self._text(painter, value, MARGIN + 16, row_y + 28, colors["on_surface_variant"], 10)
+            row_y += 52
+        return card.bottom() + 1
+
+    def _action_buttons(self, painter: QPainter, y: int, width: int) -> int:
+        gap = 8
+        button_width = (width - gap * 2) // 3
+        labels = (
+            ("backup", "Backup this machine", False),
+            ("restore", "Restore from GitHub", False),
+            ("sync", "Sync", True),
+        )
+        for index, (name, label, primary) in enumerate(labels):
+            rect = QRect(MARGIN + index * (button_width + gap), y, button_width, 40)
+            self._button(painter, name, rect, label, primary=primary)
+        return y + 40
+
+    def _card_switches(
+        self,
+        painter: QPainter,
+        y: int,
+        width: int,
+        rows: list[tuple[str, str, str, bool]],
+        toggles: bool = True,
+    ) -> int:
+        colors = self.palette_data.colors
+        heights = [self._switch_row_height(subtitle, width) for _name, _title, subtitle, _on in rows]
+        card = QRect(MARGIN, y, width, 8 + sum(heights))
+        self._fill_card(painter, card)
+        row_y = y + 4
+        for (name, title, subtitle, enabled), height in zip(rows, heights, strict=True):
+            self._text(painter, title, MARGIN + 16, row_y + 10, colors["on_surface"], 12, True)
+            self._draw_wrapped(
+                painter,
+                subtitle,
+                QRect(MARGIN + 16, row_y + 30, width - 92, height - 36),
+                colors["on_surface_variant"],
+                10,
+            )
+            if toggles and name != "apps-empty":
+                toggle = QRect(card.right() - 62, row_y + (height - 24) // 2, 46, 24)
+                self._toggle(painter, name, toggle, enabled)
+            row_y += height
+        return card.bottom() + 1
+
+    def _card_log(self, painter: QPainter, y: int, width: int) -> int:
+        colors = self.palette_data.colors
+        line_height = 18
+        visible = self._log_lines[-12:]
+        height = max(140, 20 + len(visible) * line_height)
+        card = QRect(MARGIN, y, width, height)
+        self._fill_card(painter, card)
+        text_y = y + 12
+        for line in visible:
+            self._text(painter, line, MARGIN + 14, text_y, colors["on_surface_variant"], 10)
+            text_y += line_height
+        return card.bottom() + 1
+
+    def _paint_conflict(self, painter: QPainter) -> None:
+        colors = self.palette_data.colors
+        painter.fillRect(self.rect(), QColor(0, 0, 0, 150))
+        width = min(460, self.width() - 48)
+        card = QRect((self.width() - width) // 2, (self.height() - 220) // 2, width, 220)
+        self._fill_round(painter, card, QColor(colors["surface_container"]), CARD_RADIUS)
+        self._text(painter, "Settings changed in two places", card.x() + 18, card.y() + 18, colors["on_surface"], 13, True)
+        self._draw_wrapped(
+            painter,
+            "This machine and GitHub both have newer settings. Choose which side to keep.",
+            QRect(card.x() + 18, card.y() + 48, card.width() - 36, 60),
+            colors["on_surface_variant"],
+            11,
+        )
+        buttons = (
+            ("conflict-cancel", "Cancel", False),
+            ("conflict-local", "Keep this machine", True),
+            ("conflict-remote", "Use GitHub", False),
+        )
+        button_width = (card.width() - 48) // 3
+        for index, (name, label, primary) in enumerate(buttons):
+            rect = QRect(card.x() + 16 + index * (button_width + 8), card.bottom() - 56, button_width, 36)
+            self._button(painter, name, rect, label, primary=primary, overlay=True)
+
+    def _paint_scrollbar(self, painter: QPainter) -> None:
+        overflow = self._content_height - self.height()
+        if overflow <= 0:
+            return
+        colors = self.palette_data.colors
+        track = QRect(self.width() - 8, 8, 4, self.height() - 16)
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor(colors["surface_container"]))
+        painter.drawRoundedRect(track, 2, 2)
+        thumb_height = max(32, int(track.height() * self.height() / self._content_height))
+        travel = track.height() - thumb_height
+        thumb_y = track.y() + int(travel * self._scroll / overflow)
+        painter.setBrush(QColor(colors["outline_variant"]))
+        painter.drawRoundedRect(QRect(track.x(), thumb_y, track.width(), thumb_height), 2, 2)
+
+    def _section(self, painter: QPainter, title: str, y: int, width: int) -> int:
+        self._text(painter, title, MARGIN, y, self.palette_data.colors["secondary"], 13, True)
+        return y + 26
+
+    def _button(
+        self,
+        painter: QPainter,
+        name: str,
+        rect: QRect,
+        label: str,
+        primary: bool,
+        overlay: bool = False,
+    ) -> None:
+        colors = self.palette_data.colors
+        enabled = not self._busy or overlay
+        if primary:
+            fill = colors["primary"] if enabled else colors["surface_container_high"]
+            text = colors["on_primary"] if enabled else colors["on_surface_variant"]
+        else:
+            fill = colors["surface_container_high"]
+            if self._hover == name and enabled:
+                fill = colors["surface_container_highest"]
+            text = colors["on_surface"] if enabled else colors["on_surface_variant"]
+        self._fill_round(painter, rect, QColor(fill), 10)
+        self._centered(painter, label, rect, text, 11, True)
+        hit = self._viewport_rect(rect, overlay)
+        if hit is not None:
+            self._hits.append(Hit(name, hit, enabled))
+
+    def _toggle(self, painter: QPainter, name: str, rect: QRect, enabled_on: bool) -> None:
+        colors = self.palette_data.colors
+        enabled = not self._busy
+        track = colors["primary"] if enabled_on else colors["surface_container_highest"]
+        if not enabled:
+            track = colors["outline_variant"]
+        self._fill_round(painter, rect, QColor(track), rect.height() / 2)
+        knob = 18
+        knob_x = rect.right() - knob - 3 if enabled_on else rect.x() + 3
+        knob_rect = QRect(knob_x, rect.y() + 3, knob, knob)
+        knob_color = colors["on_primary"] if enabled_on else colors["on_surface"]
+        self._fill_round(painter, knob_rect, QColor(knob_color), knob / 2)
+        hit = self._viewport_rect(rect.adjusted(-8, -8, 8, 8), False)
+        if hit is not None:
+            self._hits.append(Hit(name, hit, enabled))
+
+    def _fill_card(self, painter: QPainter, rect: QRect) -> None:
+        self._fill_round(painter, rect, QColor(self.palette_data.colors["surface_container"]), CARD_RADIUS)
+
+    def _fill_round(self, painter: QPainter, rect: QRect, color: QColor, radius: float) -> None:
+        path = QPainterPath()
+        path.addRoundedRect(QRectF(rect), radius, radius)
+        painter.fillPath(path, color)
+
+    def _text(
+        self,
+        painter: QPainter,
+        text: str,
+        x: int,
+        y: int,
+        color: str,
+        size: int,
+        bold: bool = False,
+    ) -> None:
+        painter.setFont(_font(size, bold))
+        painter.setPen(QColor(color))
+        painter.drawText(x, y + QFontMetrics(painter.font()).ascent(), text)
+
+    def _centered(self, painter: QPainter, text: str, rect: QRect, color: str, size: int, bold: bool) -> None:
+        painter.setFont(_font(size, bold))
+        painter.setPen(QColor(color))
+        painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, text)
+
+    def _draw_wrapped(
+        self,
+        painter: QPainter,
+        text: str,
+        rect: QRect,
+        color: str,
+        size: int,
+    ) -> int:
+        painter.setFont(_font(size, False))
+        painter.setPen(QColor(color))
+        bounds = painter.boundingRect(rect, Qt.TextFlag.TextWordWrap, text)
+        painter.drawText(rect, Qt.TextFlag.TextWordWrap, text)
+        return rect.y() + max(bounds.height(), QFontMetrics(painter.font()).height())
+
+    def _switch_row_height(self, subtitle: str, width: int) -> int:
+        metrics = QFontMetrics(_font(10, False))
+        bounds = metrics.boundingRect(QRect(0, 0, width - 92, 80), Qt.TextFlag.TextWordWrap, subtitle)
+        return max(64, 40 + bounds.height())
+
+    def _viewport_rect(self, rect: QRect, overlay: bool) -> QRect | None:
+        if overlay:
+            return QRect(rect)
+        shifted = QRect(rect)
+        shifted.translate(0, -self._scroll)
+        if shifted.bottom() < 0 or shifted.top() > self.height():
+            return None
+        return shifted
+
+    def _hit_at(self, point) -> Hit | None:
+        hits = self._hits
+        if self._conflict:
+            hits = [hit for hit in hits if hit.name.startswith("conflict-")]
+        for hit in reversed(hits):
+            if hit.rect.contains(point):
+                return hit
+        return None
+
+    def _set_scroll(self, value: int) -> None:
+        overflow = max(0, self._content_height - self.height())
+        self._scroll = max(0, min(value, overflow))
+        self._place_repo_edit()
+
+    def _place_repo_edit(self) -> None:
+        field = getattr(self, "_repo_field", None)
+        if field is None or self._conflict:
+            self.repo_edit.hide()
+            return
+        placed = QRect(field)
+        placed.translate(0, -self._scroll)
+        self.repo_edit.setGeometry(placed.adjusted(10, 2, -10, -2))
+        self.repo_edit.setVisible(placed.bottom() > 0 and placed.top() < self.height())
+
+    def _style_repo_edit(self) -> None:
+        colors = self.palette_data.colors
+        self.repo_edit.setStyleSheet(
+            f"""
+            QLineEdit {{
+                background: {colors["surface_container_high"]};
+                color: {colors["on_surface"]};
+                border: 1px solid {colors["outline_variant"]};
+                border-radius: 8px;
+                padding: 4px 8px;
+                selection-background-color: {colors["primary"]};
+                selection-color: {colors["on_primary"]};
+            }}
+            """
+        )
+        self.repo_edit.setFont(_font(11, False))
+
+    def sizeHint(self) -> QSize:  # noqa: N802
+        return QSize(660, 820)
+
+
+def _font(size: int, bold: bool) -> QFont:
+    font = QFont("Noto Sans")
+    font.setPointSize(size)
+    font.setBold(bold)
+    return font
+
+
+def _window_icon() -> QIcon | None:
+    candidates = [
+        Path.home() / ".local/share/icons/hicolor/256x256/apps/kineticsync.png",
+        Path("/usr/share/icons/hicolor/256x256/apps/kineticsync.png"),
+        Path(__file__).resolve().parents[2] / "packaging/icons/kineticsync.png",
+    ]
+    for path in candidates:
+        if path.is_file():
+            return QIcon(str(path))
+    return None
 
 
 def _format_sync_time(value: str) -> str:
@@ -313,5 +702,17 @@ def _format_sync_time(value: str) -> str:
 
 
 def run_gui() -> int:
-    app = SyncApplication()
-    return app.run(None)
+    try:
+        app = QApplication.instance() or QApplication(sys.argv)
+    except Exception as exc:  # noqa: BLE001
+        print(f"KineticSync needs PySide6 for the graphical interface: {exc}", file=sys.stderr)
+        return 1
+    app.setApplicationName("KineticSync")
+    app.setDesktopFileName("kineticsync")
+    app.setStyle("Fusion")
+    icon = _window_icon()
+    if icon is not None:
+        app.setWindowIcon(icon)
+    window = SyncWindow()
+    window.show()
+    return app.exec()

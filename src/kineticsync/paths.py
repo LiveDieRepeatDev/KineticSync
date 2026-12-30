@@ -18,12 +18,32 @@ class Paths:
         return cls(home=home)
 
     @property
+    def config_home(self) -> Path:
+        return self.home / ".config"
+
+    @property
+    def data_home(self) -> Path:
+        return self.home / ".local" / "share"
+
+    @property
+    def state_home(self) -> Path:
+        return self.home / ".local" / "state"
+
+    @property
     def kinetic(self) -> Path:
-        return self.home / ".config" / "kineticwe"
+        return self.config_home / "kineticwe"
+
+    @property
+    def kdeglobals(self) -> Path:
+        return self.config_home / "kdeglobals"
+
+    @property
+    def mimeapps(self) -> Path:
+        return self.config_home / "mimeapps.list"
 
     @property
     def noctalia_settings(self) -> Path:
-        return self.home / ".local" / "state" / "noctalia-kwe" / "settings.toml"
+        return self.state_home / "noctalia-kwe" / "settings.toml"
 
     @property
     def config_dir(self) -> Path:

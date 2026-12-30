@@ -14,19 +14,13 @@
         in {
           default = pkgs.python3Packages.buildPythonApplication {
             pname = "kineticsync";
-            version = "1.0.2";
+            version = "1.0.3";
             pyproject = true;
             src = self;
             build-system = [ pkgs.python3Packages.setuptools ];
-            dependencies = [ pkgs.python3Packages.pygobject3 ];
-            nativeBuildInputs = [
-              pkgs.gobject-introspection
-              pkgs.wrapGAppsHook4
-            ];
-            buildInputs = [
-              pkgs.gtk4
-              pkgs.libadwaita
-            ];
+            dependencies = [ pkgs.python3Packages.pyside6 ];
+            nativeBuildInputs = [ pkgs.qt6.wrapQtAppsHook ];
+            buildInputs = [ pkgs.qt6.qtbase ];
             makeWrapperArgs = [
               "--prefix"
               "PATH"
@@ -36,6 +30,10 @@
             postInstall = ''
               install -Dm644 packaging/kineticsync.desktop \
                 $out/share/applications/kineticsync.desktop
+              for size in 16 22 24 32 48 64 128 256 512; do
+                install -Dm644 packaging/icons/hicolor/${size}x${size}/apps/kineticsync.png \
+                  $out/share/icons/hicolor/${size}x${size}/apps/kineticsync.png
+              done
             '';
             doCheck = false;
             meta = {

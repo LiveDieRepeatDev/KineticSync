@@ -9,7 +9,9 @@ import sys
 
 from kineticsync import __version__
 from kineticsync import systemd as systemd_units
-from kineticsync.github import LoginSession, auth_status, load_config, select_repo
+from kineticsync.apps import discover_default_apps
+from kineticsync.github import auth_status, load_config, run_login, select_repo
+from kineticsync.options import load_options
 from kineticsync.paths import Paths
 from kineticsync.sync import SyncConflict, backup, restore, status_text, sync
 
@@ -104,9 +106,33 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if command == "status":
             auth = auth_status()
+            paths = Paths.default()
             print("github: " + (auth["login"] if auth["signed_in"] else "signed out"))
-            print("repository: " + (load_config(Paths.default())["repo"] or "not chosen"))
-            print(status_text(Paths.default()))
+            print("repository: " + (load_config(paths)["repo"] or "not chosen"))
+            print(status_text(paths))
+            options = load_options(paths)
+            print(
+                "backup: "
+                + ", ".join(
+                    name
+                    for name, enabled in (
+                        ("kineticwe", options.kineticwe),
+                        ("noctalia", options.noctalia),
+                        ("plugins", options.plugins),
+                        ("avatar", options.avatar),
+                        ("default-choices", options.default_choices),
+                    )
+                    if enabled
+                )
+            )
+            discovered = discover_default_apps(paths)
+            if discovered:
+                print("default apps:")
+                for app in discovered:
+                    selected = "on" if options.app_enabled(app.id) else "off"
+                    print(f"  {app.name} ({', '.join(app.roles)}; config backup {selected})")
+            else:
+                print("default apps: none found in this user's config files")
             print(systemd_units.status())
             return 0
         if command == "login":
@@ -127,29 +153,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _login_cli() -> int:
-    session = LoginSession()
-    session.start()
-    print("Follow the GitHub sign-in prompts.")
-    try:
-        while not session.finished():
-            session.poll()
-            if session.code:
-                print(f"One-time code: {session.code}")
-                session.code = ""
-            time_sleep()
-    finally:
-        session.close()
-    if auth_status()["signed_in"]:
-        print("Signed in to GitHub.")
-        return 0
-    print(session.output.strip() or "GitHub sign-in did not finish.", file=sys.stderr)
-    return 1
-
-
-def time_sleep() -> None:
-    import time
-
-    time.sleep(0.2)
+    return run_login()
 
 
 def _notify(title: str, body: str) -> None:
