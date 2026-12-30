@@ -81,7 +81,7 @@ To install it for the current user without changing the system configuration:
 nix profile install github:LiveDieRepeatDev/KineticSync
 ```
 
-The flake is the Nix package repository. After a release, the KineticSync package itself is also available from the KineticSync binary cache. Nix still downloads PySide6 and the other runtime libraries from the usual Nix caches:
+The flake is the Nix package repository. After a release, the same package is also available from the KineticSync binary cache. Cache files larger than GitHub Pages allows are stored on the matching GitHub release:
 
 ```sh
 nix profile install \

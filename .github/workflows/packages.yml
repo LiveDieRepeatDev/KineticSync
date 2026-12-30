@@ -82,12 +82,31 @@ jobs:
           set -euo pipefail
           nix build .#default
           ./result/bin/kineticsync --version
-          mkdir -p dist/nix
-          # Copy only the KineticSync output. The PySide6 runtime closure
-          # includes Qt WebEngine, whose compressed NAR is larger than
-          # GitHub's 100 MB file limit. Nix still substitutes PySide6 and
-          # the other runtime libraries from the official Nix cache.
-          nix copy --no-recursive --to "file://$GITHUB_WORKSPACE/dist/nix/cache?compression=xz" ./result
+          mkdir -p dist/nix/cache dist/nix/oversized
+          # The file cache must contain the runtime closure, including
+          # PySide6. Qt WebEngine's compressed NAR is larger than GitHub's
+          # 100 MB file limit, so those files are kept out of gh-pages and
+          # published later as GitHub release assets.
+          nix copy --to "file://$GITHUB_WORKSPACE/dist/nix/cache?compression=xz" ./result
+          shopt -s nullglob
+          for file in dist/nix/cache/nar/*; do
+            size="$(stat -c%s "$file")"
+            if (( size > 99 * 1024 * 1024 )); then
+              base="$(basename "$file")"
+              mv "$file" "dist/nix/oversized/$base"
+              info="$(grep -l "^URL: nar/${base}$" dist/nix/cache/*.narinfo || true)"
+              if [[ -z "$info" ]]; then
+                echo "No narinfo found for oversized cache file ${base}" >&2
+                exit 1
+              fi
+              if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+                echo "Oversized Nix cache files need a release tag" >&2
+                exit 1
+              fi
+              url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${base}"
+              sed -i "s|^URL: nar/${base}$|URL: ${url}|" "$info"
+            fi
+          done
           if find dist/nix/cache -type f -size +99M | grep -q .; then
             echo "Nix cache contains a file larger than GitHub's 100 MB limit" >&2
             exit 1
@@ -126,6 +145,16 @@ jobs:
             ln -sfn kineticsync.db.tar.gz kineticsync.db
             ln -sfn kineticsync.files.tar.gz kineticsync.files
           '
+      - name: Upload oversized Nix cache files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(artifacts/nix-package/oversized/*)
+          if (( ${#files[@]} )); then
+            gh release upload "${GITHUB_REF_NAME}" "${files[@]}" --repo "${GITHUB_REPOSITORY}" --clobber
+          fi
       - name: Push gh-pages
         run: |
           set -euo pipefail

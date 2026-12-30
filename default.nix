@@ -2,7 +2,7 @@
 
 pkgs.python3Packages.buildPythonApplication {
   pname = "kineticsync";
-  version = "1.0.5";
+  version = "1.0.6";
   pyproject = true;
   src = ./.;
   build-system = [ pkgs.python3Packages.setuptools ];

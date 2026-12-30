@@ -1,5 +1,5 @@
 Name:           kineticsync
-Version:        1.0.5
+Version:        1.0.6
 Release:        1%{?dist}
 Summary:        Sync KineticWE and Noctalia settings across machines with GitHub
 License:        MIT
@@ -46,6 +46,9 @@ done
 %{_datadir}/icons/hicolor/*/apps/kineticsync.png
 
 %changelog
+* Wed Dec 30 2026 LiveDieRepeatDev <calebwarta@icloud.com> - 1.0.6-1
+- Host oversized Nix cache files on the GitHub release
+
 * Wed Dec 30 2026 LiveDieRepeatDev <calebwarta@icloud.com> - 1.0.5-1
 - Publish the Nix package without the oversized Qt WebEngine cache files
 
