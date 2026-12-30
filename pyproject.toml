@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kineticsync"
+version = "1.0.0"
+description = "Sync KineticWE and Noctalia settings across machines with GitHub"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "LiveDieRepeatDev" }]
+dependencies = []
+
+[project.scripts]
+kineticsync = "kineticsync.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
