@@ -20,15 +20,17 @@ jobs:
           set -euo pipefail
           pacman -Syu --noconfirm base-devel git python python-build python-installer python-setuptools python-wheel
           useradd -m builder
-          version="${GITHUB_REF_NAME#v}"
-          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
-            version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "${GITHUB_REF_NAME#v}" != "$version" ]]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package version ${version}" >&2
+            exit 1
           fi
           rm -rf "/tmp/KineticSync-${version}"
           mkdir -p "/tmp/KineticSync-${version}" /tmp/src
           tar -cf - --exclude .git . | tar -xf - -C "/tmp/KineticSync-${version}"
           tar -czf "/tmp/src/kineticsync-${version}.tar.gz" -C /tmp "KineticSync-${version}"
           cp PKGBUILD /tmp/src/
+          sed -i "s|^pkgver=.*|pkgver=${version}|" /tmp/src/PKGBUILD
           sed -i "s|source=.*|source=(\"kineticsync-${version}.tar.gz\")|" /tmp/src/PKGBUILD
           chown -R builder:builder /tmp/src
           su builder -c 'cd /tmp/src && makepkg -d --noconfirm'
@@ -49,6 +51,10 @@ jobs:
           set -euo pipefail
           dnf install -y git rpm-build python3-devel python3-pip python3-setuptools python3-wheel tar gzip
           version="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "${GITHUB_REF_NAME#v}" != "$version" ]]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package version ${version}" >&2
+            exit 1
+          fi
           mkdir -p "$HOME/rpmbuild"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
           rm -rf "/tmp/KineticSync-${version}"
           mkdir -p "/tmp/KineticSync-${version}"

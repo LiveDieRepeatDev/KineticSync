@@ -1,5 +1,5 @@
 Name:           kineticsync
-Version:        1.0.0
+Version:        1.0.2
 Release:        1%{?dist}
 Summary:        Sync KineticWE and Noctalia settings across machines with GitHub
 License:        MIT
@@ -43,5 +43,5 @@ install -Dpm644 packaging/kineticsync.desktop %{buildroot}%{_datadir}/applicatio
 %{_datadir}/applications/kineticsync.desktop
 
 %changelog
-* Tue Dec 29 2026 LiveDieRepeatDev <calebwarta@icloud.com> - 1.0.0-1
+* Tue Dec 29 2026 LiveDieRepeatDev <calebwarta@icloud.com> - 1.0.2-1
 - Initial package

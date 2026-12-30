@@ -14,7 +14,7 @@
         in {
           default = pkgs.python3Packages.buildPythonApplication {
             pname = "kineticsync";
-            version = "1.0.0";
+            version = "1.0.2";
             pyproject = true;
             src = self;
             build-system = [ pkgs.python3Packages.setuptools ];
