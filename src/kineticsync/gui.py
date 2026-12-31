@@ -21,7 +21,14 @@ from kineticsync.github import (
     select_repo,
     suggested_repo_name,
 )
-from kineticsync.options import BackupOptions, load_options, save_options
+from kineticsync.options import (
+    MAX_SYNC_DAYS,
+    MAX_SYNC_HOURS,
+    BackupOptions,
+    load_options,
+    save_interval,
+    save_options,
+)
 from kineticsync.paths import Paths
 from kineticsync.sync import SyncConflict, backup, load_state, restore, sync
 from kineticsync.theme import Palette, load_palette
@@ -71,6 +78,7 @@ class SyncWindow(QWidget):
             "automatic": "Disabled",
         }
         self._automatic = False
+        self._paused = False
         self._options = load_options(self.paths)
         self._apps = discover_default_apps(self.paths)
         self._signin_label = "Sign in"
@@ -93,6 +101,11 @@ class SyncWindow(QWidget):
         self._theme_timer.timeout.connect(self.refresh_theme)
         self._theme_timer.start()
 
+        self._status_timer = QTimer(self)
+        self._status_timer.setInterval(2000)
+        self._status_timer.timeout.connect(self.refresh_automatic)
+        self._status_timer.start()
+
         self.setMouseTracking(True)
         self.refresh_status()
 
@@ -102,6 +115,31 @@ class SyncWindow(QWidget):
             return
         self.palette_data = palette
         self._style_repo_edit()
+        self.update()
+
+    def refresh_automatic(self) -> None:
+        if self._busy:
+            return
+        snapshot = systemd_units.status_snapshot()
+        automatic = bool(snapshot["automatic_enabled"])
+        paused = bool(snapshot.get("automatic_paused"))
+        options = load_options(self.paths)
+        if (
+            automatic == self._automatic
+            and paused == self._paused
+            and options.sync_days == self._options.sync_days
+            and options.sync_hours == self._options.sync_hours
+        ):
+            return
+        self._automatic = automatic
+        self._paused = paused
+        if self._automatic:
+            self._status["automatic"] = "Enabled"
+        elif self._paused:
+            self._status["automatic"] = "Paused"
+        else:
+            self._status["automatic"] = "Disabled"
+        self._options = options
         self.update()
 
     def refresh_status(self) -> None:
@@ -115,8 +153,15 @@ class SyncWindow(QWidget):
             self.repo_edit.setText(suggested_repo_name(self.paths))
         state = load_state(self.paths)
         self._status["sync"] = _format_sync_time(str(state.get("last_sync_at") or ""))
-        self._automatic = bool(systemd_units.status_snapshot()["automatic_enabled"])
-        self._status["automatic"] = "Enabled" if self._automatic else "Disabled"
+        snapshot = systemd_units.status_snapshot()
+        self._automatic = bool(snapshot["automatic_enabled"])
+        self._paused = bool(snapshot.get("automatic_paused"))
+        if self._automatic:
+            self._status["automatic"] = "Enabled"
+        elif self._paused:
+            self._status["automatic"] = "Paused"
+        else:
+            self._status["automatic"] = "Disabled"
         self._updating = True
         self._options = load_options(self.paths)
         self._apps = discover_default_apps(self.paths)
@@ -190,6 +235,8 @@ class SyncWindow(QWidget):
             self.run_action("Syncing with GitHub...", lambda: sync(self.paths).message)
         elif name == "automatic":
             self.on_auto_toggled(not self._automatic)
+        elif name in {"days-dec", "days-inc", "hours-dec", "hours-inc"}:
+            self.on_interval_step(name)
         elif name.startswith("option:"):
             self.on_backup_option_toggled(name.split(":", 1)[1])
         elif name.startswith("app:"):
@@ -246,8 +293,30 @@ class SyncWindow(QWidget):
             return
         if enabled:
             self.run_action("Enabling automatic sync...", self._enable_now)
-        else:
+        elif self._paused:
             self.run_action("Disabling automatic sync...", self._disable_now)
+        else:
+            self.run_action("Pausing automatic sync...", self._pause_now)
+
+    def on_interval_step(self, name: str) -> None:
+        if self._updating or self._busy:
+            return
+        days = self._options.sync_days
+        hours = self._options.sync_hours
+        if name == "days-dec":
+            days = max(0, days - 1)
+        elif name == "days-inc":
+            days = min(MAX_SYNC_DAYS, days + 1)
+        elif name == "hours-dec":
+            hours = max(0, hours - 1)
+        elif name == "hours-inc":
+            hours = min(MAX_SYNC_HOURS, hours + 1)
+        days, hours = save_interval(self.paths, days, hours)
+        self._options.sync_days = days
+        self._options.sync_hours = hours
+        self._refresh_watch_units()
+        self.append_log(f"Automatic sync interval set to {self._options.interval_label()}.")
+        self.update()
 
     def on_backup_option_toggled(self, key: str) -> None:
         if self._updating or self._busy:
@@ -311,6 +380,11 @@ class SyncWindow(QWidget):
         return "Automatic sync enabled.\n" + systemd_units.status()
 
     @staticmethod
+    def _pause_now() -> str:
+        systemd_units.pause()
+        return "Automatic sync paused."
+
+    @staticmethod
     def _disable_now() -> str:
         systemd_units.disable()
         return "Automatic sync disabled."
@@ -344,11 +418,13 @@ class SyncWindow(QWidget):
                 (
                     "automatic",
                     "Sync on login, on a timer, and when settings change",
-                    "Keeps this machine and GitHub in step after you sign in.",
+                    "Keeps this machine and GitHub in step after you sign in. Turning this off pauses automatic sync.",
                     self._automatic,
                 )
             ],
         )
+        y += 10
+        y = self._card_interval(painter, y, width)
         y += 16
         y = self._section(painter, "What to back up", y, width)
         y = self._draw_wrapped(
@@ -444,6 +520,41 @@ class SyncWindow(QWidget):
             rect = QRect(MARGIN + index * (button_width + gap), y, button_width, 40)
             self._button(painter, name, rect, label, primary=primary)
         return y + 40
+
+    def _card_interval(self, painter: QPainter, y: int, width: int) -> int:
+        colors = self.palette_data.colors
+        card = QRect(MARGIN, y, width, 92)
+        self._fill_card(painter, card)
+        self._text(painter, "Sync every", MARGIN + 16, y + 14, colors["on_surface"], 12, True)
+        self._text(
+            painter,
+            self._options.interval_label(),
+            MARGIN + 16,
+            y + 36,
+            colors["on_surface_variant"],
+            10,
+        )
+        self._stepper(painter, "days", "Days", self._options.sync_days, MARGIN + 16, y + 56)
+        self._stepper(painter, "hours", "Hours", self._options.sync_hours, MARGIN + 220, y + 56)
+        return card.bottom() + 1
+
+    def _stepper(
+        self,
+        painter: QPainter,
+        key: str,
+        label: str,
+        value: int,
+        x: int,
+        y: int,
+    ) -> None:
+        colors = self.palette_data.colors
+        self._text(painter, label, x, y, colors["on_surface_variant"], 10)
+        minus = QRect(x + 52, y - 4, 28, 24)
+        plus = QRect(x + 118, y - 4, 28, 24)
+        value_rect = QRect(x + 82, y - 4, 34, 24)
+        self._button(painter, f"{key}-dec", minus, "−", primary=False)
+        self._centered(painter, str(value), value_rect, colors["on_surface"], 11, True)
+        self._button(painter, f"{key}-inc", plus, "+", primary=False)
 
     def _card_switches(
         self,
@@ -713,6 +824,7 @@ def run_gui() -> int:
     icon = _window_icon()
     if icon is not None:
         app.setWindowIcon(icon)
+    systemd_units.start_applet()
     window = SyncWindow()
     window.show()
     return app.exec()

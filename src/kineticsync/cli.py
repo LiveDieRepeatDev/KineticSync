@@ -11,7 +11,7 @@ from kineticsync import __version__
 from kineticsync import systemd as systemd_units
 from kineticsync.apps import discover_default_apps
 from kineticsync.github import auth_status, load_config, run_login, select_repo
-from kineticsync.options import load_options
+from kineticsync.options import load_options, save_interval
 from kineticsync.paths import Paths
 from kineticsync.sync import SyncConflict, backup, restore, status_text, sync
 
@@ -48,12 +48,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     sub.add_parser("enable", help="install and start automatic sync")
+    sub.add_parser("pause", help="pause automatic sync without removing it")
     sub.add_parser("disable", help="stop and remove automatic sync")
     sub.add_parser("status", help="show sync status")
     sub.add_parser("login", help="sign in to GitHub")
     repo_parser = sub.add_parser("repo", help="show or set the settings repository name")
     repo_parser.add_argument("name", nargs="?", help="repository name, or owner/name")
+    interval_parser = sub.add_parser("interval", help="show or set how often automatic sync runs")
+    interval_parser.add_argument("--days", type=int, help="days between automatic syncs")
+    interval_parser.add_argument("--hours", type=int, help="hours between automatic syncs")
     sub.add_parser("gui", help="open the graphical interface")
+    sub.add_parser("applet", help="show the tray applet")
     return parser
 
 
@@ -64,12 +69,18 @@ def main(argv: list[str] | None = None) -> int:
 
     if command is None:
         command = "gui"
+        systemd_units.start_applet()
 
     try:
         if command == "gui":
             from kineticsync.gui import run_gui
 
+            systemd_units.start_applet()
             return run_gui()
+        if command == "applet":
+            from kineticsync.applet import run_applet
+
+            return run_applet()
         if command == "backup":
             result = backup()
             print(result.message)
@@ -100,9 +111,27 @@ def main(argv: list[str] | None = None) -> int:
             print("automatic sync enabled")
             print(systemd_units.status())
             return 0
+        if command == "pause":
+            systemd_units.pause()
+            print("automatic sync paused")
+            print(systemd_units.status())
+            return 0
         if command == "disable":
             systemd_units.disable()
             print("automatic sync disabled")
+            return 0
+        if command == "interval":
+            paths = Paths.default()
+            options = load_options(paths)
+            if args.days is None and args.hours is None:
+                print(options.interval_label())
+                return 0
+            days = options.sync_days if args.days is None else args.days
+            hours = options.sync_hours if args.hours is None else args.hours
+            days, hours = save_interval(paths, days, hours)
+            if systemd_units.status_snapshot().get("automatic_enabled"):
+                systemd_units.reload_units()
+            print(load_options(paths).interval_label())
             return 0
         if command == "status":
             auth = auth_status()

@@ -1,5 +1,5 @@
 Name:           kineticsync
-Version:        1.0.6
+Version:        1.0.7
 Release:        1%{?dist}
 Summary:        Sync KineticWE and Noctalia settings across machines with GitHub
 License:        MIT
@@ -31,6 +31,8 @@ python3 -m pip wheel --no-deps --wheel-dir dist .
 %install
 python3 -m pip install --no-deps --no-index --find-links dist --root %{buildroot} --prefix %{_prefix} %{name}
 install -Dpm644 packaging/kineticsync.desktop %{buildroot}%{_datadir}/applications/kineticsync.desktop
+install -Dpm644 packaging/kineticsync-applet.desktop %{buildroot}%{_sysconfdir}/xdg/autostart/kineticsync-applet.desktop
+install -Dpm644 packaging/kineticsync-applet.service %{buildroot}%{_userunitdir}/kineticsync-applet.service
 for size in 16 22 24 32 48 64 128 256 512; do
   install -Dpm644 packaging/icons/hicolor/${size}x${size}/apps/kineticsync.png \
     %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/kineticsync.png
@@ -43,9 +45,14 @@ done
 %{_prefix}/lib/python%{python3_version}/site-packages/kineticsync
 %{_prefix}/lib/python%{python3_version}/site-packages/kineticsync-*.dist-info
 %{_datadir}/applications/kineticsync.desktop
+%{_sysconfdir}/xdg/autostart/kineticsync-applet.desktop
+%{_userunitdir}/kineticsync-applet.service
 %{_datadir}/icons/hicolor/*/apps/kineticsync.png
 
 %changelog
+* Wed Dec 30 2026 LiveDieRepeatDev <calebwarta@icloud.com> - 1.0.7-1
+- Add the tray applet, pause automatic sync, and set the sync interval
+
 * Wed Dec 30 2026 LiveDieRepeatDev <calebwarta@icloud.com> - 1.0.6-1
 - Host oversized Nix cache files on the GitHub release
 

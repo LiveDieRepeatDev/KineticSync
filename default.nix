@@ -2,7 +2,7 @@
 
 pkgs.python3Packages.buildPythonApplication {
   pname = "kineticsync";
-  version = "1.0.6";
+  version = "1.0.7";
   pyproject = true;
   src = ./.;
   build-system = [ pkgs.python3Packages.setuptools ];
@@ -18,6 +18,10 @@ pkgs.python3Packages.buildPythonApplication {
   postInstall = ''
     install -Dm644 packaging/kineticsync.desktop \
       $out/share/applications/kineticsync.desktop
+    install -Dm644 packaging/kineticsync-applet.desktop \
+      $out/etc/xdg/autostart/kineticsync-applet.desktop
+    install -Dm644 packaging/kineticsync-applet.service \
+      $out/lib/systemd/user/kineticsync-applet.service
     for size in 16 22 24 32 48 64 128 256 512; do
       install -Dm644 packaging/icons/hicolor/''${size}x''${size}/apps/kineticsync.png \
         $out/share/icons/hicolor/''${size}x''${size}/apps/kineticsync.png

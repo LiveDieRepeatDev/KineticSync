@@ -53,9 +53,9 @@ def apply_snapshot(
             _write_if_changed(paths.kinetic / "kineticwe.kwe", merged, changed)
 
     if options.plugins:
-        restore_plugins(paths, source, manifest)
+        restore_plugins(paths, source, manifest, changed)
     if options.avatar:
-        restore_avatar(paths, source, manifest)
+        restore_avatar(paths, source, manifest, changed)
 
     settings_src = source / "noctalia" / "settings.toml"
     if options.noctalia and settings_src.is_file():
@@ -137,7 +137,12 @@ def merge_noctalia_settings(
     return merged
 
 
-def restore_plugins(paths: Paths, source: Path, manifest: dict[str, Any]) -> None:
+def restore_plugins(
+    paths: Paths,
+    source: Path,
+    manifest: dict[str, Any],
+    changed: list[str] | None = None,
+) -> None:
     plugins_root = source / "plugins"
     for plugin in manifest.get("plugins") or []:
         if not isinstance(plugin, dict):
@@ -149,7 +154,8 @@ def restore_plugins(paths: Paths, source: Path, manifest: dict[str, Any]) -> Non
             continue
         dest = paths.expand(location)
         dest.mkdir(parents=True, exist_ok=True)
-        _replace_plugin_files(stored, dest)
+        if _replace_plugin_files(stored, dest) and changed is not None:
+            changed.append(str(dest))
 
 
 def restore_default_choices(paths: Paths, source: Path, changed: list[str]) -> None:
@@ -208,7 +214,12 @@ def restore_selected_apps(
             changed.append(str(dest))
 
 
-def restore_avatar(paths: Paths, source: Path, manifest: dict[str, Any]) -> None:
+def restore_avatar(
+    paths: Paths,
+    source: Path,
+    manifest: dict[str, Any],
+    changed: list[str] | None = None,
+) -> None:
     avatar = manifest.get("avatar")
     if not isinstance(avatar, dict):
         return
@@ -218,7 +229,11 @@ def restore_avatar(paths: Paths, source: Path, manifest: dict[str, Any]) -> None
         return
     dest = paths.expand(relative)
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.is_file() and dest.read_bytes() == stored.read_bytes():
+        return
     shutil.copy2(stored, dest)
+    if changed is not None:
+        changed.append(str(dest))
 
 
 def _merge_lockscreen(merged: dict[str, Any], local: dict[str, Any], remote: dict[str, Any]) -> None:
@@ -282,23 +297,28 @@ def _expand_plugin_locations(merged: dict[str, Any], paths: Paths) -> None:
             source["location"] = paths.home_relative(source["location"])
 
 
-def _replace_plugin_files(source: Path, dest: Path) -> None:
+def _replace_plugin_files(source: Path, dest: Path) -> bool:
     incoming = {
         path.relative_to(source).as_posix()
         for path in source.rglob("*")
         if path.is_file()
     }
+    changed = False
     for path in list(dest.rglob("*")):
         relative = path.relative_to(dest)
         if any(part == ".git" for part in relative.parts):
             continue
         if path.is_file() and relative.as_posix() not in incoming:
             path.unlink()
-    copy_plugin_tree_into(source, dest)
+            changed = True
+    if copy_plugin_tree_into(source, dest):
+        changed = True
     _remove_empty_dirs(dest)
+    return changed
 
 
-def copy_plugin_tree_into(source: Path, dest: Path) -> None:
+def copy_plugin_tree_into(source: Path, dest: Path) -> bool:
+    changed = False
     for path in source.rglob("*"):
         relative = path.relative_to(source)
         target = dest / relative
@@ -309,6 +329,8 @@ def copy_plugin_tree_into(source: Path, dest: Path) -> None:
             if target.is_file() and target.read_bytes() == path.read_bytes():
                 continue
             shutil.copy2(path, target)
+            changed = True
+    return changed
 
 
 def _remove_empty_dirs(root: Path) -> None:

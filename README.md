@@ -106,11 +106,17 @@ kineticsync backup
 kineticsync restore
 kineticsync sync
 kineticsync enable
+kineticsync pause
 kineticsync disable
 kineticsync status
+kineticsync applet
+kineticsync interval --hours 6
+kineticsync interval --days 1 --hours 0
 ```
 
-Running `kineticsync` with no arguments opens the graphical interface. The window follows the active Noctalia palette, the same colors Kinetic Settings uses. From there you can sign in to GitHub, choose the private settings repository name, choose what to back up, back up this machine, restore from GitHub, sync, and turn automatic syncing on or off. Sign in opens a terminal with the `gh auth login` screen.
+Running `kineticsync` with no arguments opens the graphical interface. The window follows the active Noctalia palette, the same colors Kinetic Settings uses. From there you can sign in to GitHub, choose the private settings repository name, choose what to back up, back up this machine, restore from GitHub, sync, turn automatic syncing on or off, and set how often automatic sync runs in hours and days. Sign in opens a terminal with the `gh auth login` screen.
+
+KineticSync also puts an icon in the Noctalia tray. Right-click that icon to pause automatic sync, enable automatic sync, or open the graphical interface. The applet starts when you log in.
 
 The backup list is read from the current user's config files. KineticSync looks at `~/.config/kdeglobals`, `~/.config/kineticwe/kdeglobals`, and `~/.config/mimeapps.list` for the default terminal, browser, file manager, and other apps set in KineticWE or Noctalia. Each discovered app can be turned on to back up that app's config files.
 

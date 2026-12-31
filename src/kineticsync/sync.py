@@ -20,7 +20,7 @@ from kineticsync.github import (
 )
 from kineticsync.merge import apply_snapshot
 from kineticsync.paths import Paths
-from kineticsync.reload import reload_desktop
+from kineticsync.reload import reload_after_restore
 from kineticsync.snapshot import export_snapshot, live_snapshot_hash, snapshot_hash
 
 
@@ -100,7 +100,7 @@ def restore(paths: Paths | None = None, force: bool = False) -> SyncResult:
 
     backup_live_files(paths)
     changed = apply_snapshot(paths, paths.repo_dir)
-    reload_messages = reload_desktop()
+    reload_messages = reload_after_restore(paths, changed)
     commit = remote_head(paths) or local_head(paths.repo_dir)
     save_state(paths, commit, snapshot_hash(paths.repo_dir))
     detail = "Restored settings from GitHub."

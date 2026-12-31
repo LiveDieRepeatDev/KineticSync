@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=KineticSync
+Comment=Pause or enable KineticSync automatic syncing
+Exec=kineticsync applet
+Icon=kineticsync
+Terminal=false
+Type=Application
+Categories=Utility;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

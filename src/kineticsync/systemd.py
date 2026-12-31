@@ -9,13 +9,14 @@ import sys
 from pathlib import Path
 
 from kineticsync.apps import discover_default_apps, kdeglobals_files, mimeapps_files
-from kineticsync.options import load_options
+from kineticsync.options import load_options, save_paused, systemd_interval
 from kineticsync.paths import Paths
 
 UNIT_DIR = Path.home() / ".config" / "systemd" / "user"
 SERVICE_NAME = "kineticsync.service"
 PATH_NAME = "kineticsync.path"
 TIMER_NAME = "kineticsync.timer"
+APPLET_NAME = "kineticsync-applet.service"
 
 
 def executable_path() -> str:
@@ -143,6 +144,7 @@ def write_units(executable: str | None = None) -> list[Path]:
         ),
     )
 
+    options = load_options(Paths.default())
     timer = UNIT_DIR / TIMER_NAME
     _write_if_changed(
         timer,
@@ -153,7 +155,7 @@ def write_units(executable: str | None = None) -> list[Path]:
                 "",
                 "[Timer]",
                 "OnStartupSec=45s",
-                "OnUnitActiveSec=15min",
+                f"OnUnitActiveSec={systemd_interval(options.sync_days, options.sync_hours)}",
                 "Persistent=true",
                 "",
                 "[Install]",
@@ -162,34 +164,133 @@ def write_units(executable: str | None = None) -> list[Path]:
             ]
         ),
     )
-    return [service, path_unit, timer]
+
+    applet = UNIT_DIR / APPLET_NAME
+    _write_if_changed(
+        applet,
+        "\n".join(
+            [
+                "[Unit]",
+                "Description=KineticSync tray applet",
+                "PartOf=graphical-session.target",
+                "After=graphical-session.target",
+                "",
+                "[Service]",
+                f"ExecStart={executable} applet",
+                "Restart=on-failure",
+                "",
+                "[Install]",
+                "WantedBy=graphical-session.target",
+                "",
+            ]
+        ),
+    )
+    return [service, path_unit, timer, applet]
 
 
 def reload_units() -> None:
+    timer_path = UNIT_DIR / TIMER_NAME
+    before = timer_path.read_text(encoding="utf-8") if timer_path.is_file() else ""
     write_units()
     _systemctl("daemon-reload")
+    snapshot = status_snapshot()
+    if not snapshot.get("automatic_enabled"):
+        return
     _systemctl("restart", PATH_NAME)
+    after = timer_path.read_text(encoding="utf-8") if timer_path.is_file() else ""
+    if after != before or _systemctl("is-active", TIMER_NAME).stdout.strip() != "active":
+        _systemctl("restart", TIMER_NAME)
+
+
+def refresh_timer() -> None:
+    timer_path = UNIT_DIR / TIMER_NAME
+    before = timer_path.read_text(encoding="utf-8") if timer_path.is_file() else ""
+    write_units()
+    _systemctl("daemon-reload")
+    if not status_snapshot().get("automatic_enabled"):
+        return
+    after = timer_path.read_text(encoding="utf-8") if timer_path.is_file() else ""
+    active = _systemctl("is-active", TIMER_NAME).stdout.strip() == "active"
+    if after != before or not active:
+        _systemctl("reset-failed", TIMER_NAME)
+        _systemctl("restart", TIMER_NAME)
 
 
 def enable() -> None:
+    save_paused(Paths.default(), False)
     write_units()
     _systemctl("daemon-reload")
+    _systemctl("reset-failed", PATH_NAME, TIMER_NAME)
     path_result = _systemctl("enable", "--now", PATH_NAME)
     timer_result = _systemctl("enable", "--now", TIMER_NAME)
+    applet_result = _systemctl("enable", "--now", APPLET_NAME)
     for result in (path_result, timer_result):
         if result.returncode != 0:
             message = (result.stderr or result.stdout).strip()
             raise RuntimeError(message or "systemctl --user failed")
+    if applet_result.returncode != 0:
+        start_applet()
+
+
+def pause() -> None:
+    write_units()
+    _systemctl("daemon-reload")
+    _systemctl("disable", "--now", PATH_NAME, TIMER_NAME)
+    _systemctl("stop", SERVICE_NAME)
+    save_paused(Paths.default(), True)
 
 
 def disable() -> None:
     _systemctl("disable", "--now", PATH_NAME, TIMER_NAME)
     _systemctl("stop", SERVICE_NAME)
+    save_paused(Paths.default(), False)
     for name in (SERVICE_NAME, PATH_NAME, TIMER_NAME):
         target = UNIT_DIR / name
         if target.exists():
             target.unlink()
     _systemctl("daemon-reload")
+
+
+def start_applet() -> None:
+    if applet_running():
+        return
+    write_units()
+    _systemctl("daemon-reload")
+    result = _systemctl("enable", "--now", APPLET_NAME)
+    if result.returncode == 0 and applet_running():
+        return
+    subprocess.Popen(
+        [*executable_argv(), "applet"],
+        start_new_session=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+
+def applet_running() -> bool:
+    if _systemctl("is-active", APPLET_NAME).stdout.strip() == "active":
+        return True
+    lock = Paths.default().state_dir / "applet.lock"
+    if not lock.is_file():
+        return False
+    try:
+        pid = int(lock.read_text(encoding="utf-8").strip() or "0")
+    except ValueError:
+        return False
+    if pid <= 0:
+        return False
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
+def executable_argv() -> list[str]:
+    executable = executable_path()
+    if executable.endswith(" -m kineticsync"):
+        return [sys.executable, "-m", "kineticsync"]
+    return [executable]
 
 
 def unit_state(name: str) -> dict[str, str]:
@@ -199,21 +300,31 @@ def unit_state(name: str) -> dict[str, str]:
 
 
 def status_snapshot() -> dict[str, object]:
-    units = [unit_state(name) for name in (PATH_NAME, TIMER_NAME, SERVICE_NAME)]
+    units = [unit_state(name) for name in (PATH_NAME, TIMER_NAME, SERVICE_NAME, APPLET_NAME)]
     path_enabled = units[0]["enabled"] == "enabled"
     timer_enabled = units[1]["enabled"] == "enabled"
+    options = load_options(Paths.default())
+    paused = bool(options.automatic_paused) and not (path_enabled and timer_enabled)
     return {
         "available": user_systemd_available(),
-        "automatic_enabled": path_enabled and timer_enabled,
+        "automatic_enabled": path_enabled and timer_enabled and not paused,
+        "automatic_paused": paused,
+        "interval": options.interval_label(),
         "units": units,
     }
 
 
 def status() -> str:
     snapshot = status_snapshot()
+    if snapshot["automatic_enabled"]:
+        state = "enabled"
+    elif snapshot["automatic_paused"]:
+        state = "paused"
+    else:
+        state = "disabled"
     lines = [
-        "automatic sync: "
-        + ("enabled" if snapshot["automatic_enabled"] else "disabled")
+        f"automatic sync: {state}",
+        f"sync interval: {snapshot['interval']}",
     ]
     for unit in snapshot["units"]:
         lines.append(

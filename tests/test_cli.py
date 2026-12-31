@@ -28,6 +28,15 @@ class CliTests(unittest.TestCase):
         self.assertEqual(args.command, "repo")
         self.assertEqual(args.name, "my-settings")
 
+    def test_applet_pause_and_interval_commands_are_available(self) -> None:
+        parser = build_parser()
+        self.assertEqual(parser.parse_args(["applet"]).command, "applet")
+        self.assertEqual(parser.parse_args(["pause"]).command, "pause")
+        args = parser.parse_args(["interval", "--days", "1", "--hours", "6"])
+        self.assertEqual(args.command, "interval")
+        self.assertEqual(args.days, 1)
+        self.assertEqual(args.hours, 6)
+
 
 if __name__ == "__main__":
     unittest.main()

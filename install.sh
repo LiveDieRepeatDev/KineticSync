@@ -52,5 +52,25 @@ Type=Application
 Categories=Utility;Settings;
 EOF
 
+AUTOSTART_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/autostart"
+mkdir -p "$AUTOSTART_DIR"
+cat > "$AUTOSTART_DIR/kineticsync-applet.desktop" <<EOF
+[Desktop Entry]
+Name=KineticSync
+Comment=Pause or enable KineticSync automatic syncing
+Exec=$BIN_DIR/kineticsync applet
+Icon=kineticsync
+Terminal=false
+Type=Application
+Categories=Utility;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
+EOF
+
+if ! pgrep -f "[k]ineticsync applet" >/dev/null 2>&1; then
+  setsid "$BIN_DIR/kineticsync" applet >/dev/null 2>&1 < /dev/null &
+fi
+
 echo "Installed KineticSync to $BIN_DIR/kineticsync"
 echo "Open it with: kineticsync"
+echo "Right-click the tray icon to pause or enable automatic sync."

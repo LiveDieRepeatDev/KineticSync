@@ -1,0 +1,11 @@
+[Unit]
+Description=KineticSync tray applet
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=kineticsync applet
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
