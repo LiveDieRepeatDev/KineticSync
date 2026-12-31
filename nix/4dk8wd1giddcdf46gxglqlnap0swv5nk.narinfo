@@ -1,0 +1,10 @@
+StorePath: /nix/store/4dk8wd1giddcdf46gxglqlnap0swv5nk-libevent-2.1.13
+URL: nar/1fsz75znhqxxvf7x42cl5768r36pbhrvp3xmcl7sqg8bc7llh78f.nar.xz
+Compression: xz
+FileHash: sha256:1fsz75znhqxxvf7x42cl5768r36pbhrvp3xmcl7sqg8bc7llh78f
+FileSize: 197092
+NarHash: sha256:0yj24m0dvw4sln0p9gl70h0w0zh6llib25v4inp6pkhc4z0jj241
+NarSize: 911496
+References: 4dk8wd1giddcdf46gxglqlnap0swv5nk-libevent-2.1.13 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: ymkvq9j4ain692qvpc7yasv77b9fwchy-libevent-2.1.13.drv
+Sig: cache.nixos.org-1:jOZ9gGk6oTFYZaBUtJhWRGX+bGWSp5wrU9/rvipAuzuDp4shivCpfc6FrEufZimwUox4qVgW8Mw5Pldzm82TBg==

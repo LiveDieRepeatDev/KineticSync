@@ -1,0 +1,10 @@
+StorePath: /nix/store/1j5gy8d20sqmqqqdm5m3xvnsa8xb17b0-graphene-1.10.8
+URL: nar/01p7sap0ikqac3yark8p0qn48qdim66pb97lpgli671bdjvx50ap.nar.xz
+Compression: xz
+FileHash: sha256:01p7sap0ikqac3yark8p0qn48qdim66pb97lpgli671bdjvx50ap
+FileSize: 48624
+NarHash: sha256:12g2inj11cv11pm9k05cgp1rfnnqknnn1frqyqxp3v4gyr1q960x
+NarSize: 186936
+References: 1j5gy8d20sqmqqqdm5m3xvnsa8xb17b0-graphene-1.10.8 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1
+Deriver: jbdiv9xpfianf6syafc0kvda461kvvnc-graphene-1.10.8.drv
+Sig: cache.nixos.org-1:E+EhEJQM+rVHuwuCpMpsICjtm0u+ZSfbEhFK75agwi43FqaycjWd5H42cLCStPf6ooVSmF9NZNIZubq3OGQZBg==

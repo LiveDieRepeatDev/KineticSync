@@ -1,0 +1,10 @@
+StorePath: /nix/store/vcx21k3kjw0gvwdn9gvjsfqfvwig4309-libxcb-image-0.4.1
+URL: nar/0b7ii67cf7zvnqpyyjr81p0lvsl5nidhdxwdz11fdvrx7vg47mm7.nar.xz
+Compression: xz
+FileHash: sha256:0b7ii67cf7zvnqpyyjr81p0lvsl5nidhdxwdz11fdvrx7vg47mm7
+FileSize: 8004
+NarHash: sha256:11wfm63b0rrz94na99c0cbcd4wwybq3mm2jyzzdk6hwwl8dxp8rg
+NarSize: 27696
+References: 82l9gpplgwmd3k1997zjwk5dgv29i0k4-libxcb-1.17.0 b3fmmld0nkj4939s06641p4ppvjqvxxa-libxcb-util-0.4.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 vcx21k3kjw0gvwdn9gvjsfqfvwig4309-libxcb-image-0.4.1
+Deriver: dibqb6x52qrivabwvjh8mlcr438hh16a-libxcb-image-0.4.1.drv
+Sig: cache.nixos.org-1:W8Wm5WzQ+f3E2J4GRUiOfdV6oSfNAdovRpfsAIKwTLNy0H9SZlGsa/ecGFcTmLdTDd475yhZeI/8ZCIDtUAACg==

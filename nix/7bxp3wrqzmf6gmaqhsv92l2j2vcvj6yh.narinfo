@@ -1,0 +1,10 @@
+StorePath: /nix/store/7bxp3wrqzmf6gmaqhsv92l2j2vcvj6yh-perl5.42.3-Compress-Raw-Zlib-2.222
+URL: nar/00s3g2haw58h7y1n59ffc50rx7xjlsvafgwm3s5kvrb17s08gjfh.nar.xz
+Compression: xz
+FileHash: sha256:00s3g2haw58h7y1n59ffc50rx7xjlsvafgwm3s5kvrb17s08gjfh
+FileSize: 31504
+NarHash: sha256:1bq9w62s5s78b4xlva1h4v62kw9kpsm89wibkjx6an0hapjn1xnn
+NarSize: 133472
+References: 7bxp3wrqzmf6gmaqhsv92l2j2vcvj6yh-perl5.42.3-Compress-Raw-Zlib-2.222 h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: k53jg7jgjvqnl0zkyljzma9g8y5scbkd-perl5.42.3-Compress-Raw-Zlib-2.222.drv
+Sig: cache.nixos.org-1:yMIrDfqN4hNwMV20Zvf+DZK4R2F6wedDOQHp4eA2+mAm6DS1mMylA172B57pvjdhFAWf2Qe9D42TRUtHGHYzBQ==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/79zqwk5j3y9kqjhakswm16l33qgy6xc8-libsoup-3.8.1
+URL: nar/080y3zkm631sz7k1lg38vhnxv7klsvckzwngqs2yj6c7fadvpki6.nar.xz
+Compression: xz
+FileHash: sha256:080y3zkm631sz7k1lg38vhnxv7klsvckzwngqs2yj6c7fadvpki6
+FileSize: 325052
+NarHash: sha256:0k2x0xd20d5k2k53qryn0fkxz822m499394wc3h6mfps4nd3lyr2
+NarSize: 1283032
+References: 1sy6amfrzck1zij4c9dk1vw6xhdpnywm-nghttp2-1.71.0-lib 79zqwk5j3y9kqjhakswm16l33qgy6xc8-libsoup-3.8.1 980vki4wnvasaxnkjlxphz59xzw70mng-brotli-1.2.1-lib h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 nrhwkwqz8r2agr2bl9z0l8zc9nnlnwdj-sqlite-3.54.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 rp2kilq88w0yv7n592rshjkinisn8992-zstd-1.6.0 wadkn8sfj8drp6jjwfidcqsbn3d7h0cz-libpsl-0.23.3
+Deriver: g3488q1pxq2kskps1cc4yk7d80r30bz6-libsoup-3.8.1.drv
+Sig: cache.nixos.org-1:2bxH98b6iqUYPv2xOZtAfvPprY2bJba+pyUkJ3GFhWSTdT7EWG4RA/N2CMnr2ZNXSx2wvHBOuwZS1ZQx/lsKDw==

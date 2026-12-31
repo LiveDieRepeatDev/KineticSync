@@ -1,0 +1,10 @@
+StorePath: /nix/store/yqlvhijxsz1mh204jl4lb51z15mkml96-qtshadertools-6.12.1
+URL: nar/1dib6lzh5ffq7c4zj4wzlipvs5cvcg3s1cdn6g44k8qyv8d3h1zj.nar.xz
+Compression: xz
+FileHash: sha256:1dib6lzh5ffq7c4zj4wzlipvs5cvcg3s1cdn6g44k8qyv8d3h1zj
+FileSize: 2093620
+NarHash: sha256:1dj9vdcxxqv4yi3k2lkmvz964hq975kg5bib3qjp304fkjvgrc9q
+NarSize: 8107624
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib gpahijnhkk3x2aw82b1jm3adnkhxsd8f-libxkbcommon-1.13.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 yqlvhijxsz1mh204jl4lb51z15mkml96-qtshadertools-6.12.1
+Deriver: xihbw21x5ch0yripg9km28pr7pvcg8vl-qtshadertools-6.12.1.drv
+Sig: cache.nixos.org-1:MKzuMgZRkBcUMYml/TYikDZ1v/MDdX5GBq567rcoxtGFgiW2aUrjMHTtUAY3TJ0PaYhKkjcm4LKCVeWuBH6xAw==

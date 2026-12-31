@@ -1,0 +1,10 @@
+StorePath: /nix/store/sdrmzqgjsaf64k25pks5jf7lqx3jcm2x-libvmaf-3.0.0
+URL: nar/19cqay6mj0nvs0pbqsjkikqcvxfg3swanydjy3qx40x2v3x3f7kb.nar.xz
+Compression: xz
+FileHash: sha256:19cqay6mj0nvs0pbqsjkikqcvxfg3swanydjy3qx40x2v3x3f7kb
+FileSize: 251204
+NarHash: sha256:1nlb1vg8qm1lqv7b1w5hhrvx5ib026ri3vlgdczflncsqkq7v1jy
+NarSize: 2810288
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: h9mnql5vv7s479ch7fn5b2q9y87gc957-libvmaf-3.0.0.drv
+Sig: cache.nixos.org-1:y9vCRlMuf6pl6E2Meh743ygtXjVaFLx48/xCwlx/hbyooTUq1mRcJd5vqfFLSsbScsPoU10eZnDV9SKkGZgMCQ==

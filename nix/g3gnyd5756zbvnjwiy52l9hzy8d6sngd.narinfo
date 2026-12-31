@@ -1,0 +1,10 @@
+StorePath: /nix/store/g3gnyd5756zbvnjwiy52l9hzy8d6sngd-ncurses-6.6
+URL: nar/1dhgvmx5jv5lbqnhkii4nf62n55r1smz05dpgkjydh3srk4i6y51.nar.xz
+Compression: xz
+FileHash: sha256:1dhgvmx5jv5lbqnhkii4nf62n55r1smz05dpgkjydh3srk4i6y51
+FileSize: 523380
+NarHash: sha256:13h1qnym29h6fslfzxn9m4hh042wrwi4k8vw74bxybn1afg4j44v
+NarSize: 3882816
+References: g3gnyd5756zbvnjwiy52l9hzy8d6sngd-ncurses-6.6 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: fhzxi95pqpfsybsyzs8wn2zdhwd4ci02-ncurses-6.6.drv
+Sig: cache.nixos.org-1:XBQrP3hE3WgkdVA++YDj6EBE0S1SKDt5E1ngq96v4O5XVH0OISP4R7z9wr7lWrlZTB6prRPFAdvR/b9Nh41wCA==

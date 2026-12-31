@@ -1,0 +1,10 @@
+StorePath: /nix/store/r38z51iz4l6r308rfralk4gfrf9nhi2x-gupnp-1.6.10
+URL: nar/1bmrjqx3hyry179shs9wf92ab6kvby1dzvbxjhqjm4wc5xwc7wpp.nar.xz
+Compression: xz
+FileHash: sha256:1bmrjqx3hyry179shs9wf92ab6kvby1dzvbxjhqjm4wc5xwc7wpp
+FileSize: 92648
+NarHash: sha256:00q0ng6qbrn581fmai37ykf11954v94wg2gpjlrhsymhhy3hbxki
+NarSize: 361192
+References: 79zqwk5j3y9kqjhakswm16l33qgy6xc8-libsoup-3.8.1 ff9qh8q3llwr561gbc5fw26ndh5dd9n2-libxml2-2.15.4 pp9mwhrhy1jddmn89d1qajz52gwrp18l-gssdp-1.6.6 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 r38z51iz4l6r308rfralk4gfrf9nhi2x-gupnp-1.6.10
+Deriver: ig6varh56hjygk9j292wnhpsk2bkld97-gupnp-1.6.10.drv
+Sig: cache.nixos.org-1:JF+z9D9yOHJMqcadEhNm+hYkZZ3djRSYVYN9N+dTv6sbEOj2ud72yIPBew5CdnZqK//wIqy/s23ak72OOZF3DQ==

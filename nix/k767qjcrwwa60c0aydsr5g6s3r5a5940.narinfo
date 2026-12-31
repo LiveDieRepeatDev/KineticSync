@@ -1,0 +1,10 @@
+StorePath: /nix/store/k767qjcrwwa60c0aydsr5g6s3r5a5940-spandsp-0.0.6
+URL: nar/1kqa0gi1j00vfpjf8pi9hn4s8p0ly5gs616mmdvb8pdi4jq8vbmr.nar.xz
+Compression: xz
+FileHash: sha256:1kqa0gi1j00vfpjf8pi9hn4s8p0ly5gs616mmdvb8pdi4jq8vbmr
+FileSize: 321268
+NarHash: sha256:1rxyygb9bz0wh94qcj5d3vrvdlqwvkxsfy3lvfk170qfssw22h3l
+NarSize: 1019784
+References: dfgxz0c82mwjkrnb2jjawbx2y1qg3c9i-libjpeg-turbo-3.2.1 k767qjcrwwa60c0aydsr5g6s3r5a5940-spandsp-0.0.6 q4i7rhi7059sv9439pyfpbkh52b7hmll-fftw-double-3.3.11 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 x6s83zxiins80v68xzqs3cwddmmaaxh9-libsndfile-1.2.2 zvz9h5lcz2j4njv7cv1hy39wiipn2gch-libtiff-4.7.2
+Deriver: bn0hxh1fph06v5rc8swliqfv67bhkf8k-spandsp-0.0.6.drv
+Sig: cache.nixos.org-1:KDg+hnnKPqCZmtt966Cp6cql7kbzCi+jpZHW2XrsJpLxVb8Ax2rRAk/Q7x1xJ6nftoFa7YGJ+8jVW3Krk7a9Aw==

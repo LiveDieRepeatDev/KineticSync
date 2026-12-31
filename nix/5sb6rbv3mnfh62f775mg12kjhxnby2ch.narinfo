@@ -1,0 +1,10 @@
+StorePath: /nix/store/5sb6rbv3mnfh62f775mg12kjhxnby2ch-xvidcore-1.3.7
+URL: nar/0lqxpcxwby5wrdsij5znhk182a0xlql6y1c342gxk8pj84cjg7bb.nar.xz
+Compression: xz
+FileHash: sha256:0lqxpcxwby5wrdsij5znhk182a0xlql6y1c342gxk8pj84cjg7bb
+FileSize: 235152
+NarHash: sha256:0fdmchzgmrk18ilardgwzg18a9s1rcp224344igzbhfzpijcw7hc
+NarSize: 809824
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: q1brvafxmby8m3y8hrrczgnqpzrrz9cs-xvidcore-1.3.7.drv
+Sig: cache.nixos.org-1:t0jD2GROVIT0WHSnwOEPudvCEy0frCD42qoQtt/QpMxihsMtSioRC2++mOEq90wePLkuCDxDFkg4l+ZEdCJYBg==

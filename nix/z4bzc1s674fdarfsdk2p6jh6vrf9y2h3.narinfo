@@ -1,0 +1,10 @@
+StorePath: /nix/store/z4bzc1s674fdarfsdk2p6jh6vrf9y2h3-speech-dispatcher-0.12.1
+URL: nar/1jqasr44vxnrxlp077jqxqzc0icn6zvvvcdhgkfhvmpqmzgcgrih.nar.xz
+Compression: xz
+FileHash: sha256:1jqasr44vxnrxlp077jqxqzc0icn6zvvvcdhgkfhvmpqmzgcgrih
+FileSize: 79908
+NarHash: sha256:17v524p2p3rj0yv4n3kbflcjk2dq8ydlndcj8bmd668g8y0brjrh
+NarSize: 501296
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 z4bzc1s674fdarfsdk2p6jh6vrf9y2h3-speech-dispatcher-0.12.1
+Deriver: xszsvpzddlkdk8yrfbbq8k3pdb0s1zqw-speech-dispatcher-0.12.1.drv
+Sig: cache.nixos.org-1:jOBVXEatFL/qlY5i7F4SjhXnvLdlSj9ZmhCsO8wmjqvq8a0F6MAqcH16krdcW0YaikiSQySNDUHr3QXQliccAA==

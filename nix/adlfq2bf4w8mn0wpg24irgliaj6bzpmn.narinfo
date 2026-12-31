@@ -1,0 +1,10 @@
+StorePath: /nix/store/adlfq2bf4w8mn0wpg24irgliaj6bzpmn-libbluray-1.4.1
+URL: nar/04dwcc5zh02akjc9qasibgr01xzxvmlmw1q29f0r02x4i7p6lz05.nar.xz
+Compression: xz
+FileHash: sha256:04dwcc5zh02akjc9qasibgr01xzxvmlmw1q29f0r02x4i7p6lz05
+FileSize: 221852
+NarHash: sha256:0q6j67bn0h4gknfdbnnskf465s51qyp9v6anhqyffzjyx733d75a
+NarSize: 1191376
+References: adlfq2bf4w8mn0wpg24irgliaj6bzpmn-libbluray-1.4.1 ff9qh8q3llwr561gbc5fw26ndh5dd9n2-libxml2-2.15.4 pj028kg841zyzbx4ja99mlsw54i9a9dv-freetype-2.15.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 x8wpgcczicb42frgwbx9q27b4f7smibw-fontconfig-2.18.4-lib
+Deriver: knlp1mcwlymphylhhcpdk67w94hnq0sd-libbluray-1.4.1.drv
+Sig: cache.nixos.org-1:uFhgLAQN3QsRZxOoMjkWqlu9MrmITmVHlmUS8fj/HoJT1l1u1ShJ0+QuCEDf97+4pkoZEAiSGFSdBzFufKcMAA==

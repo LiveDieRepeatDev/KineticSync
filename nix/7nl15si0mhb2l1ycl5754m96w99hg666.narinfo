@@ -1,0 +1,10 @@
+StorePath: /nix/store/7nl15si0mhb2l1ycl5754m96w99hg666-qtserialbus-6.12.1
+URL: nar/0m7gv90l7l1v6a1p91p20d2a2yz45gpyrv8mfzhsmbm80snlc33x.nar.xz
+Compression: xz
+FileHash: sha256:0m7gv90l7l1v6a1p91p20d2a2yz45gpyrv8mfzhsmbm80snlc33x
+FileSize: 318100
+NarHash: sha256:0s5g74al2792s3i512xfsg7y65zg35lq3wwxj077awyp89smsm6g
+NarSize: 1535888
+References: 7nl15si0mhb2l1ycl5754m96w99hg666-qtserialbus-6.12.1 cmwk5pd42w9rzy3aijns202lfcxzzhnz-qtserialport-6.12.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1
+Deriver: zjqcmzfmad1666dzgrkfsmxjm5y0libv-qtserialbus-6.12.1.drv
+Sig: cache.nixos.org-1:ew/5dfJstxqizsBOTNn91vMY+cDdndy1MnzQVpLrrShuHAv52BGokZMCrd0fzaTL0FdRky+GUD9WUK3GHokTAg==

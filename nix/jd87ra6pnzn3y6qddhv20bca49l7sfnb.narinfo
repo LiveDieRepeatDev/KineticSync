@@ -1,0 +1,10 @@
+StorePath: /nix/store/jd87ra6pnzn3y6qddhv20bca49l7sfnb-ffado-2.5.0
+URL: nar/1pl5i8xh5ls03bws41m1kvpw24m3cj6r41piibjp5bpm8dfbcrsm.nar.xz
+Compression: xz
+FileHash: sha256:1pl5i8xh5ls03bws41m1kvpw24m3cj6r41piibjp5bpm8dfbcrsm
+FileSize: 834408
+NarHash: sha256:02x6ijhb8b95f17f3q4pcb4wjn3cpm200yy8gaaw9h4vcxhkfl2q
+NarSize: 3553456
+References: 8rpw9vcsmmpimyxz7q7akna0igqqzmpw-expat-2.11.0 a52yr7j8crkxsqsb6asv5wf80mqbm4kk-libiec61883-1.2.0 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib if30sdpsgwhrmwnz4qja3k120lp92kq2-libavc1394-0.5.4 jd87ra6pnzn3y6qddhv20bca49l7sfnb-ffado-2.5.0 mma645lwykc75rrmzh58rvxac6kfwzxw-libconfig-1.8.2 pgfgcbsdj45zhvv69c1biif72sdnrdzi-libraw1394-2.1.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: d76kk3faq6q51hjwg5m38xh603i7z33b-ffado-2.5.0.drv
+Sig: cache.nixos.org-1:n0e0ZLrdrk5W0TEfo1Dfl8IYi7W0qND8UO9ugSRXP2cfTCdtU02ntCd15ftjw23efgdX9lCoNa27AMkFBZObCw==

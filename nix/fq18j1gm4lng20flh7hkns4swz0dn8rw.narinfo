@@ -1,0 +1,10 @@
+StorePath: /nix/store/fq18j1gm4lng20flh7hkns4swz0dn8rw-neon-0.37.1
+URL: nar/06qbggb6z8rzy2xd1fvsrfascqdgr0hsd45abaj2p01zd3hb2dh8.nar.xz
+Compression: xz
+FileHash: sha256:06qbggb6z8rzy2xd1fvsrfascqdgr0hsd45abaj2p01zd3hb2dh8
+FileSize: 234464
+NarHash: sha256:1s2qz671smwc1kiz3wdaa47zw0dcn3fgmzqb45aakllf093wxa7n
+NarSize: 922832
+References: ff9qh8q3llwr561gbc5fw26ndh5dd9n2-libxml2-2.15.4 fq18j1gm4lng20flh7hkns4swz0dn8rw-neon-0.37.1 h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 iwfhqgvk71insygdpcq3585qbwz355a8-bash-interactive-5.3p20 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 w7i793414bj2017icgkgj5nr19hglfcm-openssl-3.5.10
+Deriver: vgmf9y0hziajnhc98g752c2l4k2ljl8v-neon-0.37.1.drv
+Sig: cache.nixos.org-1:0Ge4/7V85EgjdfUmR7ACYPKMtxAQNmpDhy0CNpHFcJVGTZWUsrUGXAWkag8DN+jVr8LfLeQef3B/kG97k4kcDQ==

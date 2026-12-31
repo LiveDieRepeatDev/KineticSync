@@ -1,0 +1,10 @@
+StorePath: /nix/store/6b7sbbsr27v5nld7cq2c44z0w86gqasy-vamp-plugin-sdk-2.10
+URL: nar/18p7jxq86mqnzfwahf4dg4ind7n4ickjhs8dy8qh7yc0sb6ybj6h.nar.xz
+Compression: xz
+FileHash: sha256:18p7jxq86mqnzfwahf4dg4ind7n4ickjhs8dy8qh7yc0sb6ybj6h
+FileSize: 290052
+NarHash: sha256:10hhf1n51819ghdvxzj3h4awbs91w7jfj573i6yk4k80n9nh0k88
+NarSize: 1968576
+References: 6b7sbbsr27v5nld7cq2c44z0w86gqasy-vamp-plugin-sdk-2.10 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 x6s83zxiins80v68xzqs3cwddmmaaxh9-libsndfile-1.2.2
+Deriver: f0k479j0g8dwaqh1llphlfyn7xspj97l-vamp-plugin-sdk-2.10.drv
+Sig: cache.nixos.org-1:LVhqpzI+Twf/nJMV4qPz4oaflJOe+l+HDBhP1NnggcMNS/E219yMNrrvyGyGcwXNZEAIUD9DTkggKYlgKB0KAg==

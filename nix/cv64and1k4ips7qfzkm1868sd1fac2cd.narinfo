@@ -1,0 +1,10 @@
+StorePath: /nix/store/cv64and1k4ips7qfzkm1868sd1fac2cd-orc-0.4.44
+URL: nar/1dj2kzpqn9x9lmld4bvvsdcqq3ljsg4vlr6vxp1l6n9rpfj62pwf.nar.xz
+Compression: xz
+FileHash: sha256:1dj2kzpqn9x9lmld4bvvsdcqq3ljsg4vlr6vxp1l6n9rpfj62pwf
+FileSize: 306796
+NarHash: sha256:1h8j9b2jqk6pdkb02rraiqnn6dxgphdf2knd03qzgsbri2pmfwby
+NarSize: 1411200
+References: cv64and1k4ips7qfzkm1868sd1fac2cd-orc-0.4.44 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 3ygi8gdjxlfk4p55qkmblxqmkzl4wa0g-orc-0.4.44.drv
+Sig: cache.nixos.org-1:jt70naAxl6uUgRm2wSnRiXGCpYrueo2Uy8SJOm3b0yJXq3ZafY7vv+FWPLrIBYyqOsH5lrCKfrdt5kj1e3ZeBw==

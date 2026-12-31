@@ -1,0 +1,9 @@
+StorePath: /nix/store/89igyzp72y4ky0qyj4x5r52z84w203ki-strip.sh
+URL: nar/14nbn2v3hgw87jxn78959hgs88ai6nwh2kdj4m51mqx467wl1qs6.nar.xz
+Compression: xz
+FileHash: sha256:14nbn2v3hgw87jxn78959hgs88ai6nwh2kdj4m51mqx467wl1qs6
+FileSize: 2072
+NarHash: sha256:1g7aj4jiklwafv67nspk15zdg69g4lnh27nvdyahhfqrnydbnwg6
+NarSize: 4616
+References: 
+CA: fixed:r:sha256:1g7aj4jiklwafv67nspk15zdg69g4lnh27nvdyahhfqrnydbnwg6

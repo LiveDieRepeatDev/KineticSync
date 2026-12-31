@@ -1,0 +1,10 @@
+StorePath: /nix/store/4jya06vgrxflifcqmdaviyawv2r0hfh2-libmysofa-1.3.5
+URL: nar/10cf7i0xnkch978ig3bj345460p5313381f2y3r8bfkbfzhlb5dm.nar.xz
+Compression: xz
+FileHash: sha256:10cf7i0xnkch978ig3bj345460p5313381f2y3r8bfkbfzhlb5dm
+FileSize: 1175816
+NarHash: sha256:1z0i7hbwahjh76ny9a6w9ybaw3ahkhk0fzpllsrrmd3mlkc8gg5s
+NarSize: 1502912
+References: 4jya06vgrxflifcqmdaviyawv2r0hfh2-libmysofa-1.3.5 h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: qrf0vbwbzlrrpw0zhh3mw2s09vkb1p7n-libmysofa-1.3.5.drv
+Sig: cache.nixos.org-1:6X6yRtCGpBbrEayMQyXXqZ6pWi1H5Id/Rtc/g4r9KEQ8HvYxr+wUSzIQZsYUHj2W3M37sritvkU+L3CrsZCyCQ==

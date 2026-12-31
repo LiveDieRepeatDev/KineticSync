@@ -1,0 +1,10 @@
+StorePath: /nix/store/9b5vvls9g8dp6b08gi1il7pwcwrzl5xi-gmp-with-cxx-6.3.0
+URL: nar/1mckh7a3fra76r5c121yz0aajhjrgk2glrjd9icqw7b4wjn9xfz1.nar.xz
+Compression: xz
+FileHash: sha256:1mckh7a3fra76r5c121yz0aajhjrgk2glrjd9icqw7b4wjn9xfz1
+FileSize: 283116
+NarHash: sha256:1l6czd0dfg6a6kqhajrapkiiyniqzlp8sfd42v5lcf6a7486sby6
+NarSize: 787528
+References: 9b5vvls9g8dp6b08gi1il7pwcwrzl5xi-gmp-with-cxx-6.3.0 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: zspcglpx7ynx2zavmjwzcmjhlxn7r1im-gmp-with-cxx-6.3.0.drv
+Sig: cache.nixos.org-1:Okf1t+3/O2jjGOMrRKduEMPiVKeqsAukIyOB4ceOyyQ1sGsS8H95SJS4RNy8JwUrsFVvNArsdjXUbywNLp7KCg==

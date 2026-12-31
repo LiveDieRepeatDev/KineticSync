@@ -1,0 +1,10 @@
+StorePath: /nix/store/xynjlfh4dds59syxks02wd985849hywi-harfbuzz-14.5.1
+URL: nar/1lygv94bqpvl14q3z2wq7sh5n2vr2wz498l9gikwv7x74f77y9cy.nar.xz
+Compression: xz
+FileHash: sha256:1lygv94bqpvl14q3z2wq7sh5n2vr2wz498l9gikwv7x74f77y9cy
+FileSize: 1315588
+NarHash: sha256:0zzinfrx9cwljbw4jqvbwqn5x1869s9rhsc1lf14fg504krqvh1r
+NarSize: 4289720
+References: 9qa1r1xj4yjr6nrb2np82kiigkyfmg5a-graphite2-1.3.15 pj028kg841zyzbx4ja99mlsw54i9a9dv-freetype-2.15.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 xynjlfh4dds59syxks02wd985849hywi-harfbuzz-14.5.1
+Deriver: 7l5b8gvirsvszamz5y2c2sakh5ds40ys-harfbuzz-14.5.1.drv
+Sig: cache.nixos.org-1:hK3swMJAlGN7ThK5L6zSB02t5YDe/NLyO8t9WcT6t0uDlaxV0eY7awdp3QGLXGomdytefiFfvSsanILFurMEBA==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/mimfda002q8mjlm2aka6yjpjxlwlv7fm-libapparmor-5.0.2
+URL: nar/151z6xri3zf3wr350c48cqrnlmykcljlh1wkpg07jzlrc7ii45rh.nar.xz
+Compression: xz
+FileHash: sha256:151z6xri3zf3wr350c48cqrnlmykcljlh1wkpg07jzlrc7ii45rh
+FileSize: 140872
+NarHash: sha256:0dgq4qpyv7dqra4f17ijqs7wzp07hwzz0113x6ql86wki5wjyhag
+NarSize: 629368
+References: mimfda002q8mjlm2aka6yjpjxlwlv7fm-libapparmor-5.0.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 21my4cxfqdbwr20ja86va1dxrvkgmaff-libapparmor-5.0.2.drv
+Sig: cache.nixos.org-1:yHpjvtVipbES38yZt+damMOXfr/VFXtLld4KGKDurhX4ZI9grCLIdIbGYp/xt3lbH9ZmV6QwXL5KFhPKnxL+CA==

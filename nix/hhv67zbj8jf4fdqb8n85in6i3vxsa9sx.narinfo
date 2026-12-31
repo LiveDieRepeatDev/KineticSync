@@ -1,0 +1,10 @@
+StorePath: /nix/store/hhv67zbj8jf4fdqb8n85in6i3vxsa9sx-gnutls-3.8.14
+URL: nar/0b32h1iizamvd26iv4vmjl46qc8ylcxi91pdgvi6gg1x19wk4irs.nar.xz
+Compression: xz
+FileHash: sha256:0b32h1iizamvd26iv4vmjl46qc8ylcxi91pdgvi6gg1x19wk4irs
+FileSize: 1376768
+NarHash: sha256:1zh8y7wlihlg3sk0yr9qww8mjf3l676kjh9s7c57l1qlxs11dh33
+NarSize: 4375456
+References: 9b5vvls9g8dp6b08gi1il7pwcwrzl5xi-gmp-with-cxx-6.3.0 cs2kmrsrs4n1qzy7g0fa1la3mb9arh3v-p11-kit-0.26.5 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 hhv67zbj8jf4fdqb8n85in6i3vxsa9sx-gnutls-3.8.14 iy4s6cy61z5bpwd7w00pf6vhxh3v50yd-libunistring-1.4.2 p8vzg75835jyjc8z5svn8mqgkkwki8zx-libtasn1-4.21.0 q04mlda4n1dibw97imsyvrj6gmdffryw-nettle-4.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 wsg7qb0fdayj0l7w4pr9mwc68f0yvgcx-libidn2-2.3.8
+Deriver: dkblgndrwwyjrbnjl3m983d9slj6s3d5-gnutls-3.8.14.drv
+Sig: cache.nixos.org-1:vuMmYsMUIqnzIoT6dQaPqzC26/oLyYkDCHSAa5XnEA1XztUe0O2oF+a8Dk9cJ+VWkZHN2dLx8WCXIRPxdZsuAQ==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/0kca2wi3v1pxb8pmzf3c4j6pz46ih1h6-libxcursor-1.2.3
+URL: nar/0v89m7rjg2afrp9cb8hnjjppa4w917xp6l789imlkyvgppxq348x.nar.xz
+Compression: xz
+FileHash: sha256:0v89m7rjg2afrp9cb8hnjjppa4w917xp6l789imlkyvgppxq348x
+FileSize: 29916
+NarHash: sha256:1qlzgaznzgz7hbw4s7ikhsxgc2azmaijlk4459zr4zjmyr400drs
+NarSize: 88104
+References: 0kca2wi3v1pxb8pmzf3c4j6pz46ih1h6-libxcursor-1.2.3 afmnzbxlzfrv51wkcrszijwk778j01xp-libxfixes-6.0.2 dslybv7jg0dhxip9083wk90l78rz85pf-libxrender-0.9.13 jz4p1jinfydy6dw4zjbh8svwkg2kmblz-libx11-1.8.14 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: qk790h5rfh9klrvxf2k2kvjiwapq48gh-libxcursor-1.2.3.drv
+Sig: cache.nixos.org-1:ZIG/bnTcILLvLSSy2fjyUyksDB1xaju3uV7ptrhFc3bUsvy9zwsGV9G/eBKdLMXmzVL/wL7S2yG1nqCd4mXMBg==

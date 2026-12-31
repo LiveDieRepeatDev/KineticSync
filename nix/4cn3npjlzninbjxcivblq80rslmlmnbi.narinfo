@@ -1,0 +1,10 @@
+StorePath: /nix/store/4cn3npjlzninbjxcivblq80rslmlmnbi-pango-1.58.2
+URL: nar/1r7d8lsj7r4f77wiyr7ks2phs26mb5i3rrxdsq54ssz2pdrvj4r5.nar.xz
+Compression: xz
+FileHash: sha256:1r7d8lsj7r4f77wiyr7ks2phs26mb5i3rrxdsq54ssz2pdrvj4r5
+FileSize: 280892
+NarHash: sha256:0m3hrx1hk3l9r9x6ii0csg90kig32ldy1ln5hx0bx2409hyxkzzc
+NarSize: 963232
+References: 4cn3npjlzninbjxcivblq80rslmlmnbi-pango-1.58.2 7imgm5zfq8z89a5i0h8qr5wmq5vkf8bv-fribidi-1.0.18 akj00wfdfk1468m6g9xgp5hkrhp9nwd2-cairo-1.18.6 dslybv7jg0dhxip9083wk90l78rz85pf-libxrender-0.9.13 jz4p1jinfydy6dw4zjbh8svwkg2kmblz-libx11-1.8.14 n7cmbykmwjjnv0z42242f5bbmclzphq8-libxft-2.3.9 pj028kg841zyzbx4ja99mlsw54i9a9dv-freetype-2.15.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 x8wpgcczicb42frgwbx9q27b4f7smibw-fontconfig-2.18.4-lib xynjlfh4dds59syxks02wd985849hywi-harfbuzz-14.5.1 y4j4gf9iy2dghz3scfbwqcsjn1b6kzz2-libthai-0.1.30
+Deriver: b01j6k47sm7hgh8zcj7bcvw1n3yhk9q0-pango-1.58.2.drv
+Sig: cache.nixos.org-1:25+7bMZ3C3ukZBmcLUVa/sb0nv7RExFhyS8+qfvzMQLjZ+O8BDZgRDY8dfwclsqGCwHzsFGl7DU1FjXnDyKdDw==

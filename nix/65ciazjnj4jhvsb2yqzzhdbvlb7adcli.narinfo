@@ -1,0 +1,10 @@
+StorePath: /nix/store/65ciazjnj4jhvsb2yqzzhdbvlb7adcli-qtwebchannel-6.12.1
+URL: nar/18s392q1876d5wljdcv3s8ij04d7fnm3x8qv9l3ffbkw7y0a9d73.nar.xz
+Compression: xz
+FileHash: sha256:18s392q1876d5wljdcv3s8ij04d7fnm3x8qv9l3ffbkw7y0a9d73
+FileSize: 139060
+NarHash: sha256:1gcj3p17vzmq9dvvc9g8pl7v1ji0nnr81pa33zc72nnm2jwdsc2n
+NarSize: 670624
+References: 65ciazjnj4jhvsb2yqzzhdbvlb7adcli-qtwebchannel-6.12.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1
+Deriver: c684vvspaf8q5d3yzal46qfw80w65nb0-qtwebchannel-6.12.1.drv
+Sig: cache.nixos.org-1:P5vCF710/0StJZxGNsJF8+sNdaw7i0POC7lLU0zsJdLqz+DkHCRhuGkCsnTmC5qhpMqJruGxcfxe1bF/L6zTCw==

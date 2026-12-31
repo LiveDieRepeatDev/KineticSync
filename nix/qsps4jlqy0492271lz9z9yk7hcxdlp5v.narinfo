@@ -1,0 +1,10 @@
+StorePath: /nix/store/qsps4jlqy0492271lz9z9yk7hcxdlp5v-iso-codes-4.20.1
+URL: nar/0jjzcdxn8r479yxfrvnzc1bks7lli6lzxama7wjj9sax05lan749.nar.xz
+Compression: xz
+FileHash: sha256:0jjzcdxn8r479yxfrvnzc1bks7lli6lzxama7wjj9sax05lan749
+FileSize: 3249864
+NarHash: sha256:040qgix5vbc8llcx4f1vxbglz0spnsyis4mczlhcw3gvx5b3j7n1
+NarSize: 23679136
+References: qsps4jlqy0492271lz9z9yk7hcxdlp5v-iso-codes-4.20.1
+Deriver: 1mk9nxgwargjipx94yychb0dsbjhl8rh-iso-codes-4.20.1.drv
+Sig: cache.nixos.org-1:xwZhfNxJVVdb/9MThknkqgC64Fxv4T0eumSXtJ878/5nqjWNRSR0icxrBGPrEm+SELjAL4flUwTFOS43dzQHDA==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/y48s1lnyadg6836g4bvlywvqpm8i1hv0-zxing-cpp-3.1.1-lib
+URL: nar/1mjsn157vh89yxy20hbi4fxrlwcx1xh725lv40qbn4n7km1b66wm.nar.xz
+Compression: xz
+FileHash: sha256:1mjsn157vh89yxy20hbi4fxrlwcx1xh725lv40qbn4n7km1b66wm
+FileSize: 754072
+NarHash: sha256:0sly20v70afjpsfjv1a1y0h43bcb9g6lk3ca6w956kkbw0bvb7vm
+NarSize: 1876952
+References: 1xgrmj2nyin7472j22rwmlxidq0yi0zz-zint-2.16.0-lib dj2d4x94a9rwzq6asx7v1084h45all1f-libpng-apng-1.6.59 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: ls1v5r3kbmm3z58r6q5qbs9ak8w8imn8-zxing-cpp-3.1.1.drv
+Sig: cache.nixos.org-1:AeZKm6UGVwsrEwGLXdlH0ny5WuhpJfwleMxLsTYASTTpxirvFzDnv2+3cyyUuBeFQWM/RO/So7XQAXU0Lg79DA==

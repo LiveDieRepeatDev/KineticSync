@@ -1,0 +1,10 @@
+StorePath: /nix/store/zmynmy156mdzrns3faaw798s3idp0vdc-libunwind-1.8.3
+URL: nar/1ip5003l48mbcr7xm3gp1iipck5qa9xs9hldkqw4rryd6mhnlinm.nar.xz
+Compression: xz
+FileHash: sha256:1ip5003l48mbcr7xm3gp1iipck5qa9xs9hldkqw4rryd6mhnlinm
+FileSize: 60104
+NarHash: sha256:1ikn2cnb2swmyx4bi6ry50cnbrrfmvwr1x4m4qv0jdr84fppfhlg
+NarSize: 274000
+References: 7bw3lwzpnjxczmvqw2kns4rwa9gdgx37-xz-5.8.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 zmynmy156mdzrns3faaw798s3idp0vdc-libunwind-1.8.3
+Deriver: l8hppm2p72c28frjzdb4f1wnw4p3lnr7-libunwind-1.8.3.drv
+Sig: cache.nixos.org-1:v1CIxIxCuvxUrIA0kQ84PktwSolm8zKaXa4qwrEH78sndDnkFStutR0F8yTSL5hsMkPS7wdS5sAsHBz0njZqCw==

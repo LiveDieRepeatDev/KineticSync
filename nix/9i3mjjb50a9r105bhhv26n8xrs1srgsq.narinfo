@@ -1,0 +1,10 @@
+StorePath: /nix/store/9i3mjjb50a9r105bhhv26n8xrs1srgsq-libebur128-1.2.6
+URL: nar/0vdg1q98wlc2wgwh33whznsqq9kh5pbpla3chff5vdfqzlgh9yf1.nar.xz
+Compression: xz
+FileHash: sha256:0vdg1q98wlc2wgwh33whznsqq9kh5pbpla3chff5vdfqzlgh9yf1
+FileSize: 16792
+NarHash: sha256:1mhg8zl0wfdyljfi2hssqg3b1vixrziiklj1s1jgvyipadd7zvzk
+NarSize: 55512
+References: 9i3mjjb50a9r105bhhv26n8xrs1srgsq-libebur128-1.2.6 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: zd25jckxlsm4wsg9pilyhzsq9g1dpj09-libebur128-1.2.6.drv
+Sig: cache.nixos.org-1:jtoCb7kUWkvQsZ62yIJ+43s2Nu+jaW9R29kGGgu1CFEQaxooqH568gEwWPemIDTYEi1AkWEYNaXD8TvuPBVODQ==

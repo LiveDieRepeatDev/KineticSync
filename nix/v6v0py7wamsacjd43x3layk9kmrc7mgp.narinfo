@@ -1,0 +1,10 @@
+StorePath: /nix/store/v6v0py7wamsacjd43x3layk9kmrc7mgp-mariadb-connector-c-3.3.5
+URL: nar/0cblhjvwqy244l8sn0yla2bn23fgxp8f85d8v4f07m2c7g5wcn5x.nar.xz
+Compression: xz
+FileHash: sha256:0cblhjvwqy244l8sn0yla2bn23fgxp8f85d8v4f07m2c7g5wcn5x
+FileSize: 308132
+NarHash: sha256:0bn9hsba3dha4wy9lsbyvyaj881rw2h9laq2hzj346kvax6y0zp7
+NarSize: 1351952
+References: d0a08smw7az6mbnrbcaywgb8hbnrsi8f-krb5-1.22.3-lib h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 rp2kilq88w0yv7n592rshjkinisn8992-zstd-1.6.0 v6v0py7wamsacjd43x3layk9kmrc7mgp-mariadb-connector-c-3.3.5 w7i793414bj2017icgkgj5nr19hglfcm-openssl-3.5.10 zqahvyzhrx23zxra8zkrxcsx2c6i986i-curl-8.24.0
+Deriver: 7fr7qlbjlv7s6kc0dwpsdq5183gzjzzs-mariadb-connector-c-3.3.5.drv
+Sig: cache.nixos.org-1:vawNIcL+tLnOSz4bm1n5eAVZkDHYVoxl4KM/d7df8EHegKN5qKkI5vcOy6OpJxMSnMMHyxGlKS23LxE9Bfu+CA==

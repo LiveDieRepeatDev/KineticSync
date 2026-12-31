@@ -1,0 +1,10 @@
+StorePath: /nix/store/bpp4hvsdgkfgh680x5pw6s0zq5csih3q-perl5.42.3-IO-Socket-SSL-2.083
+URL: nar/1zsp31zm2h04kw2rzm6yw9c5z2k9nihl0xc4qw80diwn8g6lgjf8.nar.xz
+Compression: xz
+FileHash: sha256:1zsp31zm2h04kw2rzm6yw9c5z2k9nihl0xc4qw80diwn8g6lgjf8
+FileSize: 132816
+NarHash: sha256:1il0fqry2g336ak6gpqdws9i1a8p32lk70q1zsmbgkkkl456x1nb
+NarSize: 492936
+References: bpp4hvsdgkfgh680x5pw6s0zq5csih3q-perl5.42.3-IO-Socket-SSL-2.083 q53k0gkc1m9ww1jzng7vzz83wsxb2dg6-perl5.42.3-Mozilla-CA-20230821 q7fmhi0fy3bcrgyhi336ds5kwlzci974-perl5.42.3-Net-SSLeay-1.92
+Deriver: w2n138lrk9ys0308jnvywyv31h7haw9b-perl5.42.3-IO-Socket-SSL-2.083.drv
+Sig: cache.nixos.org-1:qwt3YPLMxLfS0igyyJvXUDmigJyCE33nvf83RcUxTqpiZbzD0zVz+PB2mV4bncCwKnakCVx8twN2zTt133x9Ag==

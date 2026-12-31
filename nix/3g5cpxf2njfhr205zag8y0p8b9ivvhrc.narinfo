@@ -1,0 +1,10 @@
+StorePath: /nix/store/3g5cpxf2njfhr205zag8y0p8b9ivvhrc-qttools-6.12.1
+URL: nar/1gj64a2pcxvak670vz5y576ghsz94fvqa9dg64lmgq6q7cvah5gc.nar.xz
+Compression: xz
+FileHash: sha256:1gj64a2pcxvak670vz5y576ghsz94fvqa9dg64lmgq6q7cvah5gc
+FileSize: 7079920
+NarHash: sha256:1pj3gzgl6hmy7vdq2pq1b7rs16kkxhzy170ff31v22bc45w1gkbs
+NarSize: 30924104
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 3g5cpxf2njfhr205zag8y0p8b9ivvhrc-qttools-6.12.1 3pcr0zz93ldrzmmbpdnz2m6phx09k5z4-mtdev-1.1.7 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib gpahijnhkk3x2aw82b1jm3adnkhxsd8f-libxkbcommon-1.13.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 rp2kilq88w0yv7n592rshjkinisn8992-zstd-1.6.0 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: ggdjicgcni005jcx86mximaa7jgp61al-qttools-6.12.1.drv
+Sig: cache.nixos.org-1:zFGYowoY/7O+BavW6Y7kgYPoLIQb9tl/XWod3NwJPIYogrQxBbc1aFKMOWN97GAdbpIR03k+AX4h31V0ExzFDw==

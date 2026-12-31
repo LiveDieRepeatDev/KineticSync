@@ -1,0 +1,10 @@
+StorePath: /nix/store/qwg7b19mmxb9x1v3msiaa3qw21hp3331-libwebp-1.6.0
+URL: nar/0lhm4j0hnmqixl728ahf6fqjc6v9b9735xnl7zaq5yxyp8q90a6w.nar.xz
+Compression: xz
+FileHash: sha256:0lhm4j0hnmqixl728ahf6fqjc6v9b9735xnl7zaq5yxyp8q90a6w
+FileSize: 461824
+NarHash: sha256:05kwvyis7a1idsgb0a5by2b20isq538bcj0dxddhgdwzjv3k6zs7
+NarSize: 1789256
+References: 8ih7gnj08b7mrak3yqk203lqml0pkhpa-giflib-6.1.3 dfgxz0c82mwjkrnb2jjawbx2y1qg3c9i-libjpeg-turbo-3.2.1 dj2d4x94a9rwzq6asx7v1084h45all1f-libpng-apng-1.6.59 h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qwg7b19mmxb9x1v3msiaa3qw21hp3331-libwebp-1.6.0
+Deriver: fj7y49zlh8hvg26wfg93skb9gxyw89xl-libwebp-1.6.0.drv
+Sig: cache.nixos.org-1:7CsWRuMC+o37cE05/qXJitZWcXr3J5HeUTO3OpSsaIxOkyCn4B4HGl5AM9haalJNFpSftdau02Hk08dAnfkmBA==

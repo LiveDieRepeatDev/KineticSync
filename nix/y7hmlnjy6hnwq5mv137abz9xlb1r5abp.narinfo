@@ -1,0 +1,10 @@
+StorePath: /nix/store/y7hmlnjy6hnwq5mv137abz9xlb1r5abp-unixodbc-2.3.14
+URL: nar/0fpvbiy1h0200b36pixibbr5wnclgmxd7gp7wsmnmb2fwibvic9b.nar.xz
+Compression: xz
+FileHash: sha256:0fpvbiy1h0200b36pixibbr5wnclgmxd7gp7wsmnmb2fwibvic9b
+FileSize: 251216
+NarHash: sha256:0xbrpfba15dr4hbqhrspfssa2grimq9m910rwwngf04y1sv60hjn
+NarSize: 1037528
+References: 1zwy0vp0cis33jgd0j63v7in8fk0danx-libtool-2.6.2-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 y7hmlnjy6hnwq5mv137abz9xlb1r5abp-unixodbc-2.3.14
+Deriver: mbiysbym5w8jsgrd5cx1p7181f1rff1m-unixodbc-2.3.14.drv
+Sig: cache.nixos.org-1:vJkMbl7UXuRFGrESNZJvP5sI9Mi9U99Dp6ej5unjkj1axXA6eeBJlvwWzN9ZYis5OPmEGI0x8ipYsfFsxyW7Bw==

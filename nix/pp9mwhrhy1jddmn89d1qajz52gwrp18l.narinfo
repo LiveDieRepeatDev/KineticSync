@@ -1,0 +1,10 @@
+StorePath: /nix/store/pp9mwhrhy1jddmn89d1qajz52gwrp18l-gssdp-1.6.6
+URL: nar/1f1vp818ypj2q7kc8ry742n4vh4kdbg6i8i087dyb1zdpdc7dk8n.nar.xz
+Compression: xz
+FileHash: sha256:1f1vp818ypj2q7kc8ry742n4vh4kdbg6i8i087dyb1zdpdc7dk8n
+FileSize: 34100
+NarHash: sha256:146flbhfh4130f6hnkl6c16rq1lsl6pifj3l8iylib00n465367q
+NarSize: 122896
+References: 79zqwk5j3y9kqjhakswm16l33qgy6xc8-libsoup-3.8.1 pp9mwhrhy1jddmn89d1qajz52gwrp18l-gssdp-1.6.6 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1
+Deriver: wh62isflz0bq16y8scs2ps1bx9dyqb93-gssdp-1.6.6.drv
+Sig: cache.nixos.org-1:qIZV2jhQOuY2S5T6a3M8RaWh7E6HpyTQXrIRTj4SA6SfFt5RZ7Kls6fnWtzLHZmwjEV0C0kvcOxoTWU0doTGCQ==

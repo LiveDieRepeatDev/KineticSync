@@ -1,0 +1,10 @@
+StorePath: /nix/store/3ld5dmd4hcfh13b401link3lgmwc4y0a-pcsclite-2.5.4-lib
+URL: nar/0gdgfwr7pp1n1rk6xja1748rvsnf9zrngslysl29qmy2q8dz45hm.nar.xz
+Compression: xz
+FileHash: sha256:0gdgfwr7pp1n1rk6xja1748rvsnf9zrngslysl29qmy2q8dz45hm
+FileSize: 31760
+NarHash: sha256:03q1781g67bazfmlxd0mf8hlys0lnhmdfr78xq3lgqkmrf2lh7vz
+NarSize: 118736
+References: 3ld5dmd4hcfh13b401link3lgmwc4y0a-pcsclite-2.5.4-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: fyw3w0hm3nwgyyqasfsnywj70w75lnjb-pcsclite-2.5.4.drv
+Sig: cache.nixos.org-1:tA5p9NefV1z6F+7oT0s5qSMRQa0aiQwEyqQN2eLlDn9Xv3BXRVndgd2+QesojWQajHJOv2tzeAlzI+vTzrYQBw==

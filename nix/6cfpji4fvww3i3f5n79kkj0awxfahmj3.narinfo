@@ -1,0 +1,10 @@
+StorePath: /nix/store/6cfpji4fvww3i3f5n79kkj0awxfahmj3-game-music-emu-0.6.5
+URL: nar/0bdrw4l09qirx3iqlsk5srjzvid6ii8xas4jfxh4ag5wmrlxlw6g.nar.xz
+Compression: xz
+FileHash: sha256:0bdrw4l09qirx3iqlsk5srjzvid6ii8xas4jfxh4ag5wmrlxlw6g
+FileSize: 231456
+NarHash: sha256:0v66nws37rdgs172zrcg84miv8l6n8cv0r1497yqfyd67zf5094b
+NarSize: 1303256
+References: 6cfpji4fvww3i3f5n79kkj0awxfahmj3-game-music-emu-0.6.5 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: jjgc195222cf42xfw7vpfwkgy3zjqkmb-game-music-emu-0.6.5.drv
+Sig: cache.nixos.org-1:7H7yMCfnCu/CEmxvKM7k3/0XsMbSzwE0KiXyTYyXnTNK8Db3tRbQpd9HF9gI4aVPR2D8L/gZ/2+syEhcTrxlBQ==

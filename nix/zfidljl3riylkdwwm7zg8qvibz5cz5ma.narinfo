@@ -1,0 +1,10 @@
+StorePath: /nix/store/zfidljl3riylkdwwm7zg8qvibz5cz5ma-speexdsp-1.2.1
+URL: nar/0caam9idj6jfh1j1jqhjxc8sm3zix3pmvzdwfl503agsmsxb9sv9.nar.xz
+Compression: xz
+FileHash: sha256:0caam9idj6jfh1j1jqhjxc8sm3zix3pmvzdwfl503agsmsxb9sv9
+FileSize: 34940
+NarHash: sha256:17xsfnzra70zhzaznvqxdlj3pb3jz9gdvm0k3mb79b1fxc8c4n9v
+NarSize: 84448
+References: mfylli370glykymnswcg7i491yzj23g2-fftw-single-3.3.11 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 zfidljl3riylkdwwm7zg8qvibz5cz5ma-speexdsp-1.2.1
+Deriver: c853vsdjx5khsd23j59ak04dzdig89rr-speexdsp-1.2.1.drv
+Sig: cache.nixos.org-1:KieBUlWYOZja5RiUYTxa9R3JftxEbsXd8Ci57GT8I5lfDFMVl31iZc7Nb4UxUFqX6+230X55VDpxOihxs94HDA==

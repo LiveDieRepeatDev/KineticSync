@@ -1,0 +1,10 @@
+StorePath: /nix/store/z7l57h1alss0bimhagl5jphv9aqdxdk2-bluez-5.87
+URL: nar/0x98kqa11b4ps1xf2wrvabr6r275g49kzn6bfkdx3jq23kz9lhyf.nar.xz
+Compression: xz
+FileHash: sha256:0x98kqa11b4ps1xf2wrvabr6r275g49kzn6bfkdx3jq23kz9lhyf
+FileSize: 2378156
+NarHash: sha256:10v2gjdz6mj9a359zjfcgxw57rjxc25xsv16418g03y74w7d4ala
+NarSize: 10211408
+References: 3aw4d51c4ap1cw8ga1jl37hhfq98smx7-json-c-0.19 a01gwninakz888a911407i816nh3v73j-dbus-1.16.6-lib h2xqdzxm5ka2k1zcv0dplp6r8rlckrfp-readline-8.3p3 hx58hs54p484fp3kldxzry9051i7vq1a-alsa-lib-1.2.16.1 ip0a5hgs47gc6z102jkhyls87n5fd28z-libical-3.0.20 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 v49hv84c38rnpv6naq6cc6ckkka6fssw-ell-0.83 z7l57h1alss0bimhagl5jphv9aqdxdk2-bluez-5.87 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: 92xcd5ll3fyq5mgmxbnl6z79kvflml7i-bluez-5.87.drv
+Sig: cache.nixos.org-1:9aYc4YwQK/cU+DlZfa45C7BL0oik4/uECAnFuisuo1ElKv+amD51voUIcg7/I76Y2jf8UZPBvEqG7yiaNTaJCg==

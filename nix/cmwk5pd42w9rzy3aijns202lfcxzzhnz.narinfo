@@ -1,0 +1,10 @@
+StorePath: /nix/store/cmwk5pd42w9rzy3aijns202lfcxzzhnz-qtserialport-6.12.1
+URL: nar/0ddyxqbmlg06biv6d6micfnd21ajnds46a9vg2lw9h7w4d963q21.nar.xz
+Compression: xz
+FileHash: sha256:0ddyxqbmlg06biv6d6micfnd21ajnds46a9vg2lw9h7w4d963q21
+FileSize: 61168
+NarHash: sha256:1bxwjsdnjl0lvy399mlr8k9xazgl8acq8br6zqjj651iqkvc8xsg
+NarSize: 313360
+References: cmwk5pd42w9rzy3aijns202lfcxzzhnz-qtserialport-6.12.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: zy2scplsc48w1hnj8bk1wx7i8jmw87hf-qtserialport-6.12.1.drv
+Sig: cache.nixos.org-1:vuEYS5tF+ZPT2ENEUM+0/wihbrnU/l3sGq0Zq91fHAOOJLONInn783Y83EuLZyl+ijHEkiD+SxKpZVQM2aShDQ==

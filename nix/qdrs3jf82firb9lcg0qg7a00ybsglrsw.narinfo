@@ -1,0 +1,10 @@
+StorePath: /nix/store/qdrs3jf82firb9lcg0qg7a00ybsglrsw-roc-toolkit-0.4.0
+URL: nar/0m0rd7k5dqc8rad8jgvkwyrj5h2d4k2x0lld4hg22f6py7sax0my.nar.xz
+Compression: xz
+FileHash: sha256:0m0rd7k5dqc8rad8jgvkwyrj5h2d4k2x0lld4hg22f6py7sax0my
+FileSize: 919360
+NarHash: sha256:1v3m93j74rxi6h859yidyrcfbdb4a5w5hk6zix7a1x0k5y15b78b
+NarSize: 8443816
+References: 6my7aswmgnkg1zps84p92zqigm9dhzcl-libuv-1.53.0 8q96mn3kflqlyfmh8bdfzwwzqz8c9fd0-sox-14.9.0.1-lib gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 rmr8pi6irwdchm6m267i3i8yn0pn8f5k-openfec-1.4.2.12 rz6ra9q9dvl7kz51cajcvr3rwh266k1s-libpulseaudio-17.0 w7i793414bj2017icgkgj5nr19hglfcm-openssl-3.5.10 x6s83zxiins80v68xzqs3cwddmmaaxh9-libsndfile-1.2.2 zfidljl3riylkdwwm7zg8qvibz5cz5ma-speexdsp-1.2.1 zmynmy156mdzrns3faaw798s3idp0vdc-libunwind-1.8.3
+Deriver: f2h4jvc1i57vphvwpxwnj23a24gklxl1-roc-toolkit-0.4.0.drv
+Sig: cache.nixos.org-1:VmyjgspmeqKVg8pqUt2+UqCR35NfaxQgPomFm0T90hpuxQsrBZRujEebCKflA4KsBagK+wjjhx+x6yC0+VASAQ==

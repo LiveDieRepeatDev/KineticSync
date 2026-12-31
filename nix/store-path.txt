@@ -1,0 +1,1 @@
+/nix/store/6qa11cnqan8d0bwwd7c2y3zbkcpcjxvw-kineticsync-1.0.7

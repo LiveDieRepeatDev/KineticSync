@@ -1,0 +1,10 @@
+StorePath: /nix/store/kff8q1rwas0ia4a7s0nbk117baxynb5q-gdk-pixbuf-2.44.8
+URL: nar/1by3j2h6xji0lz06gjyv7d9xrdxsi7ysacl9dlksxmyxgmspi9nr.nar.xz
+Compression: xz
+FileHash: sha256:1by3j2h6xji0lz06gjyv7d9xrdxsi7ysacl9dlksxmyxgmspi9nr
+FileSize: 444692
+NarHash: sha256:0hjq4n6v6n9ir87s66vdrmv5d8mwmh3hbz2cwcljkyrkxxgl4mn4
+NarSize: 3008152
+References: dfgxz0c82mwjkrnb2jjawbx2y1qg3c9i-libjpeg-turbo-3.2.1 dj2d4x94a9rwzq6asx7v1084h45all1f-libpng-apng-1.6.59 kff8q1rwas0ia4a7s0nbk117baxynb5q-gdk-pixbuf-2.44.8 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 zvz9h5lcz2j4njv7cv1hy39wiipn2gch-libtiff-4.7.2
+Deriver: h80lnnla56v6h7qfcqfg04ipqzszpf51-gdk-pixbuf-2.44.8.drv
+Sig: cache.nixos.org-1:UVxYEOLNGnQfHBEEl8hCCDjLBs8Bot9V/5h5D3W/F1h1FCyCkXabhQIje5WsVSK43/X5lJOuzROeo9XvoyAPBA==

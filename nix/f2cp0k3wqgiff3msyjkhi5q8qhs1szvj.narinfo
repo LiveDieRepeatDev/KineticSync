@@ -1,0 +1,10 @@
+StorePath: /nix/store/f2cp0k3wqgiff3msyjkhi5q8qhs1szvj-iana-etc-20251215
+URL: nar/1bfvjmspafn38sdikvir1r2ss7bdyh1bj6x6kmrx1c8q725yb5nm.nar.xz
+Compression: xz
+FileHash: sha256:1bfvjmspafn38sdikvir1r2ss7bdyh1bj6x6kmrx1c8q725yb5nm
+FileSize: 103872
+NarHash: sha256:1n9qbvjhds3al0xsfm1qh15pwxc5qiafzq44gizikig9nq9ad693
+NarSize: 571168
+References: f2cp0k3wqgiff3msyjkhi5q8qhs1szvj-iana-etc-20251215
+Deriver: d0qgz8g6yk39x2kzfg12dn06n1c45n2w-iana-etc-20251215.drv
+Sig: cache.nixos.org-1:L0OjS8jYcG35pZWYYICO4KEm/e/+DkDppVSnvg0/tz3jkx/FXb6HTmMol6JKaENg2j1jvnA+rWr0uunC7ILgAw==

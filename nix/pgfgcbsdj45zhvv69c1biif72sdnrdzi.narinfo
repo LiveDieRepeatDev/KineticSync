@@ -1,0 +1,10 @@
+StorePath: /nix/store/pgfgcbsdj45zhvv69c1biif72sdnrdzi-libraw1394-2.1.2
+URL: nar/0yjm1fxfhkkx82l4la4kqziggasidc9diiz9qp5m9azyy2gd7cvn.nar.xz
+Compression: xz
+FileHash: sha256:0yjm1fxfhkkx82l4la4kqziggasidc9diiz9qp5m9azyy2gd7cvn
+FileSize: 49928
+NarHash: sha256:0hwbmniair8mk2j6gsjlcg4w2xbzl2r7apwdymvxj5m3cq55ika8
+NarSize: 205440
+References: pgfgcbsdj45zhvv69c1biif72sdnrdzi-libraw1394-2.1.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: v7s16ih50q9qnacjywd1pgighh3bif2v-libraw1394-2.1.2.drv
+Sig: cache.nixos.org-1:gHfKllqgXajVrUTDynylehGdwpNZG79a7ZtMuiqjkz/P8OFWBs2z8Ss7y435lF4WPe89WCyiwfbB2u16STauDw==

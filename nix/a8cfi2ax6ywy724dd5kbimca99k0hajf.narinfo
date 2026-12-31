@@ -1,0 +1,10 @@
+StorePath: /nix/store/a8cfi2ax6ywy724dd5kbimca99k0hajf-libsamplerate-0.2.2
+URL: nar/1g9q5yvf5m89jl3la7favxa3nz9zcnfbjcsw33rf5pidmld58l5v.nar.xz
+Compression: xz
+FileHash: sha256:1g9q5yvf5m89jl3la7favxa3nz9zcnfbjcsw33rf5pidmld58l5v
+FileSize: 977716
+NarHash: sha256:1ig6h91pbnjdznl1rksmi3y7ydc2bj0cw9kkxb57c3z3cr40hcz7
+NarSize: 1578112
+References: a8cfi2ax6ywy724dd5kbimca99k0hajf-libsamplerate-0.2.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 2p4ml1bz8fcczvcr1zazp1gf506398vg-libsamplerate-0.2.2.drv
+Sig: cache.nixos.org-1:tP5q8WiH56SWjYn8QPcBn+6OMf0YrWtZhTo9APwHP3SFgOG/KlxraqnD4RdT8zLDuctZ5AHEbkX9fpf5Z6sVDw==

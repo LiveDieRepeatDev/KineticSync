@@ -1,0 +1,10 @@
+StorePath: /nix/store/16vnlgf1li6ksabj7995a7xsy9f2y46n-gst-plugins-base-1.28.9
+URL: nar/0dm3gk27qi3f63knr3rvsyvbw858caz1kcxrph32lpdnl2jhv0v2.nar.xz
+Compression: xz
+FileHash: sha256:0dm3gk27qi3f63knr3rvsyvbw858caz1kcxrph32lpdnl2jhv0v2
+FileSize: 2359336
+NarHash: sha256:149rgmrwjvkmqr96c09w8yqda6m6bld971arbjvxyc0xhb6k5zwl
+NarSize: 9410264
+References: 16vnlgf1li6ksabj7995a7xsy9f2y46n-gst-plugins-base-1.28.9 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 1j5gy8d20sqmqqqdm5m3xvnsa8xb17b0-graphene-1.10.8 4cn3npjlzninbjxcivblq80rslmlmnbi-pango-1.58.2 7sc0b4ahrfp5fa9xn9z6wyr65a3j4n5d-libdrm-2.4.134 82l9gpplgwmd3k1997zjwk5dgv29i0k4-libxcb-1.17.0 8v7mgh6g8xj5v2vwlh1y3nflgfgsmbl2-cdparanoia-iii-10.2 akj00wfdfk1468m6g9xgp5hkrhp9nwd2-cairo-1.18.6 cv64and1k4ips7qfzkm1868sd1fac2cd-orc-0.4.44 cwplv4b079njw229kkpila69kkvq85am-gstreamer-1.28.9 dfgxz0c82mwjkrnb2jjawbx2y1qg3c9i-libjpeg-turbo-3.2.1 dj2d4x94a9rwzq6asx7v1084h45all1f-libpng-apng-1.6.59 fwvwjmnmqzidphzzw5h3gkig5a30agd9-libtheora-1.2.0 h6ilp1wj6imdh0hxmhnk08n07zn5ikki-libxi-1.8.4 h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 hx58hs54p484fp3kldxzry9051i7vq1a-alsa-lib-1.2.16.1 ifsh6z2pq8x7mg619dw2k0h48lgdh8j8-libvorbis-1.3.7 jz4p1jinfydy6dw4zjbh8svwkg2kmblz-libx11-1.8.14 p3harsc1m037hbvvf37aqmlcm0mvjv25-wayland-1.26.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 q4rmf68iy8sm6rkklqfvcmjh09g8s7rp-libxext-1.3.7 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 qsps4jlqy0492271lz9z9yk7hcxdlp5v-iso-codes-4.20.1 sn1fd62v6r702c0ggq06ppghh2gc4rwa-libxv-1.0.13 w7kavsq1rvdhhg1ila77i6l1gdp07zsl-libopus-1.6.1 wmw9ga8vxa6c8ifjf0zfnzhicw5dz742-libogg-1.3.6
+Deriver: 57vnnljfpag871lfm29cpxvvqbcqnk0q-gst-plugins-base-1.28.9.drv
+Sig: cache.nixos.org-1:BvyU0BLgQu0vWD24mT/aksgsGdacNSCx3krHq7g4nQywhUzFLitiwft47vLUCArlTid09Abj/NBM3Pqda/lWBQ==

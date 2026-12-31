@@ -1,0 +1,10 @@
+StorePath: /nix/store/m8xdyvjal9ff48awl2dcsf9704mjz3g9-qtgraphs-6.12.1
+URL: nar/0wiqf5yqshwpp82wdd7635cdyrxhd7whpw5gzkf7rp8sj4yhayca.nar.xz
+Compression: xz
+FileHash: sha256:0wiqf5yqshwpp82wdd7635cdyrxhd7whpw5gzkf7rp8sj4yhayca
+FileSize: 1174148
+NarHash: sha256:1104hy2xwqlf5yz6cnbjqg2ikca0p6476qjf0pcfyxfacsn9n9h5
+NarSize: 7050104
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib gpahijnhkk3x2aw82b1jm3adnkhxsd8f-libxkbcommon-1.13.2 j55ilw0s91n6qxrxmqfjz26kyfbl7dkx-qtquick3d-6.12.1 m8xdyvjal9ff48awl2dcsf9704mjz3g9-qtgraphs-6.12.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 yqlvhijxsz1mh204jl4lb51z15mkml96-qtshadertools-6.12.1
+Deriver: fr8h2aggr2j3v8y2bzl313iy09ry83bb-qtgraphs-6.12.1.drv
+Sig: cache.nixos.org-1:7ESg6zB3krvMsO68qnE8kGCJhne8glQ3f+J/a+ZU36Kt04ccXbkDFLH1tHVlIwGZQLZvg7mMxZvtKXQO2ZN7CQ==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/cwalyswmrr9kiybfz715jx71cx0282i0-perl5.42.3-HTML-Tagset-3.20
+URL: nar/02bg9i27232ps0r11k64llv4mhng0a7z934rj5m2drz11l25rswg.nar.xz
+Compression: xz
+FileHash: sha256:02bg9i27232ps0r11k64llv4mhng0a7z934rj5m2drz11l25rswg
+FileSize: 5284
+NarHash: sha256:0zc3hdw80s7cvlcdabmbchhgw5mg6zrwdqvy9a9rhdjw2j2nw46i
+NarSize: 16048
+References: cwalyswmrr9kiybfz715jx71cx0282i0-perl5.42.3-HTML-Tagset-3.20
+Deriver: 1f7rgga331czc29ngjrprvh5pp6vc2az-perl5.42.3-HTML-Tagset-3.20.drv
+Sig: cache.nixos.org-1:fznou0KR+cUk4JAEuEiJtL8uM9F8pb0nsXbEpZmplfT700VQmVwyYxEKe1hH2RIUW1NH4+feyoJ38YNPoa88BA==

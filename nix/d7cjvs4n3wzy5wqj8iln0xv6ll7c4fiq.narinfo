@@ -1,0 +1,10 @@
+StorePath: /nix/store/d7cjvs4n3wzy5wqj8iln0xv6ll7c4fiq-rubberband-4.0.0
+URL: nar/14pkn8z87496ri6fmxxvz13rdjsj9iyal3dxjvklfa1pvpb0rcdc.nar.xz
+Compression: xz
+FileHash: sha256:14pkn8z87496ri6fmxxvz13rdjsj9iyal3dxjvklfa1pvpb0rcdc
+FileSize: 474528
+NarHash: sha256:109jqpm6z5kl41yli4bsvijxkcnlizlxijz64jig1abvnif3ks0r
+NarSize: 4730032
+References: 6b7sbbsr27v5nld7cq2c44z0w86gqasy-vamp-plugin-sdk-2.10 a8cfi2ax6ywy724dd5kbimca99k0hajf-libsamplerate-0.2.2 d7bsapbksgja2nakp8ky7db1a5fqhfji-libsamplerate-0.2.2-dev d7cjvs4n3wzy5wqj8iln0xv6ll7c4fiq-rubberband-4.0.0 fifh8nrl9zz6dqwkaq8hbz8825fsf43x-fftw-double-3.3.11-dev gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4i7rhi7059sv9439pyfpbkh52b7hmll-fftw-double-3.3.11 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 x6s83zxiins80v68xzqs3cwddmmaaxh9-libsndfile-1.2.2
+Deriver: 5fh3dvjipc39fd9svaa6rpxaz3iq1dm8-rubberband-4.0.0.drv
+Sig: cache.nixos.org-1:eohHeNreeaWW3n3u7KqA3zgQoDfxyOxcVEgVEKlxjDAKzF37x37KFduGTGup8a2Dy9EOdEUUojstQSC6oIToAQ==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/4dbr72yac0rrjmlj9rlxzpxv6sqnma8n-pulseaudio-17.0
+URL: nar/18nisrjjk4vafx6r6md2bb8w5snj95jbgh2vns8y0jnqiwvmsmif.nar.xz
+Compression: xz
+FileHash: sha256:18nisrjjk4vafx6r6md2bb8w5snj95jbgh2vns8y0jnqiwvmsmif
+FileSize: 1685632
+NarHash: sha256:0dz8603iy1sgiqj0w8ddyc6hwfmxbqq16pd4ifrx7sfbdnzrwkyf
+NarSize: 9110192
+References: 1zwy0vp0cis33jgd0j63v7in8fk0danx-libtool-2.6.2-lib 4dbr72yac0rrjmlj9rlxzpxv6sqnma8n-pulseaudio-17.0 52fzg2b0d3psx6ac6gvp1pzjrd53aqqz-soxr-0.1.3 a01gwninakz888a911407i816nh3v73j-dbus-1.16.6-lib fil6izzgdqzj47arhjbxmk6wc46nfiy8-sbc-2.2 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib gyxdnxm28fj0g39lf877mf4yqbvi9k5w-libasyncns-0.8 hx58hs54p484fp3kldxzry9051i7vq1a-alsa-lib-1.2.16.1 mfylli370glykymnswcg7i491yzj23g2-fftw-single-3.3.11 nyfwwla4ldq6f07zfbsrayzs10syhnz3-libcap-2.78-lib q4bxvlmg5ixz5fwp3qivayia6f62gsfh-webrtc-audio-processing-1.3 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 x6s83zxiins80v68xzqs3cwddmmaaxh9-libsndfile-1.2.2 yv1vvk0miyfp1igv5kcp9bwcys4rks31-dconf-51.0-lib zfidljl3riylkdwwm7zg8qvibz5cz5ma-speexdsp-1.2.1 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: v0dd70faibvj9ps6qwr3z17ifqnw11qq-pulseaudio-17.0.drv
+Sig: cache.nixos.org-1:oKbSOSbgHXbz5U65daENGejMWO2NzrzBtZ9DkN/baISgicNgnDDhrj0uLmC9iVMtVSWesnXSpMYHMtfyjWYiBw==

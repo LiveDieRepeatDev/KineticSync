@@ -1,0 +1,10 @@
+StorePath: /nix/store/agjvxszsybw5qdcsj9h4wfiaymgvv3sk-libpq-19.0
+URL: nar/0y08ksbgzigpmf6g6c30f2bnc4mxs7lcm0ywva5rhb75nd4gkvv2.nar.xz
+Compression: xz
+FileHash: sha256:0y08ksbgzigpmf6g6c30f2bnc4mxs7lcm0ywva5rhb75nd4gkvv2
+FileSize: 154480
+NarHash: sha256:0f4zsgaz7wpazzk5kz2gzcnyn20kxd7ldva3kzfxa22wvchalakp
+NarSize: 529208
+References: agjvxszsybw5qdcsj9h4wfiaymgvv3sk-libpq-19.0 d0a08smw7az6mbnrbcaywgb8hbnrsi8f-krb5-1.22.3-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 w7i793414bj2017icgkgj5nr19hglfcm-openssl-3.5.10 zqahvyzhrx23zxra8zkrxcsx2c6i986i-curl-8.24.0
+Deriver: nf55kjzanyidqba5dnfgkyn75rsh0g6r-libpq-19.0.drv
+Sig: cache.nixos.org-1:uyyOagEe+bhSW5PWmlEOlfYCNWW5JIraYUiX+X1oM4ytj1TLrhdNbYAHWpdbamOgo2WBSknCWSTk2+HAdyPJCw==

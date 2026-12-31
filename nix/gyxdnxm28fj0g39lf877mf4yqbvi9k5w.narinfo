@@ -1,0 +1,10 @@
+StorePath: /nix/store/gyxdnxm28fj0g39lf877mf4yqbvi9k5w-libasyncns-0.8
+URL: nar/0a3k544lc6dq0isfn46byfv96dv41nwv82jfh44gl181x22h5yyx.nar.xz
+Compression: xz
+FileHash: sha256:0a3k544lc6dq0isfn46byfv96dv41nwv82jfh44gl181x22h5yyx
+FileSize: 15816
+NarHash: sha256:0ar43pzdn4bnz07spbzv66xzikfwcj8xc6k4r4lw2bi170q04dwl
+NarSize: 62384
+References: gyxdnxm28fj0g39lf877mf4yqbvi9k5w-libasyncns-0.8 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 01js8frv4h8rzcd71cnrz412xgria2qf-libasyncns-0.8.drv
+Sig: cache.nixos.org-1:qxZXRlW8lEn0abC7nc1sPcVcA7D+h4L10Gz+U2/Uss1Eb1wL9/nlWEOg3afhxMPr1xiFBZCy0ih4Tb9Wn242Dg==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/mmr608jjxib4xzc0kpkslpycy1dbcrvl-openexr-3.5.4
+URL: nar/0kvhjbysdzg3p5vxyz37baykchz859bb2x1dyx5cb8qxv0pn8dr8.nar.xz
+Compression: xz
+FileHash: sha256:0kvhjbysdzg3p5vxyz37baykchz859bb2x1dyx5cb8qxv0pn8dr8
+FileSize: 1269392
+NarHash: sha256:1d6cvhhh331x6897xh9spl3b3cww6diwy5a52g9yjbwqi7dy74x1
+NarSize: 5053032
+References: 5mk4iyq9gb8wbgazlds74nz73ckjpmil-imath-3.2.3 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib mmr608jjxib4xzc0kpkslpycy1dbcrvl-openexr-3.5.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 r3fj7cxlg73gp3749aghakl88fcrav5v-libdeflate-1.27
+Deriver: r340y9c0g8gh0y2nhqv068b3mymajsfj-openexr-3.5.4.drv
+Sig: cache.nixos.org-1:rUjbisiwh05n3Qw//aNRLrEKhOzJhYBwfCJKfCMJuaWisBIhyf9FMqLAp4swomrPaEnCnWYqm5dTbNHn3vQ9Ag==

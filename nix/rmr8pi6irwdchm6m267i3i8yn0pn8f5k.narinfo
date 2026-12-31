@@ -1,0 +1,10 @@
+StorePath: /nix/store/rmr8pi6irwdchm6m267i3i8yn0pn8f5k-openfec-1.4.2.12
+URL: nar/01mzqg876bcgwhfc869ysdvprsadqwn68s6yks7zzh19z1qjvda3.nar.xz
+Compression: xz
+FileHash: sha256:01mzqg876bcgwhfc869ysdvprsadqwn68s6yks7zzh19z1qjvda3
+FileSize: 107768
+NarHash: sha256:01phsvbhr3wbkan835147hmps0brx5cj56fmwajjnb0xdz2csq26
+NarSize: 209368
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: la2ja0ydvr1qwzb3r1w0v0dll59z8mc5-openfec-1.4.2.12.drv
+Sig: cache.nixos.org-1:9IZEhZ44wn+lHtQs8WS4hTNfFKAa9RLm4RdNifx+Ebw4Y81iu0c5QwGUijstaChcSfZ3yuS3PWiCuFBH0rCRAg==

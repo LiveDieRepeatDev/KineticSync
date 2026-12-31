@@ -1,0 +1,10 @@
+StorePath: /nix/store/8cm44l1yfrwnbn8kmrkb0m0mlxhb6vdq-lcms2-2.19.1
+URL: nar/0icy0w2i98wmghc23x34id779n2p2i5kd3llqf49q0p2alxkaczh.nar.xz
+Compression: xz
+FileHash: sha256:0icy0w2i98wmghc23x34id779n2p2i5kd3llqf49q0p2alxkaczh
+FileSize: 171884
+NarHash: sha256:0cy32wvqk5z1yip981hzv50hm5zx1dhf5wr6f28isa2azgmwkk9l
+NarSize: 517056
+References: 8cm44l1yfrwnbn8kmrkb0m0mlxhb6vdq-lcms2-2.19.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: vvwmxy7fnx0qlyl3ljcl7imab38h1djg-lcms2-2.19.1.drv
+Sig: cache.nixos.org-1:7+ASwtIP/ICcbrunIw28L5mkc3y0mX464AnF8PWeTwbKIooZU+wI03gM9SffQgSEzDMEhxEuIQadIZPAK/WMBQ==

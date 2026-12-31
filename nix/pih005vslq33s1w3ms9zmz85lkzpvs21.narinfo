@@ -1,0 +1,10 @@
+StorePath: /nix/store/pih005vslq33s1w3ms9zmz85lkzpvs21-avahi-0.8
+URL: nar/1r673jihhb74sv7wjjm7w0hqgs8c7yckrxsnp95lq34cmkawx8z6.nar.xz
+Compression: xz
+FileHash: sha256:1r673jihhb74sv7wjjm7w0hqgs8c7yckrxsnp95lq34cmkawx8z6
+FileSize: 324324
+NarHash: sha256:06sj0a2bgbrjvcqxicdmx7bpl9ny65c797nmmv2cyxs1zs1bf2ax
+NarSize: 1666328
+References: 2bd51fj52nrd6gmhkcnx5kjhikwxryf7-libdaemon-0.14 4dk8wd1giddcdf46gxglqlnap0swv5nk-libevent-2.1.13 8rpw9vcsmmpimyxz7q7akna0igqqzmpw-expat-2.11.0 a01gwninakz888a911407i816nh3v73j-dbus-1.16.6-lib gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib pih005vslq33s1w3ms9zmz85lkzpvs21-avahi-0.8 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1
+Deriver: r7837v218dp9mb229yhrklkyk67idkvi-avahi-0.8.drv
+Sig: cache.nixos.org-1:TbZ3TyH6PqLPU2HQTcQs7rLIdyP8CF75p4wibOar2WTPF9+OT+AMLqbKbrg6tg8/PMym2xZJ0kMcasu+KqceCw==

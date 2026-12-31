@@ -1,0 +1,10 @@
+StorePath: /nix/store/ip0a5hgs47gc6z102jkhyls87n5fd28z-libical-3.0.20
+URL: nar/18hisgvb8p76rmx1dp8qma1rnbw9jvq27gj156pymnx7qzq0dzc2.nar.xz
+Compression: xz
+FileHash: sha256:18hisgvb8p76rmx1dp8qma1rnbw9jvq27gj156pymnx7qzq0dzc2
+FileSize: 543256
+NarHash: sha256:0y7wlc0sd3ad6mf62r31g3kpq0m0cbprvl8ziklgzlbgq42xd89x
+NarSize: 4129128
+References: ff9qh8q3llwr561gbc5fw26ndh5dd9n2-libxml2-2.15.4 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib ip0a5hgs47gc6z102jkhyls87n5fd28z-libical-3.0.20 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 x6xb5fg3gsfmb57pbzrdmnrljvbvzz3a-icu4c-78.3
+Deriver: 3hihgjgsh7m9xcqa7afi2r2sqvn3f7j0-libical-3.0.20.drv
+Sig: cache.nixos.org-1:cOPFwqKQvBbkZ2qBX9uME+eJuVnHVrs+uYlBiXT6+w2EJYUgstORwvgo4rZGtm+0rvlfzoeFTfM+54RFJx12BQ==

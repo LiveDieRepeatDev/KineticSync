@@ -1,0 +1,10 @@
+StorePath: /nix/store/yfcp3ry55zylcd4lgvq2xwm1vdbnxw56-lrdf-0.6.1
+URL: nar/0pcp1frxj96g20y1q026mccjmy0bhgyl4q2adlr1jy3s6lvfmsrg.nar.xz
+Compression: xz
+FileHash: sha256:0pcp1frxj96g20y1q026mccjmy0bhgyl4q2adlr1jy3s6lvfmsrg
+FileSize: 18176
+NarHash: sha256:0lhl2ahisww39jsyskkalkwb3qn28a090b51rqpa9yyjrgc7c88q
+NarSize: 64320
+References: 3ilg60nq4s0rpkd8pqpmqi8a0547j4aq-raptor2-2.0.16 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 yfcp3ry55zylcd4lgvq2xwm1vdbnxw56-lrdf-0.6.1
+Deriver: 92jzyvyfqkpqb9rnns6cjqd799m0zrc0-lrdf-0.6.1.drv
+Sig: cache.nixos.org-1:f9MozbKoSkoVpQoWcrsycp8mms0cI6oxK5YSI1pBn5QRIuo6WcDwS1fCi07yUj1vYbntBrPuCdQrpGs3lLxDDg==

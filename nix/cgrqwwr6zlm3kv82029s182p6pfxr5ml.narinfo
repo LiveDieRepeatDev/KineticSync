@@ -1,0 +1,10 @@
+StorePath: /nix/store/cgrqwwr6zlm3kv82029s182p6pfxr5ml-lame-4.0-lib
+URL: nar/1083mwki7ba4gsay1c3m32wf1bx6ybnzz63fgli0ib5j0cdpjj06.nar.xz
+Compression: xz
+FileHash: sha256:1083mwki7ba4gsay1c3m32wf1bx6ybnzz63fgli0ib5j0cdpjj06
+FileSize: 151712
+NarHash: sha256:1caci2srk820453xsa98im9h8q6w8lqbcddykzgbmgjnnvzg2swd
+NarSize: 389336
+References: 6wfgcby7518hkxcbdklfffijsm440y99-libmpg123-1.33.7 cgrqwwr6zlm3kv82029s182p6pfxr5ml-lame-4.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: v4pvhnk0b4nb29b7r05089awrbhibl8h-lame-4.0.drv
+Sig: cache.nixos.org-1:Zq5qJ3aEKt1rANJ1ElF8xDFCb/N/I/mqVmFHG3jAjczvY/Prl8tPEQETJkKK36ktw2DDkNMQPZUR8TWoftE6Cw==

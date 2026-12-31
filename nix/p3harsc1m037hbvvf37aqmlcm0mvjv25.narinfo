@@ -1,0 +1,10 @@
+StorePath: /nix/store/p3harsc1m037hbvvf37aqmlcm0mvjv25-wayland-1.26.0
+URL: nar/0jqql5chfvffnb1080k64503x5ryjdz2y5y42qxqx71qhgdxdzvz.nar.xz
+Compression: xz
+FileHash: sha256:0jqql5chfvffnb1080k64503x5ryjdz2y5y42qxqx71qhgdxdzvz
+FileSize: 61864
+NarHash: sha256:0v6hcqhdbwb0ajn5b5mkynrfwlqy1yzrkp721z796fx0bal71r8n
+NarSize: 270728
+References: ix4c85mg3dv6l7cxfd11zzhv27fr4bsw-libffi-3.8.3 p3harsc1m037hbvvf37aqmlcm0mvjv25-wayland-1.26.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: f8sm7cgy1p7xalqjfni0gj4mwzis0pyk-wayland-1.26.0.drv
+Sig: cache.nixos.org-1:AH2xTb7CpEjiI9+/GPGNhxher4wtWjCOlyKfcQSJFymjXGbGrLSHyQ3Qt983eow774CmT3bIr+OG9RQjwphpCg==

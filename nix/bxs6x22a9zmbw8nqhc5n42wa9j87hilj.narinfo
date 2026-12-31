@@ -1,0 +1,10 @@
+StorePath: /nix/store/bxs6x22a9zmbw8nqhc5n42wa9j87hilj-perl5.42.3-Net-SMTP-SSL-1.04
+URL: nar/0mjjv8i2mwv7zramdvw5wqsfkfmbzk0b1dyhzz36lhqc6185v6l1.nar.xz
+Compression: xz
+FileHash: sha256:0mjjv8i2mwv7zramdvw5wqsfkfmbzk0b1dyhzz36lhqc6185v6l1
+FileSize: 1504
+NarHash: sha256:15jsp8n319ydnlalg627l4qjzrn5377vs9877hsxxgfp6v4jfdyy
+NarSize: 5544
+References: bpp4hvsdgkfgh680x5pw6s0zq5csih3q-perl5.42.3-IO-Socket-SSL-2.083 bxs6x22a9zmbw8nqhc5n42wa9j87hilj-perl5.42.3-Net-SMTP-SSL-1.04
+Deriver: wq2l4cn95laikvriwsf6ppk93psl804x-perl5.42.3-Net-SMTP-SSL-1.04.drv
+Sig: cache.nixos.org-1:+szLfwb8ABrq2dcFxkp67WMoy8b3mUxZp0342ybA0F5IBLXOrYaOqFXtfHZI0WZMrJyxhZ9iTvNmhUFVsGoFDg==

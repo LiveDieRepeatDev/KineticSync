@@ -1,0 +1,10 @@
+StorePath: /nix/store/q50hcssqsmfb7y5kl95jd7z5ajak6hng-qrencode-4.1.1
+URL: nar/1mpkk4d2y58nnl79vf8ki779vvkpsyr7yn89y0335fs7gkgimgax.nar.xz
+Compression: xz
+FileHash: sha256:1mpkk4d2y58nnl79vf8ki779vvkpsyr7yn89y0335fs7gkgimgax
+FileSize: 23412
+NarHash: sha256:110w3pkp8zvmdlq04riw0mrcdzk2h05y4d53l9mnlysv4hkpxd4v
+NarSize: 68048
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 q50hcssqsmfb7y5kl95jd7z5ajak6hng-qrencode-4.1.1
+Deriver: i7s749m89nixhjfspjphh0naz7qhspa7-qrencode-4.1.1.drv
+Sig: cache.nixos.org-1:65Av8socD4akhX6LpXFoWAvfjXqTKgVj6x1zDo3CYIb4ytC23e6UU314sOAxRCpjtfvEHKfiCEZn4j+mlSl/Bg==

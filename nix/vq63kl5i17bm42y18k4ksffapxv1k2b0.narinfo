@@ -1,0 +1,10 @@
+StorePath: /nix/store/vq63kl5i17bm42y18k4ksffapxv1k2b0-publicsuffix-list-0-unstable-2026-12-01
+URL: nar/1vivfr5c2q0hkb222w4rjf317ajrjkxzhv98ww2gvgm1q2dqy15a.nar.xz
+Compression: xz
+FileHash: sha256:1vivfr5c2q0hkb222w4rjf317ajrjkxzhv98ww2gvgm1q2dqy15a
+FileSize: 79468
+NarHash: sha256:0s2chynvsh7r8z632j9pssdf6iq2093b9i8nncdqk2zj39i9ki80
+NarSize: 352416
+References: 
+Deriver: 9nnk9jgxhlb46rv3y920bffvkidx0hb3-publicsuffix-list-0-unstable-2026-12-01.drv
+Sig: cache.nixos.org-1:79w0dXUd/hTTzTfb7BvTjMrVkvkEgcUCGsieA7JlmZqbya6Bma6iVwiQpIkBkasUwf+OFqp2IneIqFAnp3ILAg==

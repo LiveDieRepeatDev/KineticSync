@@ -1,0 +1,10 @@
+StorePath: /nix/store/4z8saclqcfz95rfh0x2ag0hf73dcdqpl-perl5.42.3-LWP-MediaTypes-6.04
+URL: nar/17prcjmvzax3507pd52q4vva2hpsw89h08kgsmf51dsc4mj1jh52.nar.xz
+Compression: xz
+FileHash: sha256:17prcjmvzax3507pd52q4vva2hpsw89h08kgsmf51dsc4mj1jh52
+FileSize: 14604
+NarHash: sha256:05n0xs0nmsx82z5afqh8rpzfhc8wkn4p38rl7z7akppksqwnci8n
+NarSize: 60168
+References: 4z8saclqcfz95rfh0x2ag0hf73dcdqpl-perl5.42.3-LWP-MediaTypes-6.04
+Deriver: ix6y31mmayygydylz5a1hwrz9pq9l5yb-perl5.42.3-LWP-MediaTypes-6.04.drv
+Sig: cache.nixos.org-1:wR4HJqWvaPNkZH4ok2Md8wO4aGNJKYKKKoD4ymTIvmAbZHH0U+669PLoot8gAjoxqTXBu+eEXY9NQkRGhaTTBg==

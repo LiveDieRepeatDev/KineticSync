@@ -1,0 +1,10 @@
+StorePath: /nix/store/9q4yhs04ai1nvsndx8mhx3w0izg3v05p-pkg-config-wrapper-0.29.2
+URL: nar/0dvx3101dxsp5k39m6cchxi704fxbkm0xaqm7j66ax0dhii3h6cs.nar.xz
+Compression: xz
+FileHash: sha256:0dvx3101dxsp5k39m6cchxi704fxbkm0xaqm7j66ax0dhii3h6cs
+FileSize: 4304
+NarHash: sha256:1iyxc9x5br9rbi18i0ak6h8j1jfg3znir3b88mz9ynmjhlasspl3
+NarSize: 14416
+References: 0nf7i4bc2bq6zs0qbx5xa91zcwqp5qv9-pkg-config-0.29.2 89igyzp72y4ky0qyj4x5r52z84w203ki-strip.sh 9q4yhs04ai1nvsndx8mhx3w0izg3v05p-pkg-config-wrapper-0.29.2 q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20 ygi0g66w3dqsq6nczzbhjx2cnk7d3y9a-expand-response-params
+Deriver: 2shrz2085xlp0rcxff1lsm2cw8n0lbyd-pkg-config-wrapper-0.29.2.drv
+Sig: cache.nixos.org-1:9fvPmWIOtBDe+XNqC1stWhjxq+hx/XoYfT//JKRMMyo4ADXPOdlEaYjuGyvSDQ+/ML0Q8hMRIhYUmoSi5IOoDQ==

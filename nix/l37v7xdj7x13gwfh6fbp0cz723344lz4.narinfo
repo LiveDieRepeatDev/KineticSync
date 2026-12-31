@@ -1,0 +1,10 @@
+StorePath: /nix/store/l37v7xdj7x13gwfh6fbp0cz723344lz4-qtconnectivity-6.12.1
+URL: nar/17vvfq0nlzqad1ywsfqmi3as1j968bvs9mp7867a95q65q7jy1d3.nar.xz
+Compression: xz
+FileHash: sha256:17vvfq0nlzqad1ywsfqmi3as1j968bvs9mp7867a95q65q7jy1d3
+FileSize: 612792
+NarHash: sha256:19hxaiw513yxaiixcj052rdwi92i03hrv2z23ih42lh2dxl3gfln
+NarSize: 2951224
+References: 3ld5dmd4hcfh13b401link3lgmwc4y0a-pcsclite-2.5.4-lib gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib l37v7xdj7x13gwfh6fbp0cz723344lz4-qtconnectivity-6.12.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 z7l57h1alss0bimhagl5jphv9aqdxdk2-bluez-5.87
+Deriver: jd6ri4zpvdrdc7rwdn1my5q3n4r5ycqa-qtconnectivity-6.12.1.drv
+Sig: cache.nixos.org-1:rd0iDdy0Hjwdkt7uiGmYr91/BW+ELwNceKCr1IYIA/bAVqXPbaloJaGDCkKzKFdJ6mo22vU69+eE6jHHyXDICw==

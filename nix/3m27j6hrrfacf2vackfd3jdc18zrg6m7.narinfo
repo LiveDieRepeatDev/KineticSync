@@ -1,0 +1,10 @@
+StorePath: /nix/store/3m27j6hrrfacf2vackfd3jdc18zrg6m7-soundtouch-2.4.1
+URL: nar/1j6md7vs58mcyp2hqg7p0zg0bqqglhgdxjf6n603iszhbvyg8r64.nar.xz
+Compression: xz
+FileHash: sha256:1j6md7vs58mcyp2hqg7p0zg0bqqglhgdxjf6n603iszhbvyg8r64
+FileSize: 111644
+NarHash: sha256:0pkrly2f3vywww4qc8fj3ix0rxh5yzkb07cvjnyzprq7mdi5mklv
+NarSize: 467488
+References: 3m27j6hrrfacf2vackfd3jdc18zrg6m7-soundtouch-2.4.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 43scaq5svrzc7k2psk0ms75clvxhnaih-soundtouch-2.4.1.drv
+Sig: cache.nixos.org-1:gr/9kd0oDzkOz6HGUoc2VB720PBAttFF9PgPHZcsFAAOa18qbLtzEj5G21aFJ+UyfWS801/n76Qn8te9U7KNBg==

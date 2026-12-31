@@ -1,0 +1,10 @@
+StorePath: /nix/store/gbp25fjfjb19n87k9p3rxgja14960pnk-perl5.42.3-Digest-HMAC-1.05
+URL: nar/06pxva0iqh3x0lmzvivvsq49x3d08rap7dz2nmzk4iiyqj69b2m8.nar.xz
+Compression: xz
+FileHash: sha256:06pxva0iqh3x0lmzvivvsq49x3d08rap7dz2nmzk4iiyqj69b2m8
+FileSize: 2068
+NarHash: sha256:19sr1xczw4mphndphnsgpqqblsb6r98lfk13fqbqp14wij97r8pc
+NarSize: 9432
+References: gbp25fjfjb19n87k9p3rxgja14960pnk-perl5.42.3-Digest-HMAC-1.05
+Deriver: piwfqbcy7qnywrs5cp5p70w1z47h37l9-perl5.42.3-Digest-HMAC-1.05.drv
+Sig: cache.nixos.org-1:Yk6zNh9HA62JWMmtZ6/lXzmIsDngBa6VKJ7D6ycrcZoC+j8FjkqOjPAKodi9uGJAiDRRB8F0KEIaPJnJxIU5Aw==

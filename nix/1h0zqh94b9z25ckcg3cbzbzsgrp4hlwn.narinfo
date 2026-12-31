@@ -1,0 +1,10 @@
+StorePath: /nix/store/1h0zqh94b9z25ckcg3cbzbzsgrp4hlwn-dbus-1.16.6
+URL: nar/1v2fc6m3m0frsxwd8p2znjgjby4c33ss3v8izhwmh5akbw7hdvqz.nar.xz
+Compression: xz
+FileHash: sha256:1v2fc6m3m0frsxwd8p2znjgjby4c33ss3v8izhwmh5akbw7hdvqz
+FileSize: 142588
+NarHash: sha256:0g2bzl0115py7y054603m48j3nlhafcg4nnlx23wjzndn5q1y015
+NarSize: 580120
+References: 1h0zqh94b9z25ckcg3cbzbzsgrp4hlwn-dbus-1.16.6 8rpw9vcsmmpimyxz7q7akna0igqqzmpw-expat-2.11.0 a01gwninakz888a911407i816nh3v73j-dbus-1.16.6-lib hlmmbwl10qjyngvnn8xivf4s1c1syws0-audit-4.2.2-lib mimfda002q8mjlm2aka6yjpjxlwlv7fm-libapparmor-5.0.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 z43875jip8409i3dwapxs7p2ayllxvrn-libcap-ng-0.9.6 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: ksbfrhxygay541m8iincny830p1j0v2f-dbus-1.16.6.drv
+Sig: cache.nixos.org-1:nfni/xaJ5ontyiraLe/ejifhiPxCQLCYTsslC5XtZY94GEKhOfxuB7EEyii9QZZ8gmhwmAbeASmhDh5l80ZTCA==

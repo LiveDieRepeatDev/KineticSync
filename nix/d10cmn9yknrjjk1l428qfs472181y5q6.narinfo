@@ -1,0 +1,10 @@
+StorePath: /nix/store/d10cmn9yknrjjk1l428qfs472181y5q6-zlib-ng-2.3.3
+URL: nar/04vvmwvq0ynccdgbi869v1vkkkp5g31skkbl9n762rcgkajvvk5p.nar.xz
+Compression: xz
+FileHash: sha256:04vvmwvq0ynccdgbi869v1vkkkp5g31skkbl9n762rcgkajvvk5p
+FileSize: 83168
+NarHash: sha256:04p60zmxiva32rg7hyy4h6ly988q3diynxpr27rz47lz7nrxkgai
+NarSize: 201344
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 0a1gjlzd1dfvr0232k9c6mlj40wh2hlg-zlib-ng-2.3.3.drv
+Sig: cache.nixos.org-1:H6NVug3aZN481uXfGRc8tbvkUURDoimwC/xfQOF8+82yEEVyVesfEPEkZ6lNP89bQTAuw84hlP1oNzoxsLKyDw==

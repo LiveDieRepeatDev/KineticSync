@@ -1,0 +1,10 @@
+StorePath: /nix/store/pj028kg841zyzbx4ja99mlsw54i9a9dv-freetype-2.15.0
+URL: nar/06zgq6sf6ppc8v6bzlf5fxqyqbz0xxq74md379ivdf9snlgibrdz.nar.xz
+Compression: xz
+FileHash: sha256:06zgq6sf6ppc8v6bzlf5fxqyqbz0xxq74md379ivdf9snlgibrdz
+FileSize: 487200
+NarHash: sha256:0jqzm6mv69sq8pmh3lyr0jsbdf2d2hyvg2g7diqvcyp6zvzn14fh
+NarSize: 2334176
+References: 47wryr7306wkn94rmhhnfa158h9bjh12-bzip2-1.0.8 980vki4wnvasaxnkjlxphz59xzw70mng-brotli-1.2.1-lib dj2d4x94a9rwzq6asx7v1084h45all1f-libpng-apng-1.6.59 h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 pj028kg841zyzbx4ja99mlsw54i9a9dv-freetype-2.15.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 794w75cxns3xcb382391f0rnvdzc7qcw-freetype-2.15.0.drv
+Sig: cache.nixos.org-1:8YhiM8wCnMBsybhfkIh6LCR/w8OxGYWtW21x8ZzJ63rHlXhnnq5L2Shvd90zkZjWL7OUUsOqPp0Q5ri/4y9vDg==

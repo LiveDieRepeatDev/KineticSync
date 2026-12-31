@@ -1,0 +1,10 @@
+StorePath: /nix/store/1k2h1hyw9pmf5l3pilpw8yawckwhg6g9-perl5.42.3-Authen-SASL-2.2100
+URL: nar/1hc9p34f7m62a41588p8404l9p962i6m4ilxfys5205rs0zwcb32.nar.xz
+Compression: xz
+FileHash: sha256:1hc9p34f7m62a41588p8404l9p962i6m4ilxfys5205rs0zwcb32
+FileSize: 19512
+NarHash: sha256:1l7bigw9m8r4kpncn2vv7l2i65xy09qz97wbj9khzff2hvvmy4rq
+NarSize: 90648
+References: 1k2h1hyw9pmf5l3pilpw8yawckwhg6g9-perl5.42.3-Authen-SASL-2.2100 71n2kylh68hc82s2f4nr12na05c1cg7k-perl5.42.3-Crypt-URandom-0.55 gbp25fjfjb19n87k9p3rxgja14960pnk-perl5.42.3-Digest-HMAC-1.05
+Deriver: j51qjflwyb0l8a337fnf9abzq53ajkx9-perl5.42.3-Authen-SASL-2.2100.drv
+Sig: cache.nixos.org-1:0PbBo5VPA4ni6bGb9cqIEyS54JJ35qG+6/gsveYJpuREMxHbgaEd4dBufROUvgxy+haFM93zYEDJNge1S0c3AA==

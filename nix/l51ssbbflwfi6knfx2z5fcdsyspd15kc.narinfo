@@ -1,0 +1,10 @@
+StorePath: /nix/store/l51ssbbflwfi6knfx2z5fcdsyspd15kc-libdvdnav-7.0.0
+URL: nar/033jbwxjl20b9f8qzm1w1f41lw0sr9ad8dd5zhjdxgv74ri79fmp.nar.xz
+Compression: xz
+FileHash: sha256:033jbwxjl20b9f8qzm1w1f41lw0sr9ad8dd5zhjdxgv74ri79fmp
+FileSize: 78456
+NarHash: sha256:0ndp57mcmxa6rhgvzy04j2pbqzzxrwjf7ha4rkc4i9w0jncy2pzs
+NarSize: 390184
+References: fyrnk51p1iyiq2v2a6pxw6qffkwibddn-libdvdread-7.1.1 l51ssbbflwfi6knfx2z5fcdsyspd15kc-libdvdnav-7.0.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: pwcpz16wixw29f3s5632wfdjb2cql0gr-libdvdnav-7.0.0.drv
+Sig: cache.nixos.org-1:vp+XdpLt+li62XFVS3zfJCAu88QcJQSHsULQyTRFOJwhKzUWzSUbGK78SzuzHlehNhysnSoVHTY1w7zglgj3Bw==

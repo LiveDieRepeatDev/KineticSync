@@ -1,0 +1,10 @@
+StorePath: /nix/store/530s0qw40b941562k09s034qhknn85ch-v4l-utils-1.32.0
+URL: nar/0p2r3qivdz00g1mqx11is01hbsq8kwzqzlhrdv6f1bl21b6ngra4.nar.xz
+Compression: xz
+FileHash: sha256:0p2r3qivdz00g1mqx11is01hbsq8kwzqzlhrdv6f1bl21b6ngra4
+FileSize: 246800
+NarHash: sha256:0nnh3q859hi4qjs3fha18zxzcnbb27j1425bpb4a4v7i63gri2qp
+NarSize: 940256
+References: 530s0qw40b941562k09s034qhknn85ch-v4l-utils-1.32.0 dfgxz0c82mwjkrnb2jjawbx2y1qg3c9i-libjpeg-turbo-3.2.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: iyp8nibq9w402id6aff3y18qzfjmfj2r-v4l-utils-1.32.0.drv
+Sig: cache.nixos.org-1:wQuvO2Ba2pyQcch2GcApYknqYziS80xHyCIxLJCOFEYdZW1+mEun8fQA9b7fvH3MWbd0/acf6kfCTBGCc22hBQ==

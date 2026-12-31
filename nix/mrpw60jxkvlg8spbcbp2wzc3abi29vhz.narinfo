@@ -1,0 +1,10 @@
+StorePath: /nix/store/mrpw60jxkvlg8spbcbp2wzc3abi29vhz-pyside6-6.12.0
+URL: nar/19zidjwf6fvg07l6qmdilpldy1bg7lsggqvj53hakzd09llc42rv.nar.xz
+Compression: xz
+FileHash: sha256:19zidjwf6fvg07l6qmdilpldy1bg7lsggqvj53hakzd09llc42rv
+FileSize: 9350596
+NarHash: sha256:0vq0y0vb9h7mxqr3nx8285xf6jmsl5wsl0nv0vxdz5p856z9wz0n
+NarSize: 52979904
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 25i2h5hdrr92hzxlga80vcjpch6m4f93-qtcharts-6.12.1 2a2ipfrc8pg49w9bpbwa0blzdzafx60d-qt3d-6.12.1 2d2n2lva55kggww1y0m5z80j8yf9128y-qtnetworkauth-6.12.1 3g5cpxf2njfhr205zag8y0p8b9ivvhrc-qttools-6.12.1 65ciazjnj4jhvsb2yqzzhdbvlb7adcli-qtwebchannel-6.12.1 7nl15si0mhb2l1ycl5754m96w99hg666-qtserialbus-6.12.1 98l15p5ss6kr04pgb19pp68ychb3bf9y-qtremoteobjects-6.12.1 cmwk5pd42w9rzy3aijns202lfcxzzhnz-qtserialport-6.12.1 drw9gdskh5mpccrg4mhxnxl4yci71bfx-qtwebsockets-6.12.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib gpahijnhkk3x2aw82b1jm3adnkhxsd8f-libxkbcommon-1.13.2 himb98amv33wvkjaxk7ypgmgkdf041hc-qtscxml-6.12.1 hqnjknmi59bvjakj0c46w2pnynwxz7kr-qtsensors-6.12.1 iwk9z0b06973iaqvnx4a70md79z335dl-qthttpserver-6.12.1 j55ilw0s91n6qxrxmqfjz26kyfbl7dkx-qtquick3d-6.12.1 ji3h6y3q0gdfhsvfybz6jcm6b7blql8w-shiboken6-6.12.0 jvhy9pm3r18fwph056mirl539gdys0m0-qtwebview-6.12.1 l37v7xdj7x13gwfh6fbp0cz723344lz4-qtconnectivity-6.12.1 m8xdyvjal9ff48awl2dcsf9704mjz3g9-qtgraphs-6.12.1 mrpw60jxkvlg8spbcbp2wzc3abi29vhz-pyside6-6.12.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 rbzzzvkrbl69dli266nqy9jrmbaxcffj-qtdatavis3d-6.12.1 s0mjjxcz61l98szkjikb5b0svaycjvq3-qtmultimedia-6.12.1 v1848hxi138b8fpkfrn44qnw9bq4p0lv-qtlocation-6.12.1 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vh70hb1f6jg1n05v5rdxbm5kjgr9hghy-qtwebengine-6.140.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 vklj2gf9gx09m3yx4aclf68gsvyidksz-qtspeech-6.12.1 x5hkcrn57lhw20qpdhszvb92z461hvc3-qtsvg-6.12.1 y1abmfvrl7v2vpygcrbjky7yrzr2wj4p-qtpositioning-6.12.1 yqlvhijxsz1mh204jl4lb51z15mkml96-qtshadertools-6.12.1
+Deriver: vgjx2bnh5zanlzg2xia9fjjsrghl5yrn-pyside6-6.12.0.drv
+Sig: cache.nixos.org-1:NZtpZQKT271yyqlU/CtpojdMKOIswVLbjWZpakH7g9HOPV2byvFY4D/YtPH+04q327y6zHWPku90Qgaf99DBAw==

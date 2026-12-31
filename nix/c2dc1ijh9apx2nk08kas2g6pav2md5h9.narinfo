@@ -1,0 +1,10 @@
+StorePath: /nix/store/c2dc1ijh9apx2nk08kas2g6pav2md5h9-mjpegtools-2.2.1-lib
+URL: nar/1rcvaz5dfpqflpf2whr2zr94gi7vjrr683rry6b2a1vgz1950jya.nar.xz
+Compression: xz
+FileHash: sha256:1rcvaz5dfpqflpf2whr2zr94gi7vjrr683rry6b2a1vgz1950jya
+FileSize: 200508
+NarHash: sha256:0rh34vl5zw74i9z0d4r5jck8m54dagi4gnfnpdymz27v8zgxiy98
+NarSize: 643152
+References: b2g2dzshhvavjvqfnci84h1h8yw7nmgd-libdv-1.0.0 c2dc1ijh9apx2nk08kas2g6pav2md5h9-mjpegtools-2.2.1-lib dfgxz0c82mwjkrnb2jjawbx2y1qg3c9i-libjpeg-turbo-3.2.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 8ya41vvv7baid3prf8gyjx3ff4zbkdsj-mjpegtools-2.2.1.drv
+Sig: cache.nixos.org-1:4bV1gFNJYqnjJ+KxIGgFkDd+TD4lYD3+hSm+pphEh3bsKjkCW2UMllXbWYDDnocau0L+FgD3b24iQrNxhS+UCg==

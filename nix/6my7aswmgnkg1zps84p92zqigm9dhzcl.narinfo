@@ -1,0 +1,10 @@
+StorePath: /nix/store/6my7aswmgnkg1zps84p92zqigm9dhzcl-libuv-1.53.0
+URL: nar/0kkyf03a764x5fw9vj6nj23qp7v2mw87sw9vhif9mdn9v0r4zqmc.nar.xz
+Compression: xz
+FileHash: sha256:0kkyf03a764x5fw9vj6nj23qp7v2mw87sw9vhif9mdn9v0r4zqmc
+FileSize: 98792
+NarHash: sha256:0m5h26988yni43ng4bsschnzgbd63z728h1nr3x18iaxqzcsd148
+NarSize: 296256
+References: 6my7aswmgnkg1zps84p92zqigm9dhzcl-libuv-1.53.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: rbp0hhbflpy28a691i88x54m3vn3ci2r-libuv-1.53.0.drv
+Sig: cache.nixos.org-1:2YHPZJq1S4wSw9Dml2IBXQDZcMTPl5MUL30s31hfimHJMDHtOaMb/4VBhwtRTkyJWiou8E0HZlHZgrpmt/4nBg==

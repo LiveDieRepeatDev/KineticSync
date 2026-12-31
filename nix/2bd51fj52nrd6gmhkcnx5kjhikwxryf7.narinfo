@@ -1,0 +1,10 @@
+StorePath: /nix/store/2bd51fj52nrd6gmhkcnx5kjhikwxryf7-libdaemon-0.14
+URL: nar/1gg0x01laxy1jxjkjfqakdh877x6hmzyrizl2h4sab7vj9dxska7.nar.xz
+Compression: xz
+FileHash: sha256:1gg0x01laxy1jxjkjfqakdh877x6hmzyrizl2h4sab7vj9dxska7
+FileSize: 11744
+NarHash: sha256:14adpfsbpfs5c3x72nylfx6kh2p58bmm0g0s1jq3jhr6kb13b702
+NarSize: 41976
+References: 2bd51fj52nrd6gmhkcnx5kjhikwxryf7-libdaemon-0.14 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 4ki2qkpm1liidhd4cddyg1ygfdz30jf5-libdaemon-0.14.drv
+Sig: cache.nixos.org-1:gNspa0DzXe/seKRKabulYjcGd0i+bf1OY5gUTHOebl/iG7Y0qQhtmndZxdxd6FksIY6rq+5lCt+aXGiYNH//AA==

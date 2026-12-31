@@ -1,0 +1,10 @@
+StorePath: /nix/store/5mk4iyq9gb8wbgazlds74nz73ckjpmil-imath-3.2.3
+URL: nar/1faidhxz9l9wrzbnxjqzlz1hyzxf73iw4c5is94mc4sv8jq7af80.nar.xz
+Compression: xz
+FileHash: sha256:1faidhxz9l9wrzbnxjqzlz1hyzxf73iw4c5is94mc4sv8jq7af80
+FileSize: 112112
+NarHash: sha256:0p3q5pprgbzdlbf2pqbv1jba4781gnwbfvdr4h85kwi5hhd39gpm
+NarSize: 929064
+References: 5mk4iyq9gb8wbgazlds74nz73ckjpmil-imath-3.2.3 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: q43g8ydsv3x0bbs6xzfa1nfknpvbb6a7-imath-3.2.3.drv
+Sig: cache.nixos.org-1:BwPmQA27kAGCdNk+4eUimtcl6hykZ2NrEQ61+WjJKREc1lT0SCJnl+U82viDdN+JPAKAOfrQMcxFm5DzMwjLCg==

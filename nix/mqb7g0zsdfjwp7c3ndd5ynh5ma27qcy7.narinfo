@@ -1,0 +1,10 @@
+StorePath: /nix/store/mqb7g0zsdfjwp7c3ndd5ynh5ma27qcy7-chromaprint-1.6.1
+URL: nar/0hha1zkvdi83wgnm4226fqs8s2cwg9bhlzg0zn7axdsmkpiz1qjk.nar.xz
+Compression: xz
+FileHash: sha256:0hha1zkvdi83wgnm4226fqs8s2cwg9bhlzg0zn7axdsmkpiz1qjk
+FileSize: 57452
+NarHash: sha256:1x9m20zvbybli6viidw3f2a7rdc6r76ikf5dv0xjnlkm2jzsjfgn
+NarSize: 185624
+References: 5ik4qnkhxcxazs3ys9dbzi3ma5ik0y19-ffmpeg-headless-9.1-lib gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib mqb7g0zsdfjwp7c3ndd5ynh5ma27qcy7-chromaprint-1.6.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 2albxn6bprnfnpgbrhq6cscvlrj341gx-chromaprint-1.6.1.drv
+Sig: cache.nixos.org-1:pQdkT59XkPCD4xuz9+2Sx9IlpfmUOlWMWUvmskp0avx9j8dnY+RC7SkWhut+qTldEV6VNJsV8CLVKMJNInIzCA==

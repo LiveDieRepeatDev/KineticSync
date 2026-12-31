@@ -1,0 +1,10 @@
+StorePath: /nix/store/kbf04ws44vigd8kxsliyb0k950kvpi4c-gdbm-1.26-lib
+URL: nar/1mi866gc9maknf79w65jr3zaagfsyc7pww9wnyskx4p9c2mxrb2p.nar.xz
+Compression: xz
+FileHash: sha256:1mi866gc9maknf79w65jr3zaagfsyc7pww9wnyskx4p9c2mxrb2p
+FileSize: 96548
+NarHash: sha256:1cvpcb86w33ppl2mncm5mfmhy6kw4py2zwsa06k877w3d8kmv4j8
+NarSize: 463432
+References: kbf04ws44vigd8kxsliyb0k950kvpi4c-gdbm-1.26-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: xig9fpxx536mfwrwwyfysw85ckb48xh9-gdbm-1.26.drv
+Sig: cache.nixos.org-1:Jvx+roDQB2wJeacNc1h2JmseUtjWIHnh/qu/HQXusvRZhL/zAgZGcwVHNIeJC+xGj7nU+RwcYWIeOI1mkdHdCg==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/0s1al64sn4iy3rcxhrqj0clsqnc23142-openjpeg-2.5.4
+URL: nar/1agi0y69grjma7l65j2glslinv7p8zz3bsdis9jdg33bl3n8qfxb.nar.xz
+Compression: xz
+FileHash: sha256:1agi0y69grjma7l65j2glslinv7p8zz3bsdis9jdg33bl3n8qfxb
+FileSize: 330464
+NarHash: sha256:0mhw58b29k9n56gis04kssr8ab3bj1mwvw4ql45vczwq9qwbhk0m
+NarSize: 1723600
+References: 0s1al64sn4iy3rcxhrqj0clsqnc23142-openjpeg-2.5.4 8cm44l1yfrwnbn8kmrkb0m0mlxhb6vdq-lcms2-2.19.1 dj2d4x94a9rwzq6asx7v1084h45all1f-libpng-apng-1.6.59 h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 zvz9h5lcz2j4njv7cv1hy39wiipn2gch-libtiff-4.7.2
+Deriver: x26snnzlsa8134rvb88cd71zpjny3c7a-openjpeg-2.5.4.drv
+Sig: cache.nixos.org-1:RYzTCHZuaOTNRvtx/dstBJSghGWQ6CJH+yVpJZUJ0Pc3L5/KkkHCHhsjKXQCJR825/CVIZLXo3fcZW6d2dtVAw==

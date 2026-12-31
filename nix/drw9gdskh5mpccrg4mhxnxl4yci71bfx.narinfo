@@ -1,0 +1,10 @@
+StorePath: /nix/store/drw9gdskh5mpccrg4mhxnxl4yci71bfx-qtwebsockets-6.12.1
+URL: nar/076p06l94a25lwmh6m6khb1617fj5m3k9v4r4qc7dfzzk925wmr7.nar.xz
+Compression: xz
+FileHash: sha256:076p06l94a25lwmh6m6khb1617fj5m3k9v4r4qc7dfzzk925wmr7
+FileSize: 120380
+NarHash: sha256:1yrwx1xpal0s4mz48ahp23xijhq2k1cgc58lqkq5m0zhd5hrm6a1
+NarSize: 614336
+References: drw9gdskh5mpccrg4mhxnxl4yci71bfx-qtwebsockets-6.12.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1
+Deriver: zvb27jjq8fpmfgljz6yrihdxjps3br0r-qtwebsockets-6.12.1.drv
+Sig: cache.nixos.org-1:h6KH1Bn33YPYm2dNcK639QLn5JjaQogTj1W5GJWVLt3SoJCSPyv+Tnawkir8qUd6S25gjSt0AJU78IDg/I0wDw==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/b3fmmld0nkj4939s06641p4ppvjqvxxa-libxcb-util-0.4.1
+URL: nar/00l8y2ggfm3jdiccncxaz45hbgznyi43vp2ni1aw8q364rmfcj04.nar.xz
+Compression: xz
+FileHash: sha256:00l8y2ggfm3jdiccncxaz45hbgznyi43vp2ni1aw8q364rmfcj04
+FileSize: 7224
+NarHash: sha256:0gn2ph4fx8x8dba8j6m0w0nxwp2xqwi7kvv69yd226klh56dhvnq
+NarSize: 36376
+References: 82l9gpplgwmd3k1997zjwk5dgv29i0k4-libxcb-1.17.0 b3fmmld0nkj4939s06641p4ppvjqvxxa-libxcb-util-0.4.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 47ksmlg03nliafbnvmbqrv00pz9gw5bd-libxcb-util-0.4.1.drv
+Sig: cache.nixos.org-1:KI/0VmJ49/x4T35jOd2M3XUuiRBsdN+Kp1yqLtztdRk6t2qlXokgA4aVLtrYelWcIsH236OPhv5+kHvdv/gRDA==

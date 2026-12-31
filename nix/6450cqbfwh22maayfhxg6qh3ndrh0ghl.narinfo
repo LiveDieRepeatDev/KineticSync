@@ -1,0 +1,10 @@
+StorePath: /nix/store/6450cqbfwh22maayfhxg6qh3ndrh0ghl-ffmpeg-9.1-data
+URL: nar/1gfvm5s7nycr5bbgkg3rk1niwvpmy8ajn4j5cw7093q6kxhhc03j.nar.xz
+Compression: xz
+FileHash: sha256:1gfvm5s7nycr5bbgkg3rk1niwvpmy8ajn4j5cw7093q6kxhhc03j
+FileSize: 39084
+NarHash: sha256:0j4w0zrf0wlz1ll00ijzd5mz2dkq5wfaykhajnbplg7cjqsd0g9h
+NarSize: 282520
+References: 
+Deriver: 5zqp6m0sdc4ybj164743pscaj4sazaij-ffmpeg-9.1.drv
+Sig: cache.nixos.org-1:jyXqJGVciMnN9jr9/EOXBlA4IDMlesGCtVHNTHGxaBLgEqYPKbqK8ilrDJj5u2UyJ+UfE1gbHd074EdS6vZGDg==

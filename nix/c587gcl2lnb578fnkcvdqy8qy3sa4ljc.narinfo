@@ -1,0 +1,10 @@
+StorePath: /nix/store/c587gcl2lnb578fnkcvdqy8qy3sa4ljc-assimp-6.0.5-lib
+URL: nar/1jd1mqg6bpc94g1p245s966v34dn4bkpibmy3bfq080sx9qa3x0h.nar.xz
+Compression: xz
+FileHash: sha256:1jd1mqg6bpc94g1p245s966v34dn4bkpibmy3bfq080sx9qa3x0h
+FileSize: 3470244
+NarHash: sha256:1l6scj7i1djjxrj50mrn12js33ckqxzzgkwkn57p4ry263qhak8q
+NarSize: 14675800
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 1hpagfi8xwvwjb59bksx14xx4s9hnl9a-assimp-6.0.5.drv
+Sig: cache.nixos.org-1:m9TFztBgH2IqK/klNgEGzz0MPkJcnXfvXBOEOqyjLLn9usM2jrJ26RhNGh4W8Xs0ne9rib13HmmSBcVHrLnwDg==

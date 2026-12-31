@@ -1,0 +1,10 @@
+StorePath: /nix/store/di9229m8kyldc65fbxhiqhz9v79m8613-mbedtls-3.6.8
+URL: nar/0j4l2njn616cbr9ml5ca04zvy858pbdjnw9ljjprh19j8gqmgj2p.nar.xz
+Compression: xz
+FileHash: sha256:0j4l2njn616cbr9ml5ca04zvy858pbdjnw9ljjprh19j8gqmgj2p
+FileSize: 1273556
+NarHash: sha256:1nc5djvgsznq65xrd4rm18bzx164d2p19flqqxn401prx0g7401z
+NarSize: 13614888
+References: di9229m8kyldc65fbxhiqhz9v79m8613-mbedtls-3.6.8 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: fvfc7kd5adrpxmi82zxbcpwqb9pr7x1l-mbedtls-3.6.8.drv
+Sig: cache.nixos.org-1:iM4VHxxf8c98byn4Hvz0Bc5KSJXIQ9xl9ni+UtBFEp09F+/YN7YfsN5CqzkIa7s5jRzB/no6nSgIQyXOocaYBA==

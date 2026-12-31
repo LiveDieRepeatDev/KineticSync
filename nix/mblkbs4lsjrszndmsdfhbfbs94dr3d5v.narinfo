@@ -1,0 +1,10 @@
+StorePath: /nix/store/mblkbs4lsjrszndmsdfhbfbs94dr3d5v-perl5.42.3-HTTP-CookieJar-0.014
+URL: nar/00p70ma8ihzd4hx5fjp5mkl36812ch9as43y5fnw2cm6pwzxcs62.nar.xz
+Compression: xz
+FileHash: sha256:00p70ma8ihzd4hx5fjp5mkl36812ch9as43y5fnw2cm6pwzxcs62
+FileSize: 6656
+NarHash: sha256:09dzqfzq2lfn61k85bw3k8k3gblmymr603ak9996nhpivzcwx9km
+NarSize: 26104
+References: ab308jhr1d21lsczd4y6i5h6r6qzriyn-perl5.42.3-HTTP-Date-6.08 mblkbs4lsjrszndmsdfhbfbs94dr3d5v-perl5.42.3-HTTP-CookieJar-0.014
+Deriver: fl96dbiki9mxg9gan9fkc95yssr9jm4g-perl5.42.3-HTTP-CookieJar-0.014.drv
+Sig: cache.nixos.org-1:ys1OKG2L/dkCKOSljOsKRuI9B3pQn9UZNkUwA+kLOHPw+pj3GQt0k6AX8nLAKWKapanz6HiyJb1+MsRkj81YBg==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/0pxj879sfh2d9xzckzg34d38r4gapff4-libcanberra-0.30
+URL: nar/1bfsphm0pnawzy25hkkzaza1vcv33daqfc29my98czb15mj0casd.nar.xz
+Compression: xz
+FileHash: sha256:1bfsphm0pnawzy25hkkzaza1vcv33daqfc29my98czb15mj0casd
+FileSize: 59564
+NarHash: sha256:082rnnz9dg83fgxpmkacayvgm9i07rrskbyqk5z47fprph73rgpj
+NarSize: 265464
+References: 0pxj879sfh2d9xzckzg34d38r4gapff4-libcanberra-0.30 1zwy0vp0cis33jgd0j63v7in8fk0danx-libtool-2.6.2-lib cwplv4b079njw229kkpila69kkvq85am-gstreamer-1.28.9 hx58hs54p484fp3kldxzry9051i7vq1a-alsa-lib-1.2.16.1 ifsh6z2pq8x7mg619dw2k0h48lgdh8j8-libvorbis-1.3.7 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 rz6ra9q9dvl7kz51cajcvr3rwh266k1s-libpulseaudio-17.0 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: wibx337s0alk773jpvvg8fghp4v6y3q1-libcanberra-0.30.drv
+Sig: cache.nixos.org-1:5WunqwUHj04DWIerR09aZP1fj9YcvyHMVfmjhOJFw/KlvI9OE56IHUciaqtXEky7Kh8wRl5ZgX8um+eIzJhPCQ==

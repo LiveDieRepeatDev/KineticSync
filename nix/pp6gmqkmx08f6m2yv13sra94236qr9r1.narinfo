@@ -1,0 +1,10 @@
+StorePath: /nix/store/pp6gmqkmx08f6m2yv13sra94236qr9r1-gtk+3-3.24.52
+URL: nar/0rmcyzjb21jbp9wr81li23liqhmxxb3f9vhrz2czf4ffb06l0dyf.nar.xz
+Compression: xz
+FileHash: sha256:0rmcyzjb21jbp9wr81li23liqhmxxb3f9vhrz2czf4ffb06l0dyf
+FileSize: 8119384
+NarHash: sha256:052sfp5a3lcqm9g675cmfckv0jw7dq5zsgxsjdmjawd2y48wqdsp
+NarSize: 44018104
+References: 0kca2wi3v1pxb8pmzf3c4j6pz46ih1h6-libxcursor-1.2.3 4cn3npjlzninbjxcivblq80rslmlmnbi-pango-1.58.2 6ajyd6v5ayyv11ldvm6mqfgpi4ppvbbz-cups-2.4.21-lib 7imgm5zfq8z89a5i0h8qr5wmq5vkf8bv-fribidi-1.0.18 8lxpb0k5rv5g7d9lhby9w9789pj44l2c-libxrandr-1.5.5 9i9kz0kd0pxk5j6908via9ylpds5izx6-at-spi2-core-2.62.1 afmnzbxlzfrv51wkcrszijwk778j01xp-libxfixes-6.0.2 akj00wfdfk1468m6g9xgp5hkrhp9nwd2-cairo-1.18.6 fhbyqsajdxn1rx5r3r9b79bmgnxnsrkv-libxcomposite-0.4.7 gpahijnhkk3x2aw82b1jm3adnkhxsd8f-libxkbcommon-1.13.2 h6ilp1wj6imdh0hxmhnk08n07zn5ikki-libxi-1.8.4 jxfk2cfsdaijfbz38swh1p4xb8vlxzjy-libxdamage-1.1.7 jz4p1jinfydy6dw4zjbh8svwkg2kmblz-libx11-1.8.14 kff8q1rwas0ia4a7s0nbk117baxynb5q-gdk-pixbuf-2.44.8 lc7nmzr76b21cyhvk914gd6j6z4q7gn0-libepoxy-1.5.10 lxkmslrcrd84m5g7yfx38j7mpgfk55cn-tinysparql-3.12.0 p3harsc1m037hbvvf37aqmlcm0mvjv25-wayland-1.26.0 pp6gmqkmx08f6m2yv13sra94236qr9r1-gtk+3-3.24.52 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 q4rmf68iy8sm6rkklqfvcmjh09g8s7rp-libxext-1.3.7 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 qsps4jlqy0492271lz9z9yk7hcxdlp5v-iso-codes-4.20.1 sf3ys0yi42s9pxqw1lxq9pawaa4gj6zr-libxinerama-1.1.6 x8wpgcczicb42frgwbx9q27b4f7smibw-fontconfig-2.18.4-lib xynjlfh4dds59syxks02wd985849hywi-harfbuzz-14.5.1
+Deriver: cnrsklqx20cakqaw3jmn4hrcc7s0g5fj-gtk+3-3.24.52.drv
+Sig: cache.nixos.org-1:twWORwgGUYEAkzO8pRsCsp6O0NRINgNANFv5kAboRn/odAswnrrqDUf2UfekTsIaLOwXFOgYEFgHhVsmwEiIAA==

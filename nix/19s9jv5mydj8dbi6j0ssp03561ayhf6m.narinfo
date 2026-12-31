@@ -1,0 +1,10 @@
+StorePath: /nix/store/19s9jv5mydj8dbi6j0ssp03561ayhf6m-libmad-0.16.5
+URL: nar/1lrq1flr72q1pbjs1ja9lr2qj560hb0bg9f2aqja15a0mypa608i.nar.xz
+Compression: xz
+FileHash: sha256:1lrq1flr72q1pbjs1ja9lr2qj560hb0bg9f2aqja15a0mypa608i
+FileSize: 63404
+NarHash: sha256:07ics4i1xwjaa8wib2kjyczlqz6vzg1qiifc7pr511g3gymkcwgv
+NarSize: 317760
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: h43i7g8l2c10z459i3c58f582phb4wwh-libmad-0.16.5.drv
+Sig: cache.nixos.org-1:rdXLncecGsNf4fboSxZ7Nxi8VHlJsPoaj6oo3jWb6QDRaa9yk55GSetdw2iPlNSn8n43wzasmNWe12anZaNZBA==

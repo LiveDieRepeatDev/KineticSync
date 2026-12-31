@@ -1,0 +1,10 @@
+StorePath: /nix/store/wadkn8sfj8drp6jjwfidcqsbn3d7h0cz-libpsl-0.23.3
+URL: nar/1r720v32095v9xkvx417g7vfbq0655dlfsk45q67xyga4d5anvh0.nar.xz
+Compression: xz
+FileHash: sha256:1r720v32095v9xkvx417g7vfbq0655dlfsk45q67xyga4d5anvh0
+FileSize: 66584
+NarHash: sha256:140klpmb5nkc8zlv8169ab9j25wac578xpjhdlzk0h1ll3d86j4r
+NarSize: 121408
+References: iy4s6cy61z5bpwd7w00pf6vhxh3v50yd-libunistring-1.4.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 vq63kl5i17bm42y18k4ksffapxv1k2b0-publicsuffix-list-0-unstable-2026-12-01 wadkn8sfj8drp6jjwfidcqsbn3d7h0cz-libpsl-0.23.3 wsg7qb0fdayj0l7w4pr9mwc68f0yvgcx-libidn2-2.3.8
+Deriver: f8pvlgy4jhdqxdwih2q047dnwacm64z1-libpsl-0.23.3.drv
+Sig: cache.nixos.org-1:55lUtJW/tTe9h9lK1UJsEg4SY+GYp/LMWWVBX5Jgu5zYOkc/SW2j+JuP79D+cUvISaMLhBKsPBUBlbLfOKVnCQ==

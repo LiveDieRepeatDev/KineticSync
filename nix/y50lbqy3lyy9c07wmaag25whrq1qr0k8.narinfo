@@ -1,0 +1,10 @@
+StorePath: /nix/store/y50lbqy3lyy9c07wmaag25whrq1qr0k8-libselinux-3.11
+URL: nar/0vmncgb8mm1qi3kavn3450v1fnwqvfcgvvy0dx55ksgsd1c2z269.nar.xz
+Compression: xz
+FileHash: sha256:0vmncgb8mm1qi3kavn3450v1fnwqvfcgvvy0dx55ksgsd1c2z269
+FileSize: 127544
+NarHash: sha256:0bxsvc66dfcj6b98d1czw3xj1q8c809iyl6v0mci51igd2nm1jq5
+NarSize: 744888
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v03ny1hfhnnj42dz28w2pmxxkl7nxqkn-pcre2-10.49
+Deriver: b1nd46bcspihhi1gjgaw6sq6avl4aa94-libselinux-3.11.drv
+Sig: cache.nixos.org-1:UMQvTSCg7CWBJ1oOTJAs20TBzG7VBpUEYh3ZpTMPRsgggZQP1dtgjy+GNMxo0RZuUTOiodKL7P7MtiQWbiukDg==

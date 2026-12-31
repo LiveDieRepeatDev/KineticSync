@@ -1,0 +1,10 @@
+StorePath: /nix/store/jymrafgwwjk4bqdpqlanz8cm12k8cji7-libb2-0.98.1
+URL: nar/0h9vndg0414l4bn7wg6bvk3l38g0kxwxgp9z5ck3c03anrrjncma.nar.xz
+Compression: xz
+FileHash: sha256:0h9vndg0414l4bn7wg6bvk3l38g0kxwxgp9z5ck3c03anrrjncma
+FileSize: 41904
+NarHash: sha256:03q9xr3ghlx7jp4790sbnhmzm4534zrypssx9icj8a7lh5yfqfxf
+NarSize: 145968
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib jymrafgwwjk4bqdpqlanz8cm12k8cji7-libb2-0.98.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: dnph7splyhylvhn1z2p2gljkln64srz8-libb2-0.98.1.drv
+Sig: cache.nixos.org-1:svNs3dMVwf39xiwQ7z8UuRhh+GJCBs3Ca/SXkchWZLsNAipyaZKVyTrb21C9CfnQHQUgdmL/8wgOhjyJA+52Aw==

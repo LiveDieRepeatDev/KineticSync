@@ -1,0 +1,10 @@
+StorePath: /nix/store/lmbg3ymlzmip9fdvfrpzpkf1x9fhkxwy-libbs2b-3.1.0
+URL: nar/06xq16541c37grxc5gy9jjj1zfwnivd8f2kzxhd30lwik595zyaf.nar.xz
+Compression: xz
+FileHash: sha256:06xq16541c37grxc5gy9jjj1zfwnivd8f2kzxhd30lwik595zyaf
+FileSize: 16756
+NarHash: sha256:1209b3621b2yh7r30w4hlqzmx7ic94gqiq867fs7prhyra5kg170
+NarSize: 90280
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib lmbg3ymlzmip9fdvfrpzpkf1x9fhkxwy-libbs2b-3.1.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 x6s83zxiins80v68xzqs3cwddmmaaxh9-libsndfile-1.2.2
+Deriver: 1p4lqz87j6f75map0s60s613rqrmg5c1-libbs2b-3.1.0.drv
+Sig: cache.nixos.org-1:1lkxZl2WEU2awQPkxoqi8dz07wTCTEUt363KC0tUdfvP90wEz1TpeQ2u9s4/3szWSc5xINymIk57OxZCDP8tDg==

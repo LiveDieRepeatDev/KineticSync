@@ -1,0 +1,10 @@
+StorePath: /nix/store/jvhy9pm3r18fwph056mirl539gdys0m0-qtwebview-6.12.1
+URL: nar/1km34rqb6szvhw5qd7nk0af1csalzcj1s3dyp2kk31argp502m68.nar.xz
+Compression: xz
+FileHash: sha256:1km34rqb6szvhw5qd7nk0af1csalzcj1s3dyp2kk31argp502m68
+FileSize: 71184
+NarHash: sha256:0szd9r4qak5yk2m1nnh2j2r2v916ggnyrjncgaq1rihsv7cqanyk
+NarSize: 527448
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 65ciazjnj4jhvsb2yqzzhdbvlb7adcli-qtwebchannel-6.12.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib gpahijnhkk3x2aw82b1jm3adnkhxsd8f-libxkbcommon-1.13.2 jvhy9pm3r18fwph056mirl539gdys0m0-qtwebview-6.12.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vh70hb1f6jg1n05v5rdxbm5kjgr9hghy-qtwebengine-6.140.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 y1abmfvrl7v2vpygcrbjky7yrzr2wj4p-qtpositioning-6.12.1
+Deriver: gd09dmsqxb4dwaycmr786i2nqsw1dh5a-qtwebview-6.12.1.drv
+Sig: cache.nixos.org-1:Hc6t5mDSnKIvU0o0tWHQVEBeotmlFqB7E8+Xn3//Fw46l47OcmrTjQr42YHRx9uIStfqq26BG8bQjqhcgCysDA==

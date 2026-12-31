@@ -1,0 +1,10 @@
+StorePath: /nix/store/jjb9q7h20d87ly1bixpaqcmwlz2rdnf9-perl5.42.3-libnet-3.16
+URL: nar/0d1pssac2382hxdnwp9v0p97pf085idb3bwjx3xbknh0zadf78x8.nar.xz
+Compression: xz
+FileHash: sha256:0d1pssac2382hxdnwp9v0p97pf085idb3bwjx3xbknh0zadf78x8
+FileSize: 49092
+NarHash: sha256:196ph6krl96sp5sf7l1xairp84wna6rihdvkhbki5ka6kk2mk893
+NarSize: 219768
+References: jjb9q7h20d87ly1bixpaqcmwlz2rdnf9-perl5.42.3-libnet-3.16
+Deriver: r1v4al7v1srsjh40cr32kqraqlybxv5c-perl5.42.3-libnet-3.16.drv
+Sig: cache.nixos.org-1:8ZFKRKOm8FLKV5jI2fXK/dWC/C7eXghn530TTAp+EpqO8kQrHmPP/tk2OopZADYrrBDy7A5QaDIGGXZwVjHbBw==

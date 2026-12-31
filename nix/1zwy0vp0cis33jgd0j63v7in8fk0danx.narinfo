@@ -1,0 +1,10 @@
+StorePath: /nix/store/1zwy0vp0cis33jgd0j63v7in8fk0danx-libtool-2.6.2-lib
+URL: nar/0z68q029kdg9n195ljfairn40lmws6yjxpcr1jqs216f0qz85njd.nar.xz
+Compression: xz
+FileHash: sha256:0z68q029kdg9n195ljfairn40lmws6yjxpcr1jqs216f0qz85njd
+FileSize: 17976
+NarHash: sha256:0nynm02p4gsrxppavz47w7k9x60xmm35wn4qg771vgpiz3l0xk80
+NarSize: 58360
+References: 1zwy0vp0cis33jgd0j63v7in8fk0danx-libtool-2.6.2-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: h3007lk33icw7zq838rgnlgiv8znd4f9-libtool-2.6.2.drv
+Sig: cache.nixos.org-1:dkFcuTjDqxVuOSxhMkj6tioR3NG74VP26AT0wmye2vAb1Xp8eE7P/6IK/Rfza9zeO12X4eN8rBHnFQUS/zrBBg==

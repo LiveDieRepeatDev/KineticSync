@@ -1,0 +1,10 @@
+StorePath: /nix/store/pix1yksxjm177q467d713f0lqai9rzxb-libfreeaptx-0.2.2
+URL: nar/16qlf1f86i1s3fqbh383dgrbxrrmwck1p2x7v081b6acs28byn7p.nar.xz
+Compression: xz
+FileHash: sha256:16qlf1f86i1s3fqbh383dgrbxrrmwck1p2x7v081b6acs28byn7p
+FileSize: 14684
+NarHash: sha256:10r918lalvf6acgk2ymwpphiak5cmw1xgigh08wwkzxyq3b1nn2s
+NarSize: 56800
+References: pix1yksxjm177q467d713f0lqai9rzxb-libfreeaptx-0.2.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 62xx9bz8sg7cb7dxwpb0mwnih7c8sqzx-libfreeaptx-0.2.2.drv
+Sig: cache.nixos.org-1:3sK2KG5q/dSASEBSQExefRtfNYGE/P9xHcUBjk+BJVY5jInC356juwwpN9zQ/wHZ9hyz2GUZoJBKnrIyUREICw==

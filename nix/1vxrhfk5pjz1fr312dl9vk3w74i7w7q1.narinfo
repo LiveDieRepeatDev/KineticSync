@@ -1,0 +1,10 @@
+StorePath: /nix/store/1vxrhfk5pjz1fr312dl9vk3w74i7w7q1-double-conversion-3.4.0
+URL: nar/0h89211xaa2rj9zivizww232597ij28xp6w21fdpwc3j9ghn8fvf.nar.xz
+Compression: xz
+FileHash: sha256:0h89211xaa2rj9zivizww232597ij28xp6w21fdpwc3j9ghn8fvf
+FileSize: 33564
+NarHash: sha256:1rgmdr0nh30aq1nvasymxk4wmghw16zvgd57yprf9s4lgpzd6wib
+NarSize: 90384
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: i27zn6zq0j866i3yv8j8pcxvj7a22vsc-double-conversion-3.4.0.drv
+Sig: cache.nixos.org-1:FfBXlLt1GdinquyYyaVXvvzKG3SuBBblyldFZ96zF37XBo1qFg9IUR7a0nPf3MzFAVNDne0biTEdAFcoDvMHDQ==

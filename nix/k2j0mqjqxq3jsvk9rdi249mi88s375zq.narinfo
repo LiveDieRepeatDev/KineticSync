@@ -1,0 +1,10 @@
+StorePath: /nix/store/k2j0mqjqxq3jsvk9rdi249mi88s375zq-libusb-1.0.30
+URL: nar/1mavx37cwcswv3xir2nh4v1isr5p77am8y7833f8276zvrdd0wv6.nar.xz
+Compression: xz
+FileHash: sha256:1mavx37cwcswv3xir2nh4v1isr5p77am8y7833f8276zvrdd0wv6
+FileSize: 57524
+NarHash: sha256:09z9lgzah84rh43226bmaivz2cpfq2amakhhlwcp92prza42q7ry
+NarSize: 166576
+References: k2j0mqjqxq3jsvk9rdi249mi88s375zq-libusb-1.0.30 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: zkxmsbdzbqjbs1yxxackpa1kvviwy3nz-libusb-1.0.30.drv
+Sig: cache.nixos.org-1:QwXB3cZgoyWEW5a/jGGNqQOfysMq4wnLYi8aEkHGZYjxmvbkIBA1PoC6F9V0uP5xTxSPgmsoO/a2Q+0uhhcCAg==

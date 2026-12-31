@@ -1,0 +1,10 @@
+StorePath: /nix/store/hqnjknmi59bvjakj0c46w2pnynwxz7kr-qtsensors-6.12.1
+URL: nar/1pxj9w8v8y85qkh8wyng9rbg9dbikjrigljxvmwflzbg0rbqxrip.nar.xz
+Compression: xz
+FileHash: sha256:1pxj9w8v8y85qkh8wyng9rbg9dbikjrigljxvmwflzbg0rbqxrip
+FileSize: 223820
+NarHash: sha256:1cy2k50nk327q6py1lv65pjcm6pvz94284y463wfvmn5hkh52afx
+NarSize: 1744720
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib hqnjknmi59bvjakj0c46w2pnynwxz7kr-qtsensors-6.12.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1
+Deriver: ba0ia509vvzya6a9b458pk6s11jnzdii-qtsensors-6.12.1.drv
+Sig: cache.nixos.org-1:YoqeK9DE3r6cx/wMYjtEIyRHu20oMAW0nF2OjlRtXzTFOYC5fbVc4uAnBdLTQmQyDhRS1IghtHGK/3zrzN7iAQ==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/7ja0l0gvnw8nwszsbk29s09nvp61xlg0-libcamera-0.8.0
+URL: nar/06z2xi4sbz8ayivv9l2agy2rjzq7fg6c962cap1hyrsfkrsabq5n.nar.xz
+Compression: xz
+FileHash: sha256:06z2xi4sbz8ayivv9l2agy2rjzq7fg6c962cap1hyrsfkrsabq5n
+FileSize: 1659744
+NarHash: sha256:0yfpshj87i12npx2n6gsgwnm1pqq851dcj21nc20l0m1ahgz087b
+NarSize: 8044136
+References: 16vnlgf1li6ksabj7995a7xsy9f2y46n-gst-plugins-base-1.28.9 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 2dflq94h3csxdywh0ypwcjbjm52havyl-gtest-1.18.0 4dk8wd1giddcdf46gxglqlnap0swv5nk-libevent-2.1.13 7ja0l0gvnw8nwszsbk29s09nvp61xlg0-libcamera-0.8.0 7sc0b4ahrfp5fa9xn9z6wyr65a3j4n5d-libdrm-2.4.134 cwplv4b079njw229kkpila69kkvq85am-gstreamer-1.28.9 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib is5dd6w16r1pbmicdfrhivfwvd2p12b7-lttng-ust-2.15.1 mkpw7k8harjjanwrx6fkmlh63dp1camv-libyuv-1908 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 w7i793414bj2017icgkgj5nr19hglfcm-openssl-3.5.10 xgvr0y0fh0xnbca7zwxk9gcpynbbfn8f-libyaml-0.2.6 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: g41cpz00frpylnxihj4jhn3j9ragjhfb-libcamera-0.8.0.drv
+Sig: cache.nixos.org-1:xmp9dhqfxKkStsMrc0ncTROIaLLbbdAK8KXUNaAa0fgMme04V1OigHmH/9sG3srHTFFhf/Epf8jGXQ59hF2sCg==

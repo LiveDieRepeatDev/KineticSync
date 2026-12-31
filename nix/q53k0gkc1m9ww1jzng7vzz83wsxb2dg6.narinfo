@@ -1,0 +1,10 @@
+StorePath: /nix/store/q53k0gkc1m9ww1jzng7vzz83wsxb2dg6-perl5.42.3-Mozilla-CA-20230821
+URL: nar/00rvgbcm2pr94iq6g1lsk5905zvyf39761wvbigsnsndcl3xrnz8.nar.xz
+Compression: xz
+FileHash: sha256:00rvgbcm2pr94iq6g1lsk5905zvyf39761wvbigsnsndcl3xrnz8
+FileSize: 149772
+NarHash: sha256:0lsa1lb2gqkrmzw6k323z1aqk0nbxsq28yhapa5dsjb4xs99rj10
+NarSize: 470672
+References: q53k0gkc1m9ww1jzng7vzz83wsxb2dg6-perl5.42.3-Mozilla-CA-20230821
+Deriver: smmhplhh5ix1vm2hky4gq2s04d5hig65-perl5.42.3-Mozilla-CA-20230821.drv
+Sig: cache.nixos.org-1:22hI3fHLR30cplsG8lRW6sEpUMqYOJ6H0vRoRAny/vlNP2voBA5ssHwjrVr4kGPH7+pimV8x6wOec9LBWbt9Dg==

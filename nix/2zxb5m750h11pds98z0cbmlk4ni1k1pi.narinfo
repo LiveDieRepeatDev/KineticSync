@@ -1,0 +1,10 @@
+StorePath: /nix/store/2zxb5m750h11pds98z0cbmlk4ni1k1pi-perl5.42.3-FCGI-ProcManager-0.28
+URL: nar/05q2kvid8qa5g4k9rgy1vdq9724j5hqjmjmfxdim4ss6jwak24sj.nar.xz
+Compression: xz
+FileHash: sha256:05q2kvid8qa5g4k9rgy1vdq9724j5hqjmjmfxdim4ss6jwak24sj
+FileSize: 8128
+NarHash: sha256:1i4xxm6njff0x36ncd6df6bl5kjyr5i6zb0nxlc3wgm4l9ywpiyg
+NarSize: 28224
+References: 2zxb5m750h11pds98z0cbmlk4ni1k1pi-perl5.42.3-FCGI-ProcManager-0.28
+Deriver: ylxcdwd0bcvzrk6xv9njk3bdkbbcw55f-perl5.42.3-FCGI-ProcManager-0.28.drv
+Sig: cache.nixos.org-1:WJzqxxDzQhjiSgx+Vjr1sufrxUixCEsUsOSpAahRWpvEwmnpqMIOnOnrw7PYLxD9eGfNnNJuumq0Y/ie5fJvDg==

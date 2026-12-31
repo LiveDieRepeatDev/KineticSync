@@ -1,0 +1,10 @@
+StorePath: /nix/store/cmgmpqabr9mhnd8chixyqjli23fs4zwa-libjack2-1.9.22
+URL: nar/1nbl34s97lbykm0mx3qwj7rfk516yrvv5k4g3zp3n8qkr4lc76rb.nar.xz
+Compression: xz
+FileHash: sha256:1nbl34s97lbykm0mx3qwj7rfk516yrvv5k4g3zp3n8qkr4lc76rb
+FileSize: 111612
+NarHash: sha256:0cxri4phl1r4skhiippqslcmk1vyvvip5ayy4qyd8y400a3lrf9j
+NarSize: 442520
+References: a01gwninakz888a911407i816nh3v73j-dbus-1.16.6-lib a8cfi2ax6ywy724dd5kbimca99k0hajf-libsamplerate-0.2.2 cmgmpqabr9mhnd8chixyqjli23fs4zwa-libjack2-1.9.22 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 5cjw8d7a6wfisdmdnl76jcqfmp8ziss1-libjack2-1.9.22.drv
+Sig: cache.nixos.org-1:k/mhDAtTeL4Gazb84sZxfl26Ig9IClvJiMBWfCQKFzFut7/1CXee6vB1be5XDokedXTR2wIIA0plsgWl/7YWBw==

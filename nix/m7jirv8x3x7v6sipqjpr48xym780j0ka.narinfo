@@ -1,0 +1,10 @@
+StorePath: /nix/store/m7jirv8x3x7v6sipqjpr48xym780j0ka-gnugrep-3.12
+URL: nar/0m95fxnzcpyj2mnw8gdxw050y8jkas63zk2l7jbcxnz4f05dhciq.nar.xz
+Compression: xz
+FileHash: sha256:0m95fxnzcpyj2mnw8gdxw050y8jkas63zk2l7jbcxnz4f05dhciq
+FileSize: 195524
+NarHash: sha256:1nk8qyf5hzdnkp486wbm4xk8lva2zinmaf1fnnaa5f5lplbpj8aw
+NarSize: 954920
+References: m7jirv8x3x7v6sipqjpr48xym780j0ka-gnugrep-3.12 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v03ny1hfhnnj42dz28w2pmxxkl7nxqkn-pcre2-10.49
+Deriver: 5wi7ygyj3q845cjli6bnm8cjwzxw8zp8-gnugrep-3.12.drv
+Sig: cache.nixos.org-1:mbLQ6dt1wfcCTYTa0VbbmY7CwnCeKjNoWs22VRcXSPxEx44avJSM5gJzwIfXLzc5IADQ9fz8cq7PHxfhjbiNCQ==

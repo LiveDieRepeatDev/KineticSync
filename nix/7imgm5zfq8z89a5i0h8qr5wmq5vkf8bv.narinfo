@@ -1,0 +1,10 @@
+StorePath: /nix/store/7imgm5zfq8z89a5i0h8qr5wmq5vkf8bv-fribidi-1.0.18
+URL: nar/1ndsqlj75r1kvvr06bbvrvq25za41hk5dyfj9haxp0c969lsw0s5.nar.xz
+Compression: xz
+FileHash: sha256:1ndsqlj75r1kvvr06bbvrvq25za41hk5dyfj9haxp0c969lsw0s5
+FileSize: 30176
+NarHash: sha256:0qw8xc9lvj513vyhmzfklfbpiz7ychdirhzgxhhjjbx2iq4q3a3i
+NarSize: 168888
+References: 7imgm5zfq8z89a5i0h8qr5wmq5vkf8bv-fribidi-1.0.18 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: ndvhm9nl2p8qnn6d0phais3bwh8rc54d-fribidi-1.0.18.drv
+Sig: cache.nixos.org-1:U5hrbhVjfcbyiWJChi4C6vnLk8YETdzmg9XOGrU9o+c2fJ7rtLPI/jhsLIlBiFahyUORGfi3mccvYxGffM9pAg==

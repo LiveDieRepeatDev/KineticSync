@@ -1,0 +1,10 @@
+StorePath: /nix/store/mma645lwykc75rrmzh58rvxac6kfwzxw-libconfig-1.8.2
+URL: nar/0m222nhahxjmg1mm9m55wx9wm9qphzg1bcza1rzdjvq7ya0yjkq7.nar.xz
+Compression: xz
+FileHash: sha256:0m222nhahxjmg1mm9m55wx9wm9qphzg1bcza1rzdjvq7ya0yjkq7
+FileSize: 81124
+NarHash: sha256:1zlj9llyj4pmdy96916kxpzyvv9v4hnvvh8yw9nbczimz46vi41q
+NarSize: 416416
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib mma645lwykc75rrmzh58rvxac6kfwzxw-libconfig-1.8.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 3hfxzd2axlljl6z4s2401sxjy3l30qfp-libconfig-1.8.2.drv
+Sig: cache.nixos.org-1:BDkTrwjMod1lrr02uayNKQ54dfwzlIWEfenn4Fm++EMmfczZE9sO29UsgYjTNLAoO1KsgjYwDRsTtKG9xWYRDg==

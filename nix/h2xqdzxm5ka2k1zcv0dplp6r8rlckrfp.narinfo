@@ -1,0 +1,10 @@
+StorePath: /nix/store/h2xqdzxm5ka2k1zcv0dplp6r8rlckrfp-readline-8.3p3
+URL: nar/1pc10d21rwlbwl9vz7354rv5d20ry5kxls7cyf0nlg4niy0b7sgg.nar.xz
+Compression: xz
+FileHash: sha256:1pc10d21rwlbwl9vz7354rv5d20ry5kxls7cyf0nlg4niy0b7sgg
+FileSize: 160184
+NarHash: sha256:04wy1mvs6ry9av15kkpx3ljgwxjxky72mfzi13mcw61sj2y0xd5i
+NarSize: 518744
+References: g3gnyd5756zbvnjwiy52l9hzy8d6sngd-ncurses-6.6 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: ybwd1x4mqr0x9iq8w86b2h3clkb73lqn-readline-8.3p3.drv
+Sig: cache.nixos.org-1:4JZKCeMVtEeYqMqRfTh9GlVjnxtk7zQuedjRVLa9P08TkLyQiz+F7J2lqBmEJk5gFObM1A/w2Wo6zQdO6W1GBQ==

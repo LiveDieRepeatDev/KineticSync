@@ -1,0 +1,10 @@
+StorePath: /nix/store/8rpw9vcsmmpimyxz7q7akna0igqqzmpw-expat-2.11.0
+URL: nar/16gjrrib47fnifss3y1kmc3cygq0qbhklqa7v16wq2xn7sq00i5g.nar.xz
+Compression: xz
+FileHash: sha256:16gjrrib47fnifss3y1kmc3cygq0qbhklqa7v16wq2xn7sq00i5g
+FileSize: 112832
+NarHash: sha256:1igaqszjx7k4klq7jys4vdwqdwn7m2rlik5qjcjrh2pfb8vhg50v
+NarSize: 376408
+References: 8rpw9vcsmmpimyxz7q7akna0igqqzmpw-expat-2.11.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 4lha0lmxx0smdz72w0irk6p50fd0xbn1-expat-2.11.0.drv
+Sig: cache.nixos.org-1:XRnhuFQIOEJdbDVghqjMPF3KgwqA1BVpimjoxTfjTOyBgBuqUTP/QQJNBqp1f9TorCr9+iXLQL3BwGanW2NbBg==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/yq2cmbglk9np1z2li4bj5lrmwwilsl9r-xkeyboard-config-2.49
+URL: nar/1s5xms690l6j47pysb7i11dplic7i4wygzcv42wx1kp0vw0syi1p.nar.xz
+Compression: xz
+FileHash: sha256:1s5xms690l6j47pysb7i11dplic7i4wygzcv42wx1kp0vw0syi1p
+FileSize: 825200
+NarHash: sha256:094pfwb1wzsfkz1rcsvy51q1kaclixsrkp0fa6czsi7gsk0hkrcl
+NarSize: 10964872
+References: yq2cmbglk9np1z2li4bj5lrmwwilsl9r-xkeyboard-config-2.49
+Deriver: bi0mxn306959n6sqai5c3jyryb9068lk-xkeyboard-config-2.49.drv
+Sig: cache.nixos.org-1:hKXJ+/wUnq2/r4ngIW3Bh/2i0BKgh9JVh42Ln/SNJyuJ+e+/mtwZaOj3D01MzmdraJqTGSJfot2A0OVfvmZvAA==

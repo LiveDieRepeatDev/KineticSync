@@ -1,0 +1,10 @@
+StorePath: /nix/store/fsmda2la24vkm6zl5yi7my00bs11p5ry-ocl-icd-2.3.5
+URL: nar/0zspyvdzr8j5fhy5j49dhvi14rd1ns8v9aph1r733d9hw5cb3vwq.nar.xz
+Compression: xz
+FileHash: sha256:0zspyvdzr8j5fhy5j49dhvi14rd1ns8v9aph1r733d9hw5cb3vwq
+FileSize: 97484
+NarHash: sha256:1afglczq177kpb6960mp8nmd9ha2cc06m8254237q1cz55dw609k
+NarSize: 649296
+References: fsmda2la24vkm6zl5yi7my00bs11p5ry-ocl-icd-2.3.5 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 2ax43dfizps4gaaxwcfijj1c7n8n03v2-ocl-icd-2.3.5.drv
+Sig: cache.nixos.org-1:iFG27nnea2Xdfil3WtRf/wH/dHu+P3/DK5bpsJqfG7eriofMFChFqpTMoz1+TT1k1W6ZhQQzhd7p+oAMPLNBAw==

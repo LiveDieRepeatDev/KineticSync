@@ -1,0 +1,10 @@
+StorePath: /nix/store/584hnhbajwjjr5xybmilswl02iprbq3c-perl5.42.3-HTTP-Daemon-6.17
+URL: nar/0ny1sa2a4p7j48rnvq5i5nbkpim1ja0fvclcj2hy5n4vigmdk23l.nar.xz
+Compression: xz
+FileHash: sha256:0ny1sa2a4p7j48rnvq5i5nbkpim1ja0fvclcj2hy5n4vigmdk23l
+FileSize: 10492
+NarHash: sha256:1dw30jjmv34plxpipy8zk4kn5acxqldgfz7b6a4ncm1z9d8v0qfw
+NarSize: 35368
+References: 57l71mffs1fb31la5d2hpir24rchxh6n-perl5.42.3-HTTP-Message-7.02 584hnhbajwjjr5xybmilswl02iprbq3c-perl5.42.3-HTTP-Daemon-6.17
+Deriver: z9inri1pxfbsdg0467h7g9xwpxvxjvh4-perl5.42.3-HTTP-Daemon-6.17.drv
+Sig: cache.nixos.org-1:cl/XfFM+H3P6MljGqtAOPKh4ReMJO95qWGFv0OL5y6dmOd10wVnMN0phexNpOUTKVmHDtCWTgKuB3MpLhbyfDA==

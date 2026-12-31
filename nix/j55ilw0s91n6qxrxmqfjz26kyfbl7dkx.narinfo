@@ -1,0 +1,10 @@
+StorePath: /nix/store/j55ilw0s91n6qxrxmqfjz26kyfbl7dkx-qtquick3d-6.12.1
+URL: nar/1ka0wfdjr384mfm9l94ajd2pmb3j82ndyaclanz714gw72d1jnml.nar.xz
+Compression: xz
+FileHash: sha256:1ka0wfdjr384mfm9l94ajd2pmb3j82ndyaclanz714gw72d1jnml
+FileSize: 9814864
+NarHash: sha256:0d3wv6vviz0888r0yik4lyvm0dmfwdm90s6cpxp9k1zf6m34zib9
+NarSize: 40685488
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib gpahijnhkk3x2aw82b1jm3adnkhxsd8f-libxkbcommon-1.13.2 h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 j55ilw0s91n6qxrxmqfjz26kyfbl7dkx-qtquick3d-6.12.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 yqlvhijxsz1mh204jl4lb51z15mkml96-qtshadertools-6.12.1
+Deriver: 5a28wxybnja4xkaj3rnyibh83am00mvj-qtquick3d-6.12.1.drv
+Sig: cache.nixos.org-1:xwuTI8fZfEG6vQWIp+9MqRotjgS4GJGR7NkCsV6KIrWuG8th1u0aj7UWnUvv4ptbACCfTOK04fP4P+HP4xX/BA==

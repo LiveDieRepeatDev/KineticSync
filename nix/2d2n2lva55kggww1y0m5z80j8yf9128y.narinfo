@@ -1,0 +1,10 @@
+StorePath: /nix/store/2d2n2lva55kggww1y0m5z80j8yf9128y-qtnetworkauth-6.12.1
+URL: nar/01n2yivp4yr6z063508cvw0qw242l982bxcymn9bf901xkjy38j7.nar.xz
+Compression: xz
+FileHash: sha256:01n2yivp4yr6z063508cvw0qw242l982bxcymn9bf901xkjy38j7
+FileSize: 139624
+NarHash: sha256:11hi42pg7a28lp2bk2s70a4whjh2p045f6x298qmn4fcd806z9iy
+NarSize: 684440
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 2d2n2lva55kggww1y0m5z80j8yf9128y-qtnetworkauth-6.12.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1
+Deriver: 1rf8c9mklzlx8ybvfx9qa4jvw5ajzdxh-qtnetworkauth-6.12.1.drv
+Sig: cache.nixos.org-1:TIvH45kbz9HHk0JFtBq5+K2MMatYI1OVmBMspR6+TVlZhyuE9cSFa4L5Epkn5uiXYZUX3a/9yrIL6aIvMUS1BA==

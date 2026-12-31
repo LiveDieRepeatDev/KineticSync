@@ -1,0 +1,10 @@
+StorePath: /nix/store/98l15p5ss6kr04pgb19pp68ychb3bf9y-qtremoteobjects-6.12.1
+URL: nar/0b4mxhv2qw73bdn02dwap7cqi40cwsmr797bwnhzimizz3kph690.nar.xz
+Compression: xz
+FileHash: sha256:0b4mxhv2qw73bdn02dwap7cqi40cwsmr797bwnhzimizz3kph690
+FileSize: 594808
+NarHash: sha256:0i5f18ii7s99cx0jaqirf40c8l348j0bbbdmc2d352lirz5as0dg
+NarSize: 2816880
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 98l15p5ss6kr04pgb19pp68ychb3bf9y-qtremoteobjects-6.12.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1
+Deriver: q09g9n031nvy2xhhm25ac0shc3pr262y-qtremoteobjects-6.12.1.drv
+Sig: cache.nixos.org-1:49QAkbWmcBwxcTd/5lDvt5C6VSssBw0asp1zi4rB3fWJKyt+rUD1tlGmBtnPoHe5vcWw8ZUgp9ANtPCAq52dAQ==

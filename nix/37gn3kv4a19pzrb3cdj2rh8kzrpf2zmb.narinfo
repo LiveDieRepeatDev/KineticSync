@@ -1,0 +1,10 @@
+StorePath: /nix/store/37gn3kv4a19pzrb3cdj2rh8kzrpf2zmb-alsa-ucm-conf-1.2.16.1
+URL: nar/096fl3mvzi143i13hssr1ysxzlnavwkadcyw94y3lw01990vjp8m.nar.xz
+Compression: xz
+FileHash: sha256:096fl3mvzi143i13hssr1ysxzlnavwkadcyw94y3lw01990vjp8m
+FileSize: 79624
+NarHash: sha256:07x2iza9zmlqzn13ngq07hpa5gf3mc8iskkq84821as1b9bxkd74
+NarSize: 936800
+References: fyxjvr8j8bjiyrdicgyw8kys8khfa2va-kmod-34.2 q6644a4ymkpgp11byxyl1l43l2rljz8b-coreutils-9.12
+Deriver: vqws77xvnjsgn4jl5ad12b8hwwxqwiac-alsa-ucm-conf-1.2.16.1.drv
+Sig: cache.nixos.org-1:LWuirOpXYjBxEKWelrjXzNFKV/ypkS4DP61lKLzZQXp9HzeV/VFObVijfNBI4c6REreJvXJyONjGpIIfpNfWBA==

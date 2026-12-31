@@ -1,0 +1,10 @@
+StorePath: /nix/store/9fd9jsl2ai4596ck8yfyfw27lgp6sqdv-wildmidi.cfg
+URL: nar/1ap7j3ns0fmsqjdknj2y49va1df3xrq18fhhkmzni77j77p4sa5a.nar.xz
+Compression: xz
+FileHash: sha256:1ap7j3ns0fmsqjdknj2y49va1df3xrq18fhhkmzni77j77p4sa5a
+FileSize: 204
+NarHash: sha256:0cqka3iilfyqi1k9v23nqxbincw8vhvaxfbbgmsy10qysjy6hiqi
+NarSize: 264
+References: mihxp3di6fc5abdq8bbgp84x2wwpdwm6-freepats-20060219
+Deriver: 9j9ri79pkbla9gmg0jphfmwgnzdh5acx-wildmidi.cfg.drv
+Sig: cache.nixos.org-1:BSLgPmO6qSWXA0qvGn8fWFTZRbNq+NMzkCv0CT2+jlsIFbImU49pzLUs5eI6UVpb7BJRXFMi25wI1N2cWLopCQ==

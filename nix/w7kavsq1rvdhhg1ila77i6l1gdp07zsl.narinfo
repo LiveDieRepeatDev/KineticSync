@@ -1,0 +1,10 @@
+StorePath: /nix/store/w7kavsq1rvdhhg1ila77i6l1gdp07zsl-libopus-1.6.1
+URL: nar/120cyxm0pchz2mdx08qkm6wfx2x9ky7j7mm9d6y4brw4fpx2n0mz.nar.xz
+Compression: xz
+FileHash: sha256:120cyxm0pchz2mdx08qkm6wfx2x9ky7j7mm9d6y4brw4fpx2n0mz
+FileSize: 238688
+NarHash: sha256:0rvhv7lvp94mn860ffr1vkfwc666z7l9jds6abm9dhg9vsk4b6qn
+NarSize: 513192
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 6lx15ddq2p3jwif2gzwgq0ffz82721r9-libopus-1.6.1.drv
+Sig: cache.nixos.org-1:zDH0RjQq6b+nDCqcEwo6E9BtD046AD0twFpEAiZtY0Pv4DMof9COITQ7VzV8s1GoFht/gt+oHdpV9V4nyPGaDQ==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/mihxp3di6fc5abdq8bbgp84x2wwpdwm6-freepats-20060219
+URL: nar/1k8hizbxwwcy2wvgbpsd2cpacjf7c5sssc8pna2pjiq7cs0saac3.nar.xz
+Compression: xz
+FileHash: sha256:1k8hizbxwwcy2wvgbpsd2cpacjf7c5sssc8pna2pjiq7cs0saac3
+FileSize: 25042212
+NarHash: sha256:0ajqy7nbb8dydhyp2qz4bxw04fc0ibgjlv7pc9inqc0mlv48sqya
+NarSize: 33391584
+References: 
+Deriver: zklb6pmmmwc96g41m3la8dmhm5gcw16i-freepats-20060219.drv
+Sig: cache.nixos.org-1:DYrqQaMebXzsjf4xnx2+TNjGIHqcP+KVst+opoQldRKc6MDcbkJzGppHtIQjGzcMR5xHtalEPLJBi82L2+WjAA==

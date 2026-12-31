@@ -1,0 +1,10 @@
+StorePath: /nix/store/9i9kz0kd0pxk5j6908via9ylpds5izx6-at-spi2-core-2.62.1
+URL: nar/0vmcmqcaahiy5r0kx7npl6wza4wnhgx9b74iskirzz8967l9k1q9.nar.xz
+Compression: xz
+FileHash: sha256:0vmcmqcaahiy5r0kx7npl6wza4wnhgx9b74iskirzz8967l9k1q9
+FileSize: 422856
+NarHash: sha256:16x17g5r8zvmyvzkc5djh480dwgbi1spksn97vzj1izzwnp1ypw1
+NarSize: 2404072
+References: 8b7p2kzp3h7818l6vspzsymygavaqbf7-gsettings-desktop-schemas-51.0 9i9kz0kd0pxk5j6908via9ylpds5izx6-at-spi2-core-2.62.1 a01gwninakz888a911407i816nh3v73j-dbus-1.16.6-lib h6ilp1wj6imdh0hxmhnk08n07zn5ikki-libxi-1.8.4 jz4p1jinfydy6dw4zjbh8svwkg2kmblz-libx11-1.8.14 m2rl292r6885iasvb8j470dk7wrlp0sw-libxtst-1.2.6 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 yv1vvk0miyfp1igv5kcp9bwcys4rks31-dconf-51.0-lib zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: mfd6zrs5ijb160zri2ks4iw384k7ixlb-at-spi2-core-2.62.1.drv
+Sig: cache.nixos.org-1:AStBP37JAtE69J0XZxgcDl1fdjvyQw2LEKm3Pls3aoKmUMwU2n8pokCRAbt7yFnUTPN6qJuKZ5A1O+zbUsKzAg==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/ifsh6z2pq8x7mg619dw2k0h48lgdh8j8-libvorbis-1.3.7
+URL: nar/1paq5ljjn7jncv7hdnkbk6y17wbhfpn2pksac7l0wwp0wrm2nxng.nar.xz
+Compression: xz
+FileHash: sha256:1paq5ljjn7jncv7hdnkbk6y17wbhfpn2pksac7l0wwp0wrm2nxng
+FileSize: 211024
+NarHash: sha256:10inj02xrd2whxax87yzxx8gfrsrwsgv520pa9mravxb6w776qvp
+NarSize: 1127360
+References: ifsh6z2pq8x7mg619dw2k0h48lgdh8j8-libvorbis-1.3.7 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 wmw9ga8vxa6c8ifjf0zfnzhicw5dz742-libogg-1.3.6
+Deriver: 36qgfnmk6nriq2cwvc2v2q2qcpcg9cpv-libvorbis-1.3.7.drv
+Sig: cache.nixos.org-1:PX4rdo6hjZQoVgiVS9xPmIpar8CGzATmTkwig3vX7AgiOksWd0I3EvyHP0DwS9rvBtLZXZQ/HJU/wBF4LZzTDA==

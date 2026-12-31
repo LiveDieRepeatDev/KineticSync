@@ -1,0 +1,10 @@
+StorePath: /nix/store/87935im03i0r4ryi0x1r2w2q9zd810l4-perl5.42.3-WWW-RobotRules-6.02
+URL: nar/060h30szv6ar0idk7vf0q2vjhnkzizw9ni5921s2gmm6id14l679.nar.xz
+Compression: xz
+FileHash: sha256:060h30szv6ar0idk7vf0q2vjhnkzizw9ni5921s2gmm6id14l679
+FileSize: 5480
+NarHash: sha256:0bv1k8mjl1idyi8g1qwgfvw89gg9a9aq22m5f8ng2vf3xp286dbw
+NarSize: 18976
+References: 87935im03i0r4ryi0x1r2w2q9zd810l4-perl5.42.3-WWW-RobotRules-6.02 ykalkg80xgn2bry8pgd7in5ihhqlmdsv-perl5.42.3-URI-5.36
+Deriver: 3552zpb9brpld40sw18gsx8a497lz0pa-perl5.42.3-WWW-RobotRules-6.02.drv
+Sig: cache.nixos.org-1:iN74EYabXZgOUFkxDSav0xQCW3SYshiOaR+D71tsZ5V5c9InBAeORBK2mqGcWPwBrHuomUr3H4CDGtBWZdVfAA==

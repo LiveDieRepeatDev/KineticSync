@@ -1,0 +1,10 @@
+StorePath: /nix/store/rgyfmyqgl4mzn3hjdl67dkm031wr37m3-ffmpeg-headless-9.1-data
+URL: nar/1gfvm5s7nycr5bbgkg3rk1niwvpmy8ajn4j5cw7093q6kxhhc03j.nar.xz
+Compression: xz
+FileHash: sha256:1gfvm5s7nycr5bbgkg3rk1niwvpmy8ajn4j5cw7093q6kxhhc03j
+FileSize: 39084
+NarHash: sha256:0j4w0zrf0wlz1ll00ijzd5mz2dkq5wfaykhajnbplg7cjqsd0g9h
+NarSize: 282520
+References: 
+Deriver: cx2siqjn5dl9vk7i4w8pi8ccfc3rpr1y-ffmpeg-headless-9.1.drv
+Sig: cache.nixos.org-1:pYfbXPgg5eLLvzuPAZyOMMMdd0XUO0UfjTk/TcEkd8bOU6EJGPv10XNoSaNYIQpvk9wa8p5GYGyNv0yol3BYCA==

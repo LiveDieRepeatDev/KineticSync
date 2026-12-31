@@ -1,0 +1,10 @@
+StorePath: /nix/store/rz6ra9q9dvl7kz51cajcvr3rwh266k1s-libpulseaudio-17.0
+URL: nar/0jv7l5sd5np4144yxh3pa2nx5v3nzgxk13gwc1hhg7xn97g9z6aw.nar.xz
+Compression: xz
+FileHash: sha256:0jv7l5sd5np4144yxh3pa2nx5v3nzgxk13gwc1hhg7xn97g9z6aw
+FileSize: 1015628
+NarHash: sha256:1ar97i85l6n8ws5dn9gh8dy29nqqd6jwjdgzqal2l9phrqn46aki
+NarSize: 4952128
+References: 1zwy0vp0cis33jgd0j63v7in8fk0danx-libtool-2.6.2-lib 52fzg2b0d3psx6ac6gvp1pzjrd53aqqz-soxr-0.1.3 a01gwninakz888a911407i816nh3v73j-dbus-1.16.6-lib mfylli370glykymnswcg7i491yzj23g2-fftw-single-3.3.11 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 q76h188d5hfmxkqxkavljz0vl482sq7p-bash-5.3p20 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 rz6ra9q9dvl7kz51cajcvr3rwh266k1s-libpulseaudio-17.0 x6s83zxiins80v68xzqs3cwddmmaaxh9-libsndfile-1.2.2 yv1vvk0miyfp1igv5kcp9bwcys4rks31-dconf-51.0-lib zfidljl3riylkdwwm7zg8qvibz5cz5ma-speexdsp-1.2.1
+Deriver: 0mlkqypsnnrycqcc6p5w1bn4xjqip4i2-libpulseaudio-17.0.drv
+Sig: cache.nixos.org-1:ED51bloPZSYxi6mFWXa8sFxNxagfpHzRt9Foi1eQr7Cl+gSrgG6HeJZdFnUHNSiYeqpQJ+6H4/yexUuO3WnaCg==

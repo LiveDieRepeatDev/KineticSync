@@ -1,0 +1,10 @@
+StorePath: /nix/store/dzr0rkm8vlmvgg6a6r0z71gfhrbysqir-opencore-amr-0.1.6
+URL: nar/1jqkga4x499hppharm0y8n5svd884h67v8hql87ppx6nhm6zkkwy.nar.xz
+Compression: xz
+FileHash: sha256:1jqkga4x499hppharm0y8n5svd884h67v8hql87ppx6nhm6zkkwy
+FileSize: 143728
+NarHash: sha256:0ls2w0f0hsbri5vjzmbbbxjwwryrgzz1cpbp8a0f261vzpv3cbg3
+NarSize: 306216
+References: dzr0rkm8vlmvgg6a6r0z71gfhrbysqir-opencore-amr-0.1.6 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: xmmxqpbqqx1ks3r8gr4jdgjkzbdaisms-opencore-amr-0.1.6.drv
+Sig: cache.nixos.org-1:A8Atg4IluISdrP2BfI1/53HufHDJCa23Om4m2DE4oNNCxc4SDwJ1xVMwzTHIlS5527zCzBIn09y6i3lf1NdIAQ==

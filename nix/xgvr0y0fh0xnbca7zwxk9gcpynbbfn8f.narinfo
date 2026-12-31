@@ -1,0 +1,10 @@
+StorePath: /nix/store/xgvr0y0fh0xnbca7zwxk9gcpynbbfn8f-libyaml-0.2.6
+URL: nar/09wdncd6dxpizcvx8500xzgx083p8jv2cb21gm019pa2970jqz02.nar.xz
+Compression: xz
+FileHash: sha256:09wdncd6dxpizcvx8500xzgx083p8jv2cb21gm019pa2970jqz02
+FileSize: 51908
+NarHash: sha256:0vybzf1glb7vqz3j4ki875bbhc4a5b7b3gbjcx5r5m56a670qsqi
+NarSize: 155744
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 xgvr0y0fh0xnbca7zwxk9gcpynbbfn8f-libyaml-0.2.6
+Deriver: lr58zq7i488fz18addy59bnpf8f6w211-libyaml-0.2.6.drv
+Sig: cache.nixos.org-1:+ZxayH4Bjcsp5pBV2PdwRnBFy7naUM2cyp+1+IHmElIy8cFoDN5jEIgfaVlZO2gPfZPMViPm2k/dzptsPldsAw==

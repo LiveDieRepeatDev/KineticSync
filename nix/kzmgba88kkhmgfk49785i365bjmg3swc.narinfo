@@ -1,0 +1,10 @@
+StorePath: /nix/store/kzmgba88kkhmgfk49785i365bjmg3swc-libpciaccess-0.19
+URL: nar/1pfvnak3nwxcv4zwg96gxv9cw80wj602klvh9yvvghyhcjw29x0a.nar.xz
+Compression: xz
+FileHash: sha256:1pfvnak3nwxcv4zwg96gxv9cw80wj602klvh9yvvghyhcjw29x0a
+FileSize: 20740
+NarHash: sha256:1z70wq2bcrcbvh939xns103n194zi2y33k078fyplrfdsim00hsz
+NarSize: 72376
+References: 0zkns4j8cq45gsfxdalv4sg9c7mlc1s7-hwdata-0.414 h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 kzmgba88kkhmgfk49785i365bjmg3swc-libpciaccess-0.19 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: jpbri5nhkja375vsn8rc9cgm7cqrpr6v-libpciaccess-0.19.drv
+Sig: cache.nixos.org-1:j3FkJ+yUCjIqaQekJ7ytn1G5xe7LBkrtITXmbOoxVfYiPed9S1csIG802yOjyT6i5e8XuKHAZZaEFHbBld/1BA==

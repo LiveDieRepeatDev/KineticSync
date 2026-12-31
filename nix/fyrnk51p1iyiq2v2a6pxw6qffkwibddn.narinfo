@@ -1,0 +1,10 @@
+StorePath: /nix/store/fyrnk51p1iyiq2v2a6pxw6qffkwibddn-libdvdread-7.1.1
+URL: nar/05m0b97dm09ag5fapqwcp1xc8pc1cskkrqxyq4wxj4swz5vhjwvx.nar.xz
+Compression: xz
+FileHash: sha256:05m0b97dm09ag5fapqwcp1xc8pc1cskkrqxyq4wxj4swz5vhjwvx
+FileSize: 119760
+NarHash: sha256:01w7cg392577dva2aicn5yh2nj35812qs1gzjz38l41pdz6ja0ck
+NarSize: 625832
+References: fyrnk51p1iyiq2v2a6pxw6qffkwibddn-libdvdread-7.1.1 k8yz54caq8vqx6daa7hgkbs4v1m3bfac-libdvdcss-1.5.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: sm1cdd5ikwgpznm1v58c1z8cv9rmipwz-libdvdread-7.1.1.drv
+Sig: cache.nixos.org-1:r+S7cf8BKb1Tc7teJkrjUigm2tRiZoatWLBLHvKco00C5Xr6W2391ARY2U5Girq5pnOlhqMuXYquqBzUCRnWDg==

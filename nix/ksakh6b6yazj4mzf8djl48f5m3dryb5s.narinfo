@@ -1,0 +1,10 @@
+StorePath: /nix/store/ksakh6b6yazj4mzf8djl48f5m3dryb5s-webrtc-audio-processing-2.1
+URL: nar/0bw4pxm0yxcdqd84vlblnm5l1d7rmi1dsdg8z80lvrzp200csk3z.nar.xz
+Compression: xz
+FileHash: sha256:0bw4pxm0yxcdqd84vlblnm5l1d7rmi1dsdg8z80lvrzp200csk3z
+FileSize: 403884
+NarHash: sha256:19h1d9m3ad148q1pcsfqsyd4s05386x8iygp9i9wriaxcmygxndm
+NarSize: 1302584
+References: c2qb79idbsb3qnfqzj0lqipq5bxa59zd-abseil-cpp-20260817.0 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 880y6pniikymzz65700b209ap6md59qj-webrtc-audio-processing-2.1.drv
+Sig: cache.nixos.org-1:jS67FjrG/QYKvkVr4xsAJo9BI/sEVrXG6jtR97TIy5GlbRfwFIN5j1wuzCQG36x8/vsHSjO00Fp/KNvqfq9mDA==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/bmv97rssxi2npnirr4ybqldy2fy9wsh7-openapv-1.1.3.0
+URL: nar/0hrdcrhfk484mj72h9l84n5n9qv0qm589a0mqs99c17kacfjpjvx.nar.xz
+Compression: xz
+FileHash: sha256:0hrdcrhfk484mj72h9l84n5n9qv0qm589a0mqs99c17kacfjpjvx
+FileSize: 136892
+NarHash: sha256:1c5698dl9i252wm0bcq1aazr9zd7q87rh1qcg6d2i1ss8xk13svx
+NarSize: 893008
+References: bmv97rssxi2npnirr4ybqldy2fy9wsh7-openapv-1.1.3.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: sf3sjwwyda4qd6lxfjr3x5nwczmmavs1-openapv-1.1.3.0.drv
+Sig: cache.nixos.org-1:jE0VbNA7CoetJsfnzzjTHQPXzSLRmLwZm2VpbrARYfhWg5ueFmAEUt6P4/pCWvslYdtflk3+IR1IVmJg/6ThDQ==

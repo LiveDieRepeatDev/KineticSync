@@ -1,0 +1,10 @@
+StorePath: /nix/store/w1919drlwc3rysv7vgvf3k0ql5m4cjpv-openal-soft-1.24.3
+URL: nar/0nxw8qp8pm130k6mxx2vfwvw3h1p8q2nhn3pr0yfk3mhv7q7lizm.nar.xz
+Compression: xz
+FileHash: sha256:0nxw8qp8pm130k6mxx2vfwvw3h1p8q2nhn3pr0yfk3mhv7q7lizm
+FileSize: 814828
+NarHash: sha256:0d9hhgyhhv7pipzsmf6aj7wbspv5md5a717rxfzsfypbb33g3f9g
+NarSize: 3050880
+References: a01gwninakz888a911407i816nh3v73j-dbus-1.16.6-lib gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib hx58hs54p484fp3kldxzry9051i7vq1a-alsa-lib-1.2.16.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qq7ad6iwfcjaa2f5j00dxfrfcm5lcyz5-pipewire-1.6.12 rz6ra9q9dvl7kz51cajcvr3rwh266k1s-libpulseaudio-17.0 w1919drlwc3rysv7vgvf3k0ql5m4cjpv-openal-soft-1.24.3
+Deriver: k1vj3srp1j72bhfrb1kf9apji4j6cjbc-openal-soft-1.24.3.drv
+Sig: cache.nixos.org-1:3WoYK5wXbSKBv0tivTaz8nF0jRYu5DaAEo1/wJTZ4mrOtWJNhDMSWx2h+0EqAxw738HOjiRW/rjlL29um3atDA==

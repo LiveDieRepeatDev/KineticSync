@@ -1,0 +1,10 @@
+StorePath: /nix/store/a52yr7j8crkxsqsb6asv5wf80mqbm4kk-libiec61883-1.2.0
+URL: nar/1qgcsz2rc8imrxb8yp0p3qhx4ciikhlk1pbvadkzbl297p8f2hds.nar.xz
+Compression: xz
+FileHash: sha256:1qgcsz2rc8imrxb8yp0p3qhx4ciikhlk1pbvadkzbl297p8f2hds
+FileSize: 34328
+NarHash: sha256:1g6ykvajy5dwqk2hrajzxfy0jc8iz865nqpp1zj8calscl1wn18c
+NarSize: 158608
+References: a52yr7j8crkxsqsb6asv5wf80mqbm4kk-libiec61883-1.2.0 pgfgcbsdj45zhvv69c1biif72sdnrdzi-libraw1394-2.1.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: iza328nqwh072q62flxhmas2j0b6057x-libiec61883-1.2.0.drv
+Sig: cache.nixos.org-1:CzAWRvZJkncdimHD3gv3acublZQmSGisvh9aUfYhSEwRcc0C0m+mKi4B3VgAKBIHHhAGnEyHJA+YRNTG5HYrBw==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/hqmdmbfh4qbs3yyfk2d2x7hxfdq9ylba-qttranslations-6.12.1
+URL: nar/0nja6j9z2kzlg6gxy07cd3im5yamadpmnln8j2gjn8l40bvybnvx.nar.xz
+Compression: xz
+FileHash: sha256:0nja6j9z2kzlg6gxy07cd3im5yamadpmnln8j2gjn8l40bvybnvx
+FileSize: 1989432
+NarHash: sha256:1yf40qln29rhdi0799s9glcl4kghnraxrriaqp8hy3jfd772l9q8
+NarSize: 16683096
+References: 
+Deriver: rqmi6i4rcks8cw7j09qd9572bmzs7nnw-qttranslations-6.12.1.drv
+Sig: cache.nixos.org-1:Iu84FvBZmlgOA9OoZFRnqCdGTDXBuwBHcPw0Gxp6nG5h9fR+HnHovIPnqE/a54nps+2nX+JBkZqhD6bptGk2Cg==

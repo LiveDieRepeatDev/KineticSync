@@ -1,0 +1,10 @@
+StorePath: /nix/store/2kk5bcfgyzvaagc4a3rv399kcc9j6bcf-libao-1.2.2
+URL: nar/16lrx3mrm4c1mdzkfvnhlmqgb4mb4r53ird2dsmqcz88nsls16hy.nar.xz
+Compression: xz
+FileHash: sha256:16lrx3mrm4c1mdzkfvnhlmqgb4mb4r53ird2dsmqcz88nsls16hy
+FileSize: 32436
+NarHash: sha256:17m0jvyhc9h2csb6gs7ijfrk6qpl72nb84fpjhb80wmfwahbyv9m
+NarSize: 130736
+References: 2kk5bcfgyzvaagc4a3rv399kcc9j6bcf-libao-1.2.2 hx58hs54p484fp3kldxzry9051i7vq1a-alsa-lib-1.2.16.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 rz6ra9q9dvl7kz51cajcvr3rwh266k1s-libpulseaudio-17.0
+Deriver: zcz8whpf8flwzd81vs47ryrvsbs1nzpg-libao-1.2.2.drv
+Sig: cache.nixos.org-1:F7AQ9Onv6t4qxB6gsX4gXw0uzJaWCeAb6VXoQ3uJ1Pie0g/Qg5xDagGeS/bWQDOVs+tzMsn1trq1haii8K4xAg==

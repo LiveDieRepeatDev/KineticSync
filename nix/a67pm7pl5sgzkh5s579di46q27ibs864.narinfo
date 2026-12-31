@@ -1,0 +1,10 @@
+StorePath: /nix/store/a67pm7pl5sgzkh5s579di46q27ibs864-git-2.56.1-doc
+URL: nar/0dfmr8yw7afwvym2mf5vhdc16sfazcx6h46174l6y0nqqr6pwdc2.nar.xz
+Compression: xz
+FileHash: sha256:0dfmr8yw7afwvym2mf5vhdc16sfazcx6h46174l6y0nqqr6pwdc2
+FileSize: 1795260
+NarHash: sha256:0vj4wg2mrbq5jlcqhzqww2rrxhglavhyas4vgh113rqvfc6p1imd
+NarSize: 16475400
+References: 
+Deriver: 0cz2m8ffkjbkdg8v8mfa5vnrq7zhj2jb-git-2.56.1.drv
+Sig: cache.nixos.org-1:pAFT6y5MJS6ynJR2ZS2MvcuI+mnpwJ9Lu7LV1x/TtY3duJECoQFFtxq/YXANJm1cfSY9B9Dpp0a4DQtKANMaDw==

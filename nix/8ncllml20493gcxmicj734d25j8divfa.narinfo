@@ -1,0 +1,10 @@
+StorePath: /nix/store/8ncllml20493gcxmicj734d25j8divfa-libsm-1.2.6
+URL: nar/1qn4jhpjd9agkrb8r5np4cs9qk6pivn01qlm0i5yjm6rngvq5ccs.nar.xz
+Compression: xz
+FileHash: sha256:1qn4jhpjd9agkrb8r5np4cs9qk6pivn01qlm0i5yjm6rngvq5ccs
+FileSize: 15048
+NarHash: sha256:1c8861dmc7gl8aljs5sp4j695030hfckyjgqi7n9br23iq3f54ml
+NarSize: 49752
+References: 29db5v3dhwgc9vpwf5p14gd1fbfp55j7-util-linux-minimal-2.42.4-lib 8ncllml20493gcxmicj734d25j8divfa-libsm-1.2.6 amzddw492d9yi4h3zwryicwr1i9q1sgn-libice-1.1.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 3fnx0psjppf9ygw4g51yzz6196xri8y4-libsm-1.2.6.drv
+Sig: cache.nixos.org-1:m5+sKLXyuhWuxElpjEVN2Hj3RxsjuNb1LpfOj+X0Sfihok5fdTLt1P34ROj9Qe4wy3ewVzBicnOur3cpmZGpAg==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/y1abmfvrl7v2vpygcrbjky7yrzr2wj4p-qtpositioning-6.12.1
+URL: nar/0m4smaxbbv1hwa2vds9f794awzvl0a8ynlfwgp0pd5cxwzrq8xs2.nar.xz
+Compression: xz
+FileHash: sha256:0m4smaxbbv1hwa2vds9f794awzvl0a8ynlfwgp0pd5cxwzrq8xs2
+FileSize: 466344
+NarHash: sha256:0d86f8r53c3j28ij1a9dm6p0s70ph02hxn6qc9006wr451vialrh
+NarSize: 2765560
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 cmwk5pd42w9rzy3aijns202lfcxzzhnz-qtserialport-6.12.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib gpahijnhkk3x2aw82b1jm3adnkhxsd8f-libxkbcommon-1.13.2 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 y1abmfvrl7v2vpygcrbjky7yrzr2wj4p-qtpositioning-6.12.1
+Deriver: sx0gm3dchx3md3d9n67zi0wz4njas9gp-qtpositioning-6.12.1.drv
+Sig: cache.nixos.org-1:Oc9KZzHscuda3fTxmf1AHsx7UGbj/wun6CIwlxeLnsTl8esIsZpnsDRvThUfSKJKRnzfQr6QXOUzTnKuOhtCAA==

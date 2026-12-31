@@ -1,0 +1,10 @@
+StorePath: /nix/store/vklj2gf9gx09m3yx4aclf68gsvyidksz-qtspeech-6.12.1
+URL: nar/1v5n514g4x4qq2x9j8vk2vdpsx9pxyzrkcvn7ykq3qy6vfbp995c.nar.xz
+Compression: xz
+FileHash: sha256:1v5n514g4x4qq2x9j8vk2vdpsx9pxyzrkcvn7ykq3qy6vfbp995c
+FileSize: 155248
+NarHash: sha256:0wm118r0apwb0n4d75d3j2czazqn2363hmbv05d8w7p99das8vdm
+NarSize: 868192
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib gpahijnhkk3x2aw82b1jm3adnkhxsd8f-libxkbcommon-1.13.2 hx58hs54p484fp3kldxzry9051i7vq1a-alsa-lib-1.2.16.1 k3nl24hndfms3fb2k5n3vgqkz88cndni-flite-2.2-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 s0mjjxcz61l98szkjikb5b0svaycjvq3-qtmultimedia-6.12.1 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1 vklj2gf9gx09m3yx4aclf68gsvyidksz-qtspeech-6.12.1 z4bzc1s674fdarfsdk2p6jh6vrf9y2h3-speech-dispatcher-0.12.1
+Deriver: hnhm9sakzicjdq2d8qz6q508svygd1a2-qtspeech-6.12.1.drv
+Sig: cache.nixos.org-1:vfgjAD0rzu+gYCvPX/w1ceY+i47vAbf/IQNDLPGkE2Q5TbErXnwcHxh4ws2fJN3PDgxVXABneMDOXJQpZB1GBg==

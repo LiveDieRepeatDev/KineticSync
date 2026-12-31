@@ -1,0 +1,10 @@
+StorePath: /nix/store/z43875jip8409i3dwapxs7p2ayllxvrn-libcap-ng-0.9.6
+URL: nar/099nxzpamgrkj4g6yk22xh51iz12qmzxzdfyfvlrn5mi7n561kdg.nar.xz
+Compression: xz
+FileHash: sha256:099nxzpamgrkj4g6yk22xh51iz12qmzxzdfyfvlrn5mi7n561kdg
+FileSize: 46380
+NarHash: sha256:1a52k2lp5927496qx0w4bqs0kx82idgi2fzaxdayg2dczz3jb69d
+NarSize: 181640
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 z43875jip8409i3dwapxs7p2ayllxvrn-libcap-ng-0.9.6
+Deriver: 322731zf7pyrz4w8x2w7li1jgn6vq1za-libcap-ng-0.9.6.drv
+Sig: cache.nixos.org-1:0pkgdju9sqRXxbTujmUdWjs0z3+PtC4kcoFRTx0xhdUVjnq2HGFH/pcGmrEF/5mFgqNDLZryLwFBSG/k0C84DA==

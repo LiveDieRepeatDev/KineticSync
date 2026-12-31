@@ -1,0 +1,10 @@
+StorePath: /nix/store/h6ilp1wj6imdh0hxmhnk08n07zn5ikki-libxi-1.8.4
+URL: nar/0xs6ay00cny737fs5zdnvhdmic904854scccbrgmk7aavngmjya2.nar.xz
+Compression: xz
+FileHash: sha256:0xs6ay00cny737fs5zdnvhdmic904854scccbrgmk7aavngmjya2
+FileSize: 31400
+NarHash: sha256:13qq8ccps4p6vxjlg51jhl0ah98yz7bqr1lgpyykkhf8izl4d0l1
+NarSize: 90136
+References: h6ilp1wj6imdh0hxmhnk08n07zn5ikki-libxi-1.8.4 jz4p1jinfydy6dw4zjbh8svwkg2kmblz-libx11-1.8.14 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 q4rmf68iy8sm6rkklqfvcmjh09g8s7rp-libxext-1.3.7
+Deriver: 2yy0nyg0231vja4qdviwvbdbi2rby3sj-libxi-1.8.4.drv
+Sig: cache.nixos.org-1:czUAPDmB8dbIUvSGOI90xE1HtIeLGCSCyr9xWvKnKhcQ8IwwIt9cbl2s/lwyor1vjlGtfCX/JIUIMCJoan/KBg==

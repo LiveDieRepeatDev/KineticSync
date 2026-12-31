@@ -1,0 +1,10 @@
+StorePath: /nix/store/rbzzzvkrbl69dli266nqy9jrmbaxcffj-qtdatavis3d-6.12.1
+URL: nar/19yyd84fwljagqzaiiyr11pkrf06mxqrdmhy2sgdj0kyxi21mb59.nar.xz
+Compression: xz
+FileHash: sha256:19yyd84fwljagqzaiiyr11pkrf06mxqrdmhy2sgdj0kyxi21mb59
+FileSize: 702628
+NarHash: sha256:1k8dg2mmgsah3rhp3ycykyxjlwyacvm5aylysd24zvbj6gqf5amr
+NarSize: 4379976
+References: 1bq72ylz0aky0aynrk9mwj1j60hr00fp-libglvnd-1.7.0 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 rbzzzvkrbl69dli266nqy9jrmbaxcffj-qtdatavis3d-6.12.1 v1vvvfbiwpg2nn6nrcknfb422ycmyj4y-qtdeclarative-6.12.1 vhn170irgaychzva8y6zkq0md3gl7v88-qtbase-6.12.1
+Deriver: dq910m5xx8ss610vh2z54i9dyqb15yry-qtdatavis3d-6.12.1.drv
+Sig: cache.nixos.org-1:2U6q5VwaOhnRVR23W4DFcIlbROwt1cZIILPeGULWCxOXMu0bHoyWoxEP7WPtb7pX4LdqkJA7Ep6sd+QOeQO7CQ==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/y4j4gf9iy2dghz3scfbwqcsjn1b6kzz2-libthai-0.1.30
+URL: nar/1496wkv69wnckf66xyhrwzjww6jd804hl117bjf77s8bgq5wm8jc.nar.xz
+Compression: xz
+FileHash: sha256:1496wkv69wnckf66xyhrwzjww6jd804hl117bjf77s8bgq5wm8jc
+FileSize: 150896
+NarHash: sha256:1hjnv8widis7xzf7bchdxcc6gibc1cj72k56vp3l8ady5p2ak169
+NarSize: 652312
+References: 56cm4qq581gy7lh78ib7wjf87k3cvdiq-libdatrie-2019-12-20-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 y4j4gf9iy2dghz3scfbwqcsjn1b6kzz2-libthai-0.1.30
+Deriver: amj4fn60sc5flzdwa1pa99pkfcbyhnpb-libthai-0.1.30.drv
+Sig: cache.nixos.org-1:zy4ue/HBZ7X5mMukaVl4VjXqODPhcPFUbn0blpTUb9AdGtBgxYudpYyZ0Iw3zpcp7RWRHqEC7QLdRK8Zl/qgBQ==

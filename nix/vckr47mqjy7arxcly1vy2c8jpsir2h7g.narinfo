@@ -1,0 +1,10 @@
+StorePath: /nix/store/vckr47mqjy7arxcly1vy2c8jpsir2h7g-libvpx-1.17.0
+URL: nar/061p5mp7ynn3zw5zicr9ngynkcq27395sdklci6frsi44r104xw7.nar.xz
+Compression: xz
+FileHash: sha256:061p5mp7ynn3zw5zicr9ngynkcq27395sdklci6frsi44r104xw7
+FileSize: 1358908
+NarHash: sha256:13vln21jsvk5x47sj8g81pc1z2q0937gw5dv6w9jf750c6pcbkp3
+NarSize: 9000568
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 vckr47mqjy7arxcly1vy2c8jpsir2h7g-libvpx-1.17.0
+Deriver: awi4dykq3qkjl2j2k9vs0mghw53whk4w-libvpx-1.17.0.drv
+Sig: cache.nixos.org-1:sg85ql4TBsZWG3j479BHC4g03GUVTdvvm003M9RK0ExZCF8SSSZeQTw4Y5O1uhd8zhesT94inTbF/FQMCXBkCw==

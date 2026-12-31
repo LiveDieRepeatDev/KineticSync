@@ -1,0 +1,10 @@
+StorePath: /nix/store/mkpw7k8harjjanwrx6fkmlh63dp1camv-libyuv-1908
+URL: nar/0jh02r62ffwcwgy1wyi0n46vyx64axd3awav7zp27xnw35na8gzz.nar.xz
+Compression: xz
+FileHash: sha256:0jh02r62ffwcwgy1wyi0n46vyx64axd3awav7zp27xnw35na8gzz
+FileSize: 442032
+NarHash: sha256:1x1ghycfxbikab387ncr0q3hdzqka04v11c2z1y1iw490scilyny
+NarSize: 4066720
+References: dfgxz0c82mwjkrnb2jjawbx2y1qg3c9i-libjpeg-turbo-3.2.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib mkpw7k8harjjanwrx6fkmlh63dp1camv-libyuv-1908 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: yqmlnhw0n6r9nxs8ib979w10ysn7bkv0-libyuv-1908.drv
+Sig: cache.nixos.org-1:TO/ZjzusXr/jcLZXOei4cO+po86io9R3qy4NETsjMVuy16nNhJVhdskDB6pTq5ZJUpMAp2FzQJQtZ3NeespFAg==

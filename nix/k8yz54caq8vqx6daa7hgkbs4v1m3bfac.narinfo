@@ -1,0 +1,10 @@
+StorePath: /nix/store/k8yz54caq8vqx6daa7hgkbs4v1m3bfac-libdvdcss-1.5.0
+URL: nar/1ql1f0l0yzldln2msprysraa5ks0vragawkr67dzgq265p43z2rc.nar.xz
+Compression: xz
+FileHash: sha256:1ql1f0l0yzldln2msprysraa5ks0vragawkr67dzgq265p43z2rc
+FileSize: 40060
+NarHash: sha256:0jgfr4pvjydp5307fqn22dwbf5ds0mx6bcb24ic35gsd731s18w5
+NarSize: 162616
+References: k8yz54caq8vqx6daa7hgkbs4v1m3bfac-libdvdcss-1.5.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 1whx9y2jf85hc1s84p8yy0vcp2i9zhmp-libdvdcss-1.5.0.drv
+Sig: cache.nixos.org-1:K5ApSwQ9v/HApMzWyvGyrtG0REPYBCYy6V4lGl0eio71cLVLghZWpWCAlDD1ARvg25r3UPam7+xzZnKiNqxSDg==

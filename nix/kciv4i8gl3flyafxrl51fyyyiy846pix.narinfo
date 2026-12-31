@@ -1,0 +1,10 @@
+StorePath: /nix/store/kciv4i8gl3flyafxrl51fyyyiy846pix-libproxy-0.5.12
+URL: nar/0ix45sm56hbd92yg022xlx48zjgghy78gj55psyg3qxk794jmrdw.nar.xz
+Compression: xz
+FileHash: sha256:0ix45sm56hbd92yg022xlx48zjgghy78gj55psyg3qxk794jmrdw
+FileSize: 24064
+NarHash: sha256:1glmdknhhi8k35rrx79vlg8cm1zylb6ja6gzk0b00dgn4lr8v2jz
+NarSize: 112064
+References: 7iwkpixg2kl63cxw6xlngs8a4z8y73pd-duktape-2.7.0 8b7p2kzp3h7818l6vspzsymygavaqbf7-gsettings-desktop-schemas-51.0 kciv4i8gl3flyafxrl51fyyyiy846pix-libproxy-0.5.12 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qkhfkqd718l4xsikhsign59fcqhk11aa-glib-2.90.1 zqahvyzhrx23zxra8zkrxcsx2c6i986i-curl-8.24.0
+Deriver: 0kbal9hv51dbl3x98wfvzkvgy5kjmjs5-libproxy-0.5.12.drv
+Sig: cache.nixos.org-1:mRe3TFnNAy474sXZk/cRGOcnwgRJpsDC6WqTNVHjTovxHrCijHaWV0dxeh4iBQEGwIFzK5e/Fo5gYIh14esFCw==

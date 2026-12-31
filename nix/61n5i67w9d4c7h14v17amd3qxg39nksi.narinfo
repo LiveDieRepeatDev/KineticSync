@@ -1,0 +1,10 @@
+StorePath: /nix/store/61n5i67w9d4c7h14v17amd3qxg39nksi-libvdpau-1.5
+URL: nar/0s38hz85jc05xbw1jngamv4v663kja70mxxir8qq9wq6y8gkv8qi.nar.xz
+Compression: xz
+FileHash: sha256:0s38hz85jc05xbw1jngamv4v663kja70mxxir8qq9wq6y8gkv8qi
+FileSize: 24700
+NarHash: sha256:0zlfn0yf0q37mbpdmxfjsrr4d159qir90vdw6sdmkz3psi8mqjn7
+NarSize: 105528
+References: 61n5i67w9d4c7h14v17amd3qxg39nksi-libvdpau-1.5 jz4p1jinfydy6dw4zjbh8svwkg2kmblz-libx11-1.8.14 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 q4rmf68iy8sm6rkklqfvcmjh09g8s7rp-libxext-1.3.7
+Deriver: s5b0k1r2y3w56jwakj28v79h1cbd0nmr-libvdpau-1.5.drv
+Sig: cache.nixos.org-1:R5c1HU5mCcyBzjFenxX8Q5QiAJHGc+WFlKZy+6VW7eIy5stvSyaey4SY8UROD5BTFdcxy64/8EOB7DMm7ufHDw==

@@ -1,0 +1,10 @@
+StorePath: /nix/store/ps0r6qqgmckw3z8jnla2xcxiwmzpcg7r-libssh2-1.11.1
+URL: nar/1dz4hv6m8isglnd68wjpni2f9rwwbq5bpakillx777mpnvqyqr4p.nar.xz
+Compression: xz
+FileHash: sha256:1dz4hv6m8isglnd68wjpni2f9rwwbq5bpakillx777mpnvqyqr4p
+FileSize: 123556
+NarHash: sha256:0vvmpa5glvq629hja0h0qwrxlhv6nkkvv675pm0qs0iviac5l6c3
+NarSize: 346704
+References: h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 ps0r6qqgmckw3z8jnla2xcxiwmzpcg7r-libssh2-1.11.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 w7i793414bj2017icgkgj5nr19hglfcm-openssl-3.5.10
+Deriver: 9s6bq9vb40jv0i9rig00w1n98xr8sixw-libssh2-1.11.1.drv
+Sig: cache.nixos.org-1:VheaSiv0kI+mKeV/GaeOrjqIfUnm3rO3aX6zb+7Uc6t8G1ib/WOyvl8vQ1xiuz35l851ylFDyQ33KSlEXJj4Ag==

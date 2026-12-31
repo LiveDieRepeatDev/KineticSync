@@ -1,0 +1,10 @@
+StorePath: /nix/store/xjr6lzlph7sajfhkwba7hjg4adxppphw-fdk-aac-3.0.0
+URL: nar/06lkk0k458hfgg8423a5nxjywfgn8ma5jbv5p17lhd23z6p8aqa2.nar.xz
+Compression: xz
+FileHash: sha256:06lkk0k458hfgg8423a5nxjywfgn8ma5jbv5p17lhd23z6p8aqa2
+FileSize: 1376256
+NarHash: sha256:1nkyvb77ycq60zzph7zl8dwgfdcja2iizz3vpjx36vlsp6nyilkx
+NarSize: 3301608
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 xjr6lzlph7sajfhkwba7hjg4adxppphw-fdk-aac-3.0.0
+Deriver: v1ni34jrym49phbvmnh9wyrsqhx88w7q-fdk-aac-3.0.0.drv
+Sig: cache.nixos.org-1:eMX3cupfdBk/TCsHCzmi4aLfV7TLcYwx1wTAxhTY8vyDD0W7rpT7/gCOBxqr+GcMF0uKS4iitLNjfzu14LCCDg==

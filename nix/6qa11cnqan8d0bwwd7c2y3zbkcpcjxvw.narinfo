@@ -1,0 +1,9 @@
+StorePath: /nix/store/6qa11cnqan8d0bwwd7c2y3zbkcpcjxvw-kineticsync-1.0.7
+URL: nar/0dz20swl2r1qzf9k5115mx50wmx1h6mxx7kadqnfhalm298vramy.nar.xz
+Compression: xz
+FileHash: sha256:0dz20swl2r1qzf9k5115mx50wmx1h6mxx7kadqnfhalm298vramy
+FileSize: 311208
+NarHash: sha256:041lvgfhr9q2fiiqkqwnc47g5cxyvv7bkisliq3kby1xiy12jjhj
+NarSize: 960200
+References: 6qa11cnqan8d0bwwd7c2y3zbkcpcjxvw-kineticsync-1.0.7 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib ji3h6y3q0gdfhsvfybz6jcm6b7blql8w-shiboken6-6.12.0 lg8v4vp0khl659qb19l2xnzvvpanx9cd-gh-2.108.0 ljhh6dywlh80x99pa7yxgrd5r2aqrmzb-git-2.56.1 m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11 mrpw60jxkvlg8spbcbp2wzc3abi29vhz-pyside6-6.12.0 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: d31xkgrzm0s0z03w686ixqgn8h4xn1kj-kineticsync-1.0.7.drv

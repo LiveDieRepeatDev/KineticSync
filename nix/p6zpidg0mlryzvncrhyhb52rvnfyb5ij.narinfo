@@ -1,0 +1,10 @@
+StorePath: /nix/store/p6zpidg0mlryzvncrhyhb52rvnfyb5ij-minizip-1.4
+URL: nar/1dkcf8asnbasdkklzk2d770dyn4djrv67xz37x9ssdjsb5wyw5qm.nar.xz
+Compression: xz
+FileHash: sha256:1dkcf8asnbasdkklzk2d770dyn4djrv67xz37x9ssdjsb5wyw5qm
+FileSize: 32184
+NarHash: sha256:1h22ibxyir18bihd4n1pfm1300y23n8gpfh2i50jxckp6rhrwsiv
+NarSize: 112632
+References: h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 p6zpidg0mlryzvncrhyhb52rvnfyb5ij-minizip-1.4 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: j3703xxwmbjqlkmzk74qs9nwfyd38xyh-minizip-1.4.drv
+Sig: cache.nixos.org-1:AXaoH/F9ZaQWagrxdfkC5igctcbVDxbJGF6QbmQmAwONQVC4iqejhIPB6SRUpFzKwo+8fZfnd7r6PVzlXlkRCQ==

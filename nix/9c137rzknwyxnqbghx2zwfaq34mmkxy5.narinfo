@@ -1,0 +1,10 @@
+StorePath: /nix/store/9c137rzknwyxnqbghx2zwfaq34mmkxy5-fluidsynth-2.6.3
+URL: nar/0gjx8wxvx17vxg8w7zp7s4f3vmlrwhia5jjp7zvl7k9w89s1vpx8.nar.xz
+Compression: xz
+FileHash: sha256:0gjx8wxvx17vxg8w7zp7s4f3vmlrwhia5jjp7zvl7k9w89s1vpx8
+FileSize: 373772
+NarHash: sha256:0hf70mwaxffz5g63k0ghk3bb2a982gj620acz5i76yc3id2kpc3k
+NarSize: 1126112
+References: 9c137rzknwyxnqbghx2zwfaq34mmkxy5-fluidsynth-2.6.3 a01gwninakz888a911407i816nh3v73j-dbus-1.16.6-lib cmgmpqabr9mhnd8chixyqjli23fs4zwa-libjack2-1.9.22 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib hx58hs54p484fp3kldxzry9051i7vq1a-alsa-lib-1.2.16.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qq7ad6iwfcjaa2f5j00dxfrfcm5lcyz5-pipewire-1.6.12 rz6ra9q9dvl7kz51cajcvr3rwh266k1s-libpulseaudio-17.0 x6s83zxiins80v68xzqs3cwddmmaaxh9-libsndfile-1.2.2 zmxp6i09zwcmn90qkqlby0xc19gw5ag8-systemd-minimal-libs-262.2
+Deriver: cx25ycfa6f50qjz69pm1mv8fdgzi328d-fluidsynth-2.6.3.drv
+Sig: cache.nixos.org-1:fAvQeM7CsVqYZG7GaIxEDL2+D0aVn4QuzcawLoIHR5q1p7zTLUpIDiQgiq7Udf63MEnR1CG0jft/yqtfzG3gCA==

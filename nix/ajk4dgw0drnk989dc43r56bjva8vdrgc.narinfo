@@ -1,0 +1,10 @@
+StorePath: /nix/store/ajk4dgw0drnk989dc43r56bjva8vdrgc-alsa-topology-conf-1.2.5.1
+URL: nar/1za53all35sam2xngsg9pn58h0bafs653qfyccfkkiz9isqqcsyn.nar.xz
+Compression: xz
+FileHash: sha256:1za53all35sam2xngsg9pn58h0bafs653qfyccfkkiz9isqqcsyn
+FileSize: 10156
+NarHash: sha256:0pjnlwgic5c8lgi67kc8fh6i5y101v5nkxfp66izymy8dwin8vry
+NarSize: 344168
+References: 
+Deriver: 2qvvafax3sm1qhy4m62mk4kkqk1080lm-alsa-topology-conf-1.2.5.1.drv
+Sig: cache.nixos.org-1:B2zn+xhCEfTdm3GqZUAu3kjeVMhgdFt/eIag2lEh3k7bcsATinK/bCzU3P+ADnfoKS+aucMyvNPNO2HyqeoaAg==

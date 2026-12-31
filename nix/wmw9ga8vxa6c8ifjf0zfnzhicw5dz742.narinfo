@@ -1,0 +1,10 @@
+StorePath: /nix/store/wmw9ga8vxa6c8ifjf0zfnzhicw5dz742-libogg-1.3.6
+URL: nar/044526jfp4823jm1gr3n91s8fsa2qb5a6am7gysfmp6xv8yp0fhr.nar.xz
+Compression: xz
+FileHash: sha256:044526jfp4823jm1gr3n91s8fsa2qb5a6am7gysfmp6xv8yp0fhr
+FileSize: 19872
+NarHash: sha256:17q4fjck4qanh645cbhpaq35p2wvnygdzccv98vlz27iaqyfvxcd
+NarSize: 48216
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: bsvxflbj41x70w4spyk2l8gv42s8ih07-libogg-1.3.6.drv
+Sig: cache.nixos.org-1:d00CZyuLCSmYagXQQprzrUvRHhKsM3N719AwlHvRJhow+jzH4RK2s62YXo6JNxf25T7KzpnY7gsjkY/pUttuDQ==

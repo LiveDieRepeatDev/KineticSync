@@ -1,0 +1,10 @@
+StorePath: /nix/store/zvz9h5lcz2j4njv7cv1hy39wiipn2gch-libtiff-4.7.2
+URL: nar/11a3cix9y2g4qxpalimvda1445js8n8a9svsgkbzr11iddnl7rqy.nar.xz
+Compression: xz
+FileHash: sha256:11a3cix9y2g4qxpalimvda1445js8n8a9svsgkbzr11iddnl7rqy
+FileSize: 236548
+NarHash: sha256:0agha24bjvdc10vgazhvrjdvw17y9av98s8jng8kp4nfka07l26y
+NarSize: 778416
+References: 7bw3lwzpnjxczmvqw2kns4rwa9gdgx37-xz-5.8.4 dfgxz0c82mwjkrnb2jjawbx2y1qg3c9i-libjpeg-turbo-3.2.1 gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib h7gap3aww3525par4qvw337gdffs2hfc-zlib-1.4 i4hpgb2c6xlmwjf9bfjn2nbpcz2dxqmh-lerc-4.3.1 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 qwg7b19mmxb9x1v3msiaa3qw21hp3331-libwebp-1.6.0 r3fj7cxlg73gp3749aghakl88fcrav5v-libdeflate-1.27 rp2kilq88w0yv7n592rshjkinisn8992-zstd-1.6.0 zvz9h5lcz2j4njv7cv1hy39wiipn2gch-libtiff-4.7.2
+Deriver: masfg27h0d7ad4izhahc3p243pb3a4fz-libtiff-4.7.2.drv
+Sig: cache.nixos.org-1:otNL7IjmhfG8RXaRRv6JkEMnMumorHfe5x4xcWsnwtsZoItYAWH3AZWqpEZ/k+7H//CTARVkjj8frKY/K6eiDg==

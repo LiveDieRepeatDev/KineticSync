@@ -1,0 +1,10 @@
+StorePath: /nix/store/71n2kylh68hc82s2f4nr12na05c1cg7k-perl5.42.3-Crypt-URandom-0.55
+URL: nar/14k2s81rw6mi6j566sqxms4awh3r5d4n3izrnr0nai8dckpqgv58.nar.xz
+Compression: xz
+FileHash: sha256:14k2s81rw6mi6j566sqxms4awh3r5d4n3izrnr0nai8dckpqgv58
+FileSize: 7032
+NarHash: sha256:1y6flc9hd3arvdv4388z8dvh6aqv6d9zmj2pirpmdnm7nnixqzy3
+NarSize: 33288
+References: 71n2kylh68hc82s2f4nr12na05c1cg7k-perl5.42.3-Crypt-URandom-0.55 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: 9ww36xzh2kkpar3wc5f46076bxmxzpb6-perl5.42.3-Crypt-URandom-0.55.drv
+Sig: cache.nixos.org-1:4lZFbOqOAoxhQPJQMSq6zQZMZsor81XoXzgzjHOSAX83vsJ++CBkO+6l1k+YNUNB9S0l5FSdh6XApZUTQnX8Cg==

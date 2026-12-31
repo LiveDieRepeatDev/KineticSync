@@ -1,0 +1,10 @@
+StorePath: /nix/store/zn9awz8g2pk44cyqsxazjd093dy8yj6f-snappy-1.2.2
+URL: nar/0mpq1g2z1bw35qhbj1m6i7fdvg8nlzjhayy4gp0yk426vh8fsbk7.nar.xz
+Compression: xz
+FileHash: sha256:0mpq1g2z1bw35qhbj1m6i7fdvg8nlzjhayy4gp0yk426vh8fsbk7
+FileSize: 23508
+NarHash: sha256:1maawvh7al9smn41nfnppqcqi1v515gkh39b2rf1202b3qfdk61k
+NarSize: 73424
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: x57sqxw38y504hkbizd9ihkwsfps4ndv-snappy-1.2.2.drv
+Sig: cache.nixos.org-1:mjoMDEjRcBXsG+yuDanxZCAVv1z74Zb1olMDl3p6c4IMk4HZ7dbmBnFL8Sf1lfpXLpQvyIW2KqehHWTrEo8eBg==

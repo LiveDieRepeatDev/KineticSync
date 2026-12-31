@@ -1,0 +1,10 @@
+StorePath: /nix/store/r3fj7cxlg73gp3749aghakl88fcrav5v-libdeflate-1.27
+URL: nar/0c4azrqmnbn3jm4j6w382hia9v0799ajbvn8zvy72hibv7l786ax.nar.xz
+Compression: xz
+FileHash: sha256:0c4azrqmnbn3jm4j6w382hia9v0799ajbvn8zvy72hibv7l786ax
+FileSize: 74520
+NarHash: sha256:0vmpdwzfl8davii1hybkkvs8bn7cr2zp86xqm72pxnw8rf6q55xl
+NarSize: 522824
+References: q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94 r3fj7cxlg73gp3749aghakl88fcrav5v-libdeflate-1.27
+Deriver: aw1dqaip9q8hqa5r7cf8wn7rf3jdzk9g-libdeflate-1.27.drv
+Sig: cache.nixos.org-1:hTQ5qgg/ByrHvAGqAKwPFBAEYtVo6p1FG8SdvpNEugm8Fe7pIhHw9bPIbbz1P/BzXeY3ApWoq9t2CqHgiMLiBw==

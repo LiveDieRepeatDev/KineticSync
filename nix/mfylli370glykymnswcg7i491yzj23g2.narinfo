@@ -1,0 +1,10 @@
+StorePath: /nix/store/mfylli370glykymnswcg7i491yzj23g2-fftw-single-3.3.11
+URL: nar/1bav90wdsrciazlbp5m5inwknrijvm0krfhs2a5904cm342k6sj1.nar.xz
+Compression: xz
+FileHash: sha256:1bav90wdsrciazlbp5m5inwknrijvm0krfhs2a5904cm342k6sj1
+FileSize: 1287380
+NarHash: sha256:1lyxg6myd0w735x686h3xxdbglhccm014r5gr5jwyvnwal38w7zy
+NarSize: 4308384
+References: gjb2z7ank9xbraf6q0yqbq17s2dily6s-gcc-16.2.0-lib mfylli370glykymnswcg7i491yzj23g2-fftw-single-3.3.11 q4ncxd1d509cmav0w39vfsavxq85ljrl-glibc-2.44-94
+Deriver: hy25hm76bh9lx7hlda4gmkx8cd4bvrc6-fftw-single-3.3.11.drv
+Sig: cache.nixos.org-1:oaeVM0XQNLqt6Xte0KKbK7DXfrZJWM7aOSxd0xHPMP53NNohgtIqr85ca9wQFhG1CDENo5QZs+SFjHAnOPs4Bw==
